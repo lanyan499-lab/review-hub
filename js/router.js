@@ -184,7 +184,7 @@
         setBreadcrumb([]);
         if (APP.views.session) cleanup = APP.views.session(main, matched.sid, S, params);
       } else if (matched.type === 'formula') {
-        setBreadcrumb([{ label: '总览', href: '#/' }, subCrumb, { label: '公式速查' }]);
+        setBreadcrumb([{ label: '总览', href: '#/' }, subCrumb, { label: '公式墙' }]);
         if (APP.views.formula) cleanup = APP.views.formula(main, matched.sid, S, params);
       } else if (matched.type === 'wrong') {
         setBreadcrumb([{ label: '总览', href: '#/' }, subCrumb, { label: '错题与收藏' }]);

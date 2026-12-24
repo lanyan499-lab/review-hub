@@ -1191,6 +1191,82 @@
   accent-color: var(--accent);
 }
 
+/* 公式墙网格与卡片 */
+.formula-wall {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  align-items: start;
+}
+
+@media (max-width: 719px) {
+  .formula-wall {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.formula-card {
+  min-width: 0;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  cursor: pointer;
+  transition: border-color 140ms ease;
+}
+
+.formula-card:hover {
+  border-color: var(--text-3);
+}
+
+.formula-card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.formula-card-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.formula-card-chapter {
+  display: block;
+  margin-top: 2px;
+  font-size: 12px;
+  color: var(--text-3);
+}
+
+.formula-card-detail {
+  font-size: 14px;
+  color: var(--text-2);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+  overflow-wrap: anywhere;
+}
+
+.formula-card-detail .btn-text {
+  height: auto !important;
+  min-height: 28px;
+  padding: 4px 6px !important;
+  white-space: normal;
+  text-align: left;
+  justify-content: flex-start;
+  line-height: 1.45;
+  max-width: 100%;
+}
+
 /* 公式与计算步骤 */
 .math-display {
   padding: 16px 12px;

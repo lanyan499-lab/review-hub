@@ -26,10 +26,11 @@
         .concat(chapters.filter((c) => usedChapters.has(c.id)).map((c) => ({ value: c.id, label: c.name })));
 
       const listHtml = visible.length > 0
-        ? '<div class="list-group">' +
+        ? '<div class="formula-wall">' +
             visible.map((f) => {
               const masked = state.maskMode && !state.revealed.has(f.id);
               const exp = state.expanded.has(f.id);
+              const ch = S.chapterMap[f.chapter];
               const mathHtml = masked
                 ? APP.util.renderLatex((f.lhsLatex || '') + ' =', (f.plainLhs || '') + ' =', false) +
                   '<span class="formula-mask">点击揭示右侧</span>'
@@ -42,14 +43,17 @@
                 .join('');
 
               return (
-                '<div class="list-row clickable" style="flex-direction:column;align-items:stretch;gap:12px" data-fid="' + esc(f.id) + '" role="button" tabindex="0" aria-expanded="' + exp + '">' +
-                  '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px">' +
-                    '<span style="font-size:15px;font-weight:500">' + esc(f.name) + (f.verify ? ' <span class="hint-dot" title="待核对教材原文"></span>' : '') + '</span>' +
-                    '<span style="font-size:13px;color:var(--text-3)">' + (exp ? '收起' : '详情') + '</span>' +
+                '<div class="formula-card" data-fid="' + esc(f.id) + '" role="button" tabindex="0" aria-expanded="' + exp + '">' +
+                  '<div class="formula-card-head">' +
+                    '<div style="min-width:0">' +
+                      '<span class="formula-card-title">' + esc(f.name) + (f.verify ? ' <span class="hint-dot" title="待核对教材原文"></span>' : '') + '</span>' +
+                      (ch ? '<span class="formula-card-chapter">' + esc(ch.name) + '</span>' : '') +
+                    '</div>' +
+                    '<span style="font-size:13px;color:var(--text-3);flex-shrink:0">' + (exp ? '收起' : '详情') + '</span>' +
                   '</div>' +
                   '<div class="math-display">' + mathHtml + '</div>' +
                   (exp
-                    ? '<div style="font-size:14px;color:var(--text-2);display:flex;flex-direction:column;gap:6px;padding-top:8px;border-top:1px solid var(--line)">' +
+                    ? '<div class="formula-card-detail">' +
                         (f.symbols ? '<div><strong>符号：</strong>' + esc(typeof f.symbols === 'string' ? f.symbols : JSON.stringify(f.symbols)) + '</div>' : '') +
                         (f.units ? '<div><strong>单位：</strong><span class="mono">' + esc(f.units) + '</span></div>' : '') +
                         (f.condition ? '<div><strong>适用条件：</strong>' + esc(f.condition) + '</div>' : '') +
@@ -66,8 +70,8 @@
         '<div class="view-enter">' +
           '<div class="page-header">' +
             '<div>' +
-              '<h1 class="t-page">公式速查</h1>' +
-              '<p class="page-header-meta">共 ' + formulas.length + ' 条公式 · 点击条目展开符号含义与适用条件</p>' +
+              '<h1 class="t-page">公式墙</h1>' +
+              '<p class="page-header-meta">' + esc(S.manifest.name) + ' · 共 ' + formulas.length + ' 条公式 · 点击卡片展开符号与适用条件</p>' +
             '</div>' +
             '<div class="page-header-actions">' +
               (state.maskMode ? '<button type="button" id="resetMaskBtn" class="btn-text">重新遮盖</button>' : '') +

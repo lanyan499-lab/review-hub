@@ -78,6 +78,21 @@
         });
       }).join('');
 
+      const formulaCount = (S.formulas || []).length;
+      const summarySectionHtml = formulaCount > 0
+        ? '<section class="section">' +
+            '<div class="section-head"><h2 class="t-section">汇总</h2></div>' +
+            '<div class="list-group">' +
+              APP.ui.ListRow({
+                title: '公式墙',
+                subtitle: '汇总本科目全部 ' + formulaCount + ' 条公式 · 支持遮盖右侧自测',
+                href: '#/s/' + encodeURIComponent(sid) + '/formula',
+                rightHtml: '<span class="tabular">' + formulaCount + ' 条</span>'
+              }) +
+            '</div>' +
+          '</section>'
+        : '';
+
       const cramMenuLabel = plan.isCram ? '关闭考前突击' : '开启考前突击';
 
       container.innerHTML =
@@ -99,7 +114,7 @@
                 '</button>' +
                 '<div id="subjectMorePopover" class="more-popover"' + (moreOpen ? '' : ' hidden') + ' role="menu">' +
                   '<a href="#/s/' + encodeURIComponent(sid) + '/formula" class="more-item" role="menuitem">' +
-                    '<span class="more-item-left">' + icon('sigma', 'icon-sm') + '<span>公式速查</span></span>' +
+                    '<span class="more-item-left">' + icon('sigma', 'icon-sm') + '<span>公式墙</span></span>' +
                   '</a>' +
                   '<a href="#/s/' + encodeURIComponent(sid) + '/wrong" class="more-item" role="menuitem">' +
                     '<span class="more-item-left">' + icon('alert', 'icon-sm') + '<span>错题与收藏</span></span>' +
@@ -129,6 +144,8 @@
             '<div class="section-head"><h2 class="t-section">章节</h2></div>' +
             '<div class="list-group">' + chapterRowsHtml + '</div>' +
           '</section>' +
+
+          summarySectionHtml +
         '</div>';
 
       // 手机端底部固定唯一主按钮
