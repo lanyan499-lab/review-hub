@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 200" fill="none" role="img" aria-label="跳远技术环节与动作阶段时间轴：助跑、起跳、腾空、落地">
+  <defs>
+    <marker id="d18-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 1L9 5L0 9Z" fill="#2563eb"/>
+    </marker>
+  </defs>
+
+  <text x="210" y="18" text-anchor="middle" fill="currentColor" font-size="12" font-weight="700">技术环节与动作阶段（以跳远四个技术环节为例）</text>
+
+  <!-- 地面、起跳板与沙坑 -->
+  <line x1="16" y1="138" x2="292" y2="138" stroke="currentColor" stroke-width="2"/>
+  <rect x="136" y="136" width="22" height="5" fill="#f97316"/>
+  <path d="M292 138 L302 146 L396 146 L404 138" stroke="#f97316" stroke-width="2" fill="#f97316" fill-opacity="0.14"/>
+
+  <!-- 1. 助跑 -->
+  <g transform="translate(56, 98)">
+    <circle cx="8" cy="-26" r="7" stroke="currentColor" stroke-width="2"/>
+    <line x1="6" y1="-19" x2="-4" y2="8" stroke="currentColor" stroke-width="2.2"/>
+    <line x1="2" y1="-12" x2="18" y2="-4" stroke="currentColor" stroke-width="2"/>
+    <line x1="2" y1="-12" x2="-14" y2="-4" stroke="currentColor" stroke-width="2"/>
+    <line x1="-4" y1="8" x2="14" y2="38" stroke="currentColor" stroke-width="2.2"/>
+    <line x1="-4" y1="8" x2="-22" y2="30" stroke="currentColor" stroke-width="2.2"/>
+  </g>
+
+  <!-- 2. 起跳 -->
+  <g transform="translate(148, 92)">
+    <circle cx="4" cy="-30" r="7" stroke="currentColor" stroke-width="2"/>
+    <line x1="2" y1="-23" x2="-2" y2="6" stroke="currentColor" stroke-width="2.2"/>
+    <line x1="0" y1="-15" x2="20" y2="-28" stroke="currentColor" stroke-width="2"/>
+    <line x1="-2" y1="6" x2="-4" y2="44" stroke="currentColor" stroke-width="2.2"/>
+    <line x1="-2" y1="6" x2="18" y2="14" stroke="currentColor" stroke-width="2.2"/>
+    <line x1="18" y1="14" x2="14" y2="34" stroke="currentColor" stroke-width="2.2"/>
+    <line x1="14" y1="-4" x2="36" y2="-24" stroke="#2563eb" stroke-width="2" marker-end="url(#d18-b)"/>
+  </g>
+
+  <!-- 3. 腾空 -->
+  <g transform="translate(246, 66)">
+    <circle cx="6" cy="-22" r="7" stroke="currentColor" stroke-width="2"/>
+    <line x1="4" y1="-15" x2="-2" y2="10" stroke="currentColor" stroke-width="2.2"/>
+    <line x1="2" y1="-8" x2="22" y2="-16" stroke="currentColor" stroke-width="2"/>
+    <line x1="-2" y1="10" x2="22" y2="16" stroke="currentColor" stroke-width="2.2"/>
+    <line x1="22" y1="16" x2="30" y2="30" stroke="currentColor" stroke-width="2.2"/>
+    <line x1="-2" y1="10" x2="-18" y2="28" stroke="currentColor" stroke-width="2.2"/>
+  </g>
+  <!-- 抛物线虚线 -->
+  <path d="M154 78 Q242 28 336 96" stroke="#2563eb" stroke-opacity="0.45" stroke-width="1.8" stroke-dasharray="4 3"/>
+
+  <!-- 4. 落地 -->
+  <g transform="translate(342, 108)">
+    <circle cx="-12" cy="-22" r="7" stroke="currentColor" stroke-width="2"/>
+    <line x1="-10" y1="-15" x2="-2" y2="8" stroke="currentColor" stroke-width="2.2"/>
+    <line x1="-6" y1="-8" x2="14" y2="-2" stroke="currentColor" stroke-width="2"/>
+    <line x1="-2" y1="8" x2="22" y2="22" stroke="currentColor" stroke-width="2.2"/>
+    <line x1="22" y1="22" x2="16" y2="36" stroke="currentColor" stroke-width="2.2"/>
+  </g>
+
+  <!-- 时间轴标签 -->
+  <line x1="24" y1="164" x2="392" y2="164" stroke="#2563eb" stroke-width="2" marker-end="url(#d18-b)"/>
+  <circle cx="58" cy="164" r="4" fill="#2563eb"/>
+  <circle cx="150" cy="164" r="4" fill="#f97316"/>
+  <circle cx="246" cy="164" r="4" fill="#2563eb"/>
+  <circle cx="346" cy="164" r="4" fill="#2563eb"/>
+
+  <text x="58" y="182" text-anchor="middle" fill="currentColor" font-size="10.5" font-weight="700">1. 助跑</text>
+  <text x="150" y="182" text-anchor="middle" fill="#f97316" font-size="10.5" font-weight="700">2. 起跳</text>
+  <text x="246" y="182" text-anchor="middle" fill="currentColor" font-size="10.5" font-weight="700">3. 腾空</text>
+  <text x="346" y="182" text-anchor="middle" fill="currentColor" font-size="10.5" font-weight="700">4. 落地</text>
+  <text x="210" y="196" text-anchor="middle" fill="currentColor" opacity="0.72" font-size="9">每个技术环节内部按姿态/肌肉工作性质进一步划分为动作阶段</text>
+</svg>

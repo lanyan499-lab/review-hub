@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 200" fill="none" role="img" aria-label="骨杠杆三类示意：第一类平衡杠杆抬头、第二类省力杠杆提踵、第三类速度杠杆屈肘弯举">
+  <defs>
+    <marker id="d01-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 1L9 5L0 9Z" fill="#2563eb"/>
+    </marker>
+    <marker id="d01-o" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 1L9 5L0 9Z" fill="#f97316"/>
+    </marker>
+  </defs>
+
+  <!-- Ⅰ类：平衡杠杆（抬头） -->
+  <g transform="translate(8,8)">
+    <rect x="0" y="0" width="128" height="184" rx="8" stroke="currentColor" stroke-opacity="0.2" stroke-width="1.5"/>
+    <text x="64" y="20" text-anchor="middle" fill="currentColor" font-size="12" font-weight="700">Ⅰ类 · 平衡杠杆</text>
+    <text x="64" y="36" text-anchor="middle" fill="currentColor" opacity="0.7" font-size="10">抬头（寰枕关节）</text>
+    <!-- 杠杆与支点 -->
+    <line x1="18" y1="106" x2="110" y2="106" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+    <polygon points="64,108 56,124 72,124" fill="#f97316"/>
+    <text x="64" y="138" text-anchor="middle" fill="#f97316" font-size="10" font-weight="700">支点▲</text>
+    <!-- 阻力↓（头重） -->
+    <line x1="28" y1="62" x2="28" y2="98" stroke="currentColor" stroke-width="2" marker-end="url(#d01-o)"/>
+    <text x="28" y="56" text-anchor="middle" fill="#f97316" font-size="10">阻力↓</text>
+    <!-- 动力↓（颈伸肌后拉平衡） -->
+    <line x1="100" y1="108" x2="100" y2="146" stroke="#2563eb" stroke-width="2" marker-end="url(#d01-b)"/>
+    <text x="100" y="160" text-anchor="middle" fill="#2563eb" font-size="10" font-weight="600">动力(颈肌)</text>
+    <text x="64" y="176" text-anchor="middle" fill="currentColor" opacity="0.75" font-size="9.5">支点在动力与阻力之间</text>
+  </g>
+
+  <!-- Ⅱ类：省力杠杆（提踵） -->
+  <g transform="translate(146,8)">
+    <rect x="0" y="0" width="128" height="184" rx="8" stroke="currentColor" stroke-opacity="0.2" stroke-width="1.5"/>
+    <text x="64" y="20" text-anchor="middle" fill="currentColor" font-size="12" font-weight="700">Ⅱ类 · 省力杠杆</text>
+    <text x="64" y="36" text-anchor="middle" fill="currentColor" opacity="0.7" font-size="10">提踵（跖趾关节）</text>
+    <!-- 足部杠杆 -->
+    <line x1="20" y1="114" x2="110" y2="104" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+    <polygon points="22,116 14,132 30,132" fill="#f97316"/>
+    <text x="24" y="146" text-anchor="middle" fill="#f97316" font-size="10" font-weight="700">支点▲</text>
+    <!-- 阻力↓（体重居中） -->
+    <line x1="62" y1="62" x2="62" y2="102" stroke="#f97316" stroke-width="2" marker-end="url(#d01-o)"/>
+    <text x="62" y="56" text-anchor="middle" fill="#f97316" font-size="10">阻力↓(体重)</text>
+    <!-- 动力↑（跟腱上提） -->
+    <line x1="104" y1="102" x2="104" y2="62" stroke="#2563eb" stroke-width="2" marker-end="url(#d01-b)"/>
+    <text x="102" y="56" text-anchor="middle" fill="#2563eb" font-size="10" font-weight="600">动力↑</text>
+    <text x="64" y="176" text-anchor="middle" fill="currentColor" opacity="0.75" font-size="9.5">动力臂 &gt; 阻力臂（省力）</text>
+  </g>
+
+  <!-- Ⅲ类：速度杠杆（屈肘弯举） -->
+  <g transform="translate(284,8)">
+    <rect x="0" y="0" width="128" height="184" rx="8" stroke="currentColor" stroke-opacity="0.2" stroke-width="1.5"/>
+    <text x="64" y="20" text-anchor="middle" fill="currentColor" font-size="12" font-weight="700">Ⅲ类 · 速度杠杆</text>
+    <text x="64" y="36" text-anchor="middle" fill="currentColor" opacity="0.7" font-size="10">屈肘弯举（肘关节）</text>
+    <!-- 前臂杠杆 -->
+    <line x1="20" y1="108" x2="108" y2="108" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+    <polygon points="22,110 14,126 30,126" fill="#f97316"/>
+    <text x="24" y="140" text-anchor="middle" fill="#f97316" font-size="10" font-weight="700">支点▲</text>
+    <!-- 动力↑（肱二头肌靠肘） -->
+    <line x1="50" y1="106" x2="50" y2="64" stroke="#2563eb" stroke-width="2" marker-end="url(#d01-b)"/>
+    <text x="50" y="56" text-anchor="middle" fill="#2563eb" font-size="10" font-weight="600">动力↑</text>
+    <!-- 阻力↓（哑铃/前臂） -->
+    <circle cx="104" cy="108" r="5" fill="currentColor" opacity="0.8"/>
+    <line x1="104" y1="114" x2="104" y2="152" stroke="#f97316" stroke-width="2" marker-end="url(#d01-o)"/>
+    <text x="100" y="164" text-anchor="middle" fill="#f97316" font-size="10">阻力↓</text>
+    <text x="64" y="176" text-anchor="middle" fill="currentColor" opacity="0.75" font-size="9.5">动力臂 &lt; 阻力臂（获高速度）</text>
+  </g>
+</svg>

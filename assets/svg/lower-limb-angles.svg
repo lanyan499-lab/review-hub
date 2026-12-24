@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 215" fill="none" role="img" aria-label="下肢三环节姿态图：屈髋45度、屈膝60度、跖屈30度的相对关节角标注">
+  <defs>
+    <marker id="d25-o" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M0 1L9 5L0 9Z" fill="#f97316"/>
+    </marker>
+  </defs>
+
+  <text x="210" y="18" text-anchor="middle" fill="currentColor" font-size="12" font-weight="700">下肢三环节姿态图：屈髋 45° · 屈膝 60° · 跖屈 30°</text>
+
+  <!-- 躯干参考线与髋关节 (130, 56) -->
+  <line x1="130" y1="28" x2="130" y2="56" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+  <text x="122" y="42" text-anchor="end" fill="currentColor" font-size="10">躯干</text>
+
+  <!-- 髋关节解剖位 0° 竖直向下虚线 -->
+  <line x1="130" y1="56" x2="130" y2="132" stroke="currentColor" stroke-opacity="0.45" stroke-width="1.6" stroke-dasharray="4 3"/>
+  <text x="124" y="128" text-anchor="end" fill="currentColor" opacity="0.7" font-size="9">0°基准</text>
+
+  <!-- 大腿：相对竖直向下向前(右)屈 45°，长 72px -> 膝(181, 107) -->
+  <line x1="130" y1="56" x2="181" y2="107" stroke="#2563eb" stroke-width="3.2" stroke-linecap="round"/>
+  <text x="168" y="76" fill="#2563eb" font-size="10" font-weight="700">大腿</text>
+
+  <!-- 屈髋 45° 弧线 -->
+  <path d="M130 92 A36 36 0 0 0 155.5 81.5" stroke="#f97316" stroke-width="2" marker-end="url(#d25-o)"/>
+  <text x="150" y="102" fill="#f97316" font-size="10.5" font-weight="700">屈髋 45°</text>
+
+  <!-- 大腿延长线（膝关节 0° 伸直基准线）：从 (181,107) 沿 45° 继续至 (225, 151) -->
+  <line x1="181" y1="107" x2="225" y2="151" stroke="currentColor" stroke-opacity="0.45" stroke-width="1.6" stroke-dasharray="4 3"/>
+  <text x="228" y="142" fill="currentColor" opacity="0.72" font-size="9">膝 0° 延长线</text>
+
+  <!-- 小腿：从大腿延长线(与竖直成 +45°) 向后弯曲 60° => 与竖直成 -15° (向左下偏 15°)，长 68px -> 踝(163, 173) -->
+  <line x1="181" y1="107" x2="163" y2="173" stroke="#2563eb" stroke-width="3.2" stroke-linecap="round"/>
+  <text x="158" y="148" text-anchor="end" fill="#2563eb" font-size="10" font-weight="700">小腿</text>
+
+  <!-- 屈膝 60° 弧线（从大腿延长线向后扫至小腿） -->
+  <path d="M206 132 A35 35 0 0 1 172 141" stroke="#f97316" stroke-width="2" marker-end="url(#d25-o)"/>
+  <text x="196" y="160" text-anchor="middle" fill="#f97316" font-size="10.5" font-weight="700">屈膝 60°</text>
+
+  <!-- 踝关节 0° 解剖位参考线（垂直小腿向前 90° => 水平略向右上方 +15°） -->
+  <line x1="163" y1="173" x2="212" y2="186" stroke="currentColor" stroke-opacity="0.45" stroke-width="1.6" stroke-dasharray="4 3"/>
+  <text x="216" y="188" fill="currentColor" opacity="0.7" font-size="9">踝 0°(90°中立位)</text>
+
+  <!-- 足部：从踝中立位向下跖屈 30°（向量方向约向右下方 45°），长 44px -> 足尖(194, 204) -->
+  <line x1="163" y1="173" x2="196" y2="203" stroke="#2563eb" stroke-width="3.2" stroke-linecap="round"/>
+
+  <!-- 跖屈 30° 弧线 -->
+  <path d="M194 181 A32 32 0 0 1 186 194" stroke="#f97316" stroke-width="2"/>
+  <text x="200" y="206" fill="#f97316" font-size="10.5" font-weight="700">跖屈 30°</text>
+
+  <!-- 三个关节点圆点 -->
+  <circle cx="130" cy="56" r="5" fill="#f97316"/>
+  <text x="118" y="60" text-anchor="end" fill="currentColor" font-size="10.5" font-weight="700">髋</text>
+  <circle cx="181" cy="107" r="5" fill="#f97316"/>
+  <text x="192" y="106" fill="currentColor" font-size="10.5" font-weight="700">膝</text>
+  <circle cx="163" cy="173" r="5" fill="#f97316"/>
+  <text x="152" y="177" text-anchor="end" fill="currentColor" font-size="10.5" font-weight="700">踝</text>
+
+  <!-- 右侧作图要点说明框 -->
+  <g transform="translate(274, 38)">
+    <rect x="0" y="0" width="134" height="120" rx="8" fill="currentColor" fill-opacity="0.04" stroke="currentColor" stroke-opacity="0.22"/>
+    <text x="10" y="20" fill="currentColor" font-size="10.5" font-weight="700">作图评分要点：</text>
+    <text x="10" y="40" fill="currentColor" font-size="9.5">• 解剖位关节角 = 0°</text>
+    <text x="10" y="58" fill="#f97316" font-size="9.5" font-weight="600">• 屈髋 45°：大腿前抬</text>
+    <text x="10" y="76" fill="#f97316" font-size="9.5" font-weight="600">• 屈膝 60°：相对延长线</text>
+    <text x="18" y="90" fill="currentColor" opacity="0.78" font-size="9">向后屈（夹角 120°）</text>
+    <text x="10" y="108" fill="#f97316" font-size="9.5" font-weight="600">• 跖屈 30°：脚背下绷</text>
+  </g>
+</svg>

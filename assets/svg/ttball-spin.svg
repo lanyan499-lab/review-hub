@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 200" fill="none" role="img" aria-label="增大乒乓球旋转速度原理图：摩擦球上部、加大摩擦距离、加快挥臂速度">
+  <defs>
+    <marker id="d14-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 1L9 5L0 9Z" fill="#2563eb"/>
+    </marker>
+    <marker id="d14-o" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 1L9 5L0 9Z" fill="#f97316"/>
+    </marker>
+  </defs>
+
+  <text x="210" y="18" text-anchor="middle" fill="currentColor" font-size="12" font-weight="700">增大乒乓球旋转速度的力学方法（动量矩定理）</text>
+
+  <!-- 乒乓球 -->
+  <circle cx="215" cy="116" r="34" fill="#f97316" fill-opacity="0.12" stroke="currentColor" stroke-width="2.2"/>
+  <circle cx="215" cy="116" r="3" fill="currentColor"/>
+  <!-- 顺时针强烈上旋箭头 -->
+  <path d="M196 100 A24 24 0 0 1 236 104" stroke="#f97316" stroke-width="2.5" marker-end="url(#d14-o)"/>
+  <path d="M234 132 A24 24 0 0 1 194 128" stroke="#f97316" stroke-width="2.5" marker-end="url(#d14-o)"/>
+  <text x="215" y="121" text-anchor="middle" fill="#f97316" font-size="11" font-weight="700">强旋转 ω↑</text>
+
+  <!-- 力臂 r（球心到切向摩擦点，偏心力矩最大） -->
+  <line x1="215" y1="116" x2="215" y2="82" stroke="#f97316" stroke-width="1.8" stroke-dasharray="4 3"/>
+  <text x="223" y="102" fill="#f97316" font-size="10" font-weight="700">力臂最大</text>
+
+  <!-- 球拍与切向摩擦轨迹（擦球上部） -->
+  <rect x="92" y="64" width="54" height="12" rx="5" transform="rotate(-12 119 70)" fill="currentColor" fill-opacity="0.15" stroke="currentColor" stroke-width="2"/>
+  <line x1="90" y1="76" x2="72" y2="96" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+  <text x="86" y="114" text-anchor="middle" fill="currentColor" font-size="10">球拍</text>
+
+  <!-- 长切向摩擦箭头 -->
+  <path d="M128 84 L318 68" stroke="#2563eb" stroke-width="3" marker-end="url(#d14-b)"/>
+  <text x="226" y="56" text-anchor="middle" fill="#2563eb" font-size="11" font-weight="700">① 尽量摩擦球的上部（切向偏心力矩）</text>
+
+  <!-- 三大要点标签 -->
+  <rect x="26" y="158" width="118" height="30" rx="6" fill="currentColor" fill-opacity="0.06" stroke="currentColor" stroke-opacity="0.22"/>
+  <text x="85" y="177" text-anchor="middle" fill="currentColor" font-size="10" font-weight="600">1. 摩擦球的上部</text>
+
+  <rect x="152" y="158" width="118" height="30" rx="6" fill="#2563eb" fill-opacity="0.1" stroke="#2563eb" stroke-opacity="0.35"/>
+  <text x="211" y="177" text-anchor="middle" fill="#2563eb" font-size="10" font-weight="700">2. 加大摩擦距离 ↑</text>
+
+  <rect x="278" y="158" width="118" height="30" rx="6" fill="#f97316" fill-opacity="0.1" stroke="#f97316" stroke-opacity="0.35"/>
+  <text x="337" y="177" text-anchor="middle" fill="#f97316" font-size="10" font-weight="700">3. 增加挥臂速度 ↑</text>
+</svg>

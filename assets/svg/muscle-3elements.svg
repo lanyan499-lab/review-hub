@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 205" fill="none" role="img" aria-label="肌肉结构三元素力学模型：收缩元CE、串联弹性元SEC与并联弹性元PEC">
+  <text x="210" y="18" text-anchor="middle" fill="currentColor" font-size="12" font-weight="700">肌肉结构三元素模型（Hill 模型 · P108-109）</text>
+
+  <!-- 左端固定连接点与右端肌腱输出端 -->
+  <line x1="26" y1="96" x2="66" y2="96" stroke="currentColor" stroke-width="2.6"/>
+  <circle cx="26" cy="96" r="4.5" fill="currentColor"/>
+  <line x1="354" y1="96" x2="394" y2="96" stroke="currentColor" stroke-width="2.6"/>
+  <circle cx="394" cy="96" r="4.5" fill="currentColor"/>
+
+  <!-- 并联分叉竖线 -->
+  <line x1="66" y1="56" x2="66" y2="136" stroke="currentColor" stroke-width="2.2"/>
+  <line x1="354" y1="56" x2="354" y2="136" stroke="currentColor" stroke-width="2.2"/>
+
+  <!-- 上支路：收缩元 CE + 串联弹性元 SEC -->
+  <line x1="66" y1="56" x2="94" y2="56" stroke="currentColor" stroke-width="2.2"/>
+  <!-- 收缩元（CE 滑丝符号） -->
+  <rect x="94" y="40" width="96" height="32" rx="6" fill="#2563eb" fill-opacity="0.12" stroke="#2563eb" stroke-width="2.2"/>
+  <line x1="112" y1="51" x2="146" y2="51" stroke="#2563eb" stroke-width="2"/>
+  <line x1="138" y1="61" x2="172" y2="61" stroke="#2563eb" stroke-width="2"/>
+  <text x="142" y="34" text-anchor="middle" fill="#2563eb" font-size="11" font-weight="700">① 收缩元 (CE)</text>
+  <text x="142" y="86" text-anchor="middle" fill="currentColor" opacity="0.82" font-size="9.5">肌动/肌球蛋白 · 主动张力</text>
+
+  <!-- 连接线 -->
+  <line x1="190" y1="56" x2="220" y2="56" stroke="currentColor" stroke-width="2.2"/>
+
+  <!-- 串联弹性元（SEC 弹簧） -->
+  <path d="M220 56 L228 44 L240 68 L252 44 L264 68 L276 44 L288 68 L300 44 L308 56" stroke="#f97316" stroke-width="2.4" stroke-linejoin="round"/>
+  <line x1="308" y1="56" x2="354" y2="56" stroke="currentColor" stroke-width="2.2"/>
+  <text x="264" y="34" text-anchor="middle" fill="#f97316" font-size="11" font-weight="700">② 串联弹性元 (SEC)</text>
+  <text x="264" y="86" text-anchor="middle" fill="currentColor" opacity="0.82" font-size="9.5">肌微丝/横桥/闰盘 · 固有弹性</text>
+
+  <!-- 下支路：并联弹性元 PEC（弹簧） -->
+  <line x1="66" y1="136" x2="152" y2="136" stroke="currentColor" stroke-width="2.2"/>
+  <path d="M152 136 L160 124 L172 148 L184 124 L196 148 L208 124 L220 148 L232 124 L244 148 L256 124 L264 136" stroke="#2563eb" stroke-width="2.4" stroke-linejoin="round"/>
+  <line x1="264" y1="136" x2="354" y2="136" stroke="currentColor" stroke-width="2.2"/>
+  <text x="210" y="118" text-anchor="middle" fill="#2563eb" font-size="11" font-weight="700">③ 并联弹性元 (PEC)</text>
+  <text x="210" y="164" text-anchor="middle" fill="currentColor" opacity="0.82" font-size="9.5">肌内膜/肌束膜等结缔组织 · 被牵拉产生被动张力</text>
+
+  <!-- 底部总结 -->
+  <text x="210" y="191" text-anchor="middle" fill="currentColor" font-size="10" font-weight="600">多模型串联构成肌肉长度，并联构成肌肉厚度，混联构成整块肌肉</text>
+</svg>

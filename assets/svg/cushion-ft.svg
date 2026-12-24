@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 200" fill="none" role="img" aria-label="缓冲与落地缓冲力-时间曲线对比图：冲量面积相等，屈膝缓冲延长作用时间并降低峰值冲击力">
+  <defs>
+    <marker id="d08-c" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M0 1L9 5L0 9Z" fill="currentColor"/>
+    </marker>
+  </defs>
+
+  <text x="210" y="18" text-anchor="middle" fill="currentColor" font-size="12" font-weight="700">落地缓冲原理（动量定理 FΔt = mvₜ − mv₀）</text>
+
+  <!-- 坐标轴 -->
+  <line x1="46" y1="162" x2="394" y2="162" stroke="currentColor" stroke-width="2" marker-end="url(#d08-c)"/>
+  <line x1="46" y1="162" x2="46" y2="30" stroke="currentColor" stroke-width="2" marker-end="url(#d08-c)"/>
+  <text x="40" y="34" text-anchor="end" fill="currentColor" font-size="11" font-weight="700">力 F</text>
+  <text x="394" y="178" text-anchor="end" fill="currentColor" font-size="11" font-weight="700">时间 t</text>
+
+  <!-- 硬着地曲线（尖峰、作用时间短） -->
+  <path d="M62 162 Q86 24 114 162 Z" fill="#f97316" fill-opacity="0.22" stroke="#f97316" stroke-width="2.5"/>
+  <text x="90" y="42" fill="#f97316" font-size="10.5" font-weight="700">硬着地（尖峰高、Δt₁ 短）</text>
+  <line x1="62" y1="170" x2="114" y2="170" stroke="#f97316" stroke-width="2"/>
+  <text x="88" y="184" text-anchor="middle" fill="#f97316" font-size="10">Δt₁</text>
+
+  <!-- 屈膝缓冲曲线（矮宽、作用时间长、面积与硬着地相等） -->
+  <path d="M148 162 Q256 88 364 162 Z" fill="#2563eb" fill-opacity="0.2" stroke="#2563eb" stroke-width="2.5"/>
+  <text x="256" y="114" text-anchor="middle" fill="#2563eb" font-size="11" font-weight="700">屈膝缓冲（由伸展到屈曲）</text>
+  <text x="256" y="130" text-anchor="middle" fill="#2563eb" font-size="10">延长作用时间 Δt₂ → 减少峰值冲力 F</text>
+  <line x1="148" y1="170" x2="364" y2="170" stroke="#2563eb" stroke-width="2"/>
+  <text x="256" y="184" text-anchor="middle" fill="#2563eb" font-size="10" font-weight="600">Δt₂（时间显著延长）</text>
+
+  <!-- 面积相等标签 -->
+  <rect x="234" y="48" width="154" height="36" rx="6" fill="currentColor" fill-opacity="0.06" stroke="currentColor" stroke-opacity="0.25"/>
+  <text x="311" y="64" text-anchor="middle" fill="currentColor" font-size="10.5" font-weight="700">两块阴影面积相等</text>
+  <text x="311" y="78" text-anchor="middle" fill="currentColor" opacity="0.8" font-size="9.5">冲量 I = FΔt = 动量改变量相同</text>
+</svg>

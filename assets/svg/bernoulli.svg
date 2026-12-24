@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 200" fill="none" role="img" aria-label="伯努利定律变截面管道示意图：细段流线密、流速大、压强小">
+  <defs>
+    <marker id="d05-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 1L9 5L0 9Z" fill="#2563eb"/>
+    </marker>
+  </defs>
+
+  <text x="210" y="18" text-anchor="middle" fill="currentColor" font-size="12" font-weight="700">伯努利定律（变截面管道）</text>
+
+  <!-- 测压管（左宽管液柱高，中细管液柱低，右宽管液柱高） -->
+  <!-- 左测压管 -->
+  <rect x="78" y="30" width="12" height="44" stroke="currentColor" stroke-width="1.5"/>
+  <rect x="79.5" y="40" width="9" height="34" fill="#2563eb" fill-opacity="0.45"/>
+  <text x="84" y="27" text-anchor="middle" fill="currentColor" font-size="9.5">P₁ 大</text>
+  <!-- 中测压管 -->
+  <rect x="204" y="30" width="12" height="66" stroke="#f97316" stroke-width="1.5"/>
+  <rect x="205.5" y="76" width="9" height="20" fill="#f97316" fill-opacity="0.55"/>
+  <text x="210" y="27" text-anchor="middle" fill="#f97316" font-size="10" font-weight="700">P₂ 小</text>
+  <!-- 右测压管 -->
+  <rect x="330" y="30" width="12" height="44" stroke="currentColor" stroke-width="1.5"/>
+  <rect x="331.5" y="42" width="9" height="32" fill="#2563eb" fill-opacity="0.45"/>
+  <text x="336" y="27" text-anchor="middle" fill="currentColor" font-size="9.5">P₃ 大</text>
+
+  <!-- 变截面管道上下壁 -->
+  <path d="M26 74 L125 74 C155 74, 165 96, 185 96 L235 96 C255 96, 265 74, 295 74 L394 74" stroke="currentColor" stroke-width="2.2"/>
+  <path d="M26 154 L125 154 C155 154, 165 132, 185 132 L235 132 C255 132, 265 154, 295 154 L394 154" stroke="currentColor" stroke-width="2.2"/>
+
+  <!-- 三条流线：细段密集 -->
+  <path d="M36 92 L125 92 C155 92, 165 105, 185 105 L235 105 C255 105, 265 92, 295 92 L382 92" stroke="#2563eb" stroke-width="1.8" marker-end="url(#d05-b)"/>
+  <path d="M36 114 L382 114" stroke="#2563eb" stroke-width="2" marker-end="url(#d05-b)"/>
+  <path d="M36 136 L125 136 C155 136, 165 123, 185 123 L235 123 C255 123, 265 136, 295 136 L382 136" stroke="#2563eb" stroke-width="1.8" marker-end="url(#d05-b)"/>
+
+  <!-- 细段流速强调箭头 -->
+  <line x1="186" y1="114" x2="236" y2="114" stroke="#f97316" stroke-width="2.6" marker-end="url(#d05-b)"/>
+
+  <!-- 底部说明 -->
+  <text x="84" y="174" text-anchor="middle" fill="currentColor" font-size="10.5">粗段：流速小</text>
+  <text x="84" y="189" text-anchor="middle" fill="currentColor" opacity="0.78" font-size="10">压强大</text>
+
+  <text x="210" y="174" text-anchor="middle" fill="#f97316" font-size="11" font-weight="700">细段：流线密 · 流速大</text>
+  <text x="210" y="189" text-anchor="middle" fill="#f97316" font-size="10.5" font-weight="700">压强小</text>
+
+  <text x="336" y="174" text-anchor="middle" fill="currentColor" font-size="10.5">粗段：流速小</text>
+  <text x="336" y="189" text-anchor="middle" fill="currentColor" opacity="0.78" font-size="10">压强大</text>
+</svg>

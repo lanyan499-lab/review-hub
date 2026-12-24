@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 200" fill="none" role="img" aria-label="稳定角与支撑面积对比图">
+  <defs>
+    <marker id="d02-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 1L9 5L0 9Z" fill="#2563eb"/>
+    </marker>
+  </defs>
+
+  <!-- 左侧：侧视人体与稳定角 θ -->
+  <text x="108" y="18" text-anchor="middle" fill="currentColor" font-size="12" font-weight="700">侧视：稳定角 θ</text>
+  <!-- 地面 -->
+  <line x1="18" y1="170" x2="205" y2="170" stroke="currentColor" stroke-width="2"/>
+  <!-- 火柴人 -->
+  <circle cx="100" cy="40" r="10" stroke="currentColor" stroke-width="2"/>
+  <line x1="100" y1="50" x2="100" y2="105" stroke="currentColor" stroke-width="2"/>
+  <line x1="100" y1="64" x2="82" y2="92" stroke="currentColor" stroke-width="2"/>
+  <line x1="100" y1="64" x2="118" y2="92" stroke="currentColor" stroke-width="2"/>
+  <line x1="100" y1="105" x2="82" y2="168" stroke="currentColor" stroke-width="2"/>
+  <line x1="100" y1="105" x2="124" y2="168" stroke="currentColor" stroke-width="2"/>
+  <!-- 支撑面线段 -->
+  <line x1="74" y1="170" x2="144" y2="170" stroke="#2563eb" stroke-width="4" stroke-linecap="round"/>
+  <text x="109" y="186" text-anchor="middle" fill="#2563eb" font-size="10" font-weight="600">支撑面边缘</text>
+
+  <!-- 重心与重力作用线 -->
+  <circle cx="100" cy="96" r="5" fill="#f97316"/>
+  <text x="72" y="99" text-anchor="end" fill="#f97316" font-size="10.5" font-weight="700">重心</text>
+  <line x1="100" y1="101" x2="100" y2="165" stroke="#2563eb" stroke-width="2" stroke-dasharray="4 3" marker-end="url(#d02-b)"/>
+  <!-- 重心至支撑面边缘连线 -->
+  <line x1="100" y1="96" x2="144" y2="170" stroke="#f97316" stroke-width="2"/>
+  <!-- 夹角弧 -->
+  <path d="M100 132 A36 36 0 0 0 118.5 127" stroke="#f97316" stroke-width="2"/>
+  <text x="115" y="143" fill="#f97316" font-size="12" font-weight="700">θ</text>
+  <text x="148" y="114" fill="currentColor" opacity="0.8" font-size="9.5">重力作用线与</text>
+  <text x="148" y="126" fill="currentColor" opacity="0.8" font-size="9.5">边缘连线夹角</text>
+
+  <!-- 分割线 -->
+  <line x1="220" y1="14" x2="220" y2="188" stroke="currentColor" stroke-opacity="0.2" stroke-dasharray="4 4"/>
+
+  <!-- 右侧：俯视支撑面积对比 -->
+  <text x="320" y="18" text-anchor="middle" fill="currentColor" font-size="12" font-weight="700">俯视：支撑面积对比</text>
+  <!-- 宽站距 -->
+  <polygon points="245,52 385,52 392,92 238,92" fill="#2563eb" fill-opacity="0.14" stroke="#2563eb" stroke-width="1.8" stroke-dasharray="4 2"/>
+  <rect x="242" y="54" width="18" height="36" rx="6" fill="currentColor" fill-opacity="0.2" stroke="currentColor" stroke-width="2"/>
+  <rect x="370" y="54" width="18" height="36" rx="6" fill="currentColor" fill-opacity="0.2" stroke="currentColor" stroke-width="2"/>
+  <text x="315" y="75" text-anchor="middle" fill="#2563eb" font-size="10.5" font-weight="700">宽站距（面积大·稳）</text>
+  <text x="315" y="46" text-anchor="middle" fill="currentColor" opacity="0.7" font-size="9.5">含各支撑部位表面积 + 之间所围面积</text>
+
+  <!-- 窄站距 -->
+  <polygon points="292,126 338,126 340,162 290,162" fill="#f97316" fill-opacity="0.16" stroke="#f97316" stroke-width="1.8" stroke-dasharray="4 2"/>
+  <rect x="292" y="126" width="16" height="36" rx="6" fill="currentColor" fill-opacity="0.2" stroke="currentColor" stroke-width="2"/>
+  <rect x="322" y="126" width="16" height="36" rx="6" fill="currentColor" fill-opacity="0.2" stroke="currentColor" stroke-width="2"/>
+  <text x="315" y="180" text-anchor="middle" fill="#f97316" font-size="10.5" font-weight="700">窄站距（面积小·易倾倒）</text>
+</svg>

@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 200" fill="none" role="img" aria-label="肌肉松弛特性曲线图：被拉长的肌肉在长度恒定时，张力随时间延长而下降">
+  <defs>
+    <marker id="d23-c" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M0 1L9 5L0 9Z" fill="currentColor"/>
+    </marker>
+    <marker id="d23-o" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 1L9 5L0 9Z" fill="#f97316"/>
+    </marker>
+  </defs>
+
+  <text x="210" y="18" text-anchor="middle" fill="currentColor" font-size="12" font-weight="700">肌肉松弛（黏弹性体特性 · P114）</text>
+
+  <!-- 左侧：长度恒定阶跃示意图 -->
+  <g transform="translate(18, 36)">
+    <text x="72" y="12" text-anchor="middle" fill="currentColor" font-size="10.5" font-weight="700">① 肌肉被拉长并保持恒定</text>
+    <line x1="16" y1="118" x2="142" y2="118" stroke="currentColor" stroke-width="1.8" marker-end="url(#d23-c)"/>
+    <line x1="16" y1="118" x2="16" y2="26" stroke="currentColor" stroke-width="1.8" marker-end="url(#d23-c)"/>
+    <text x="12" y="30" text-anchor="end" fill="currentColor" font-size="9.5">长度 L</text>
+    <text x="142" y="132" text-anchor="end" fill="currentColor" font-size="9.5">时间 t</text>
+    <path d="M16 118 L34 118 L34 52 L134 52" stroke="#2563eb" stroke-width="2.6"/>
+    <text x="84" y="45" text-anchor="middle" fill="#2563eb" font-size="10" font-weight="700">拉长长度恒定</text>
+    <text x="78" y="148" text-anchor="middle" fill="currentColor" opacity="0.78" font-size="9.5">长度不变（静力牵拉）</text>
+  </g>
+
+  <!-- 右侧：张力随时间下降（应力松弛） -->
+  <g transform="translate(186, 36)">
+    <text x="110" y="12" text-anchor="middle" fill="#f97316" font-size="10.5" font-weight="700">② 张力随时间延长而下降</text>
+    <line x1="20" y1="118" x2="212" y2="118" stroke="currentColor" stroke-width="1.8" marker-end="url(#d23-c)"/>
+    <line x1="20" y1="118" x2="20" y2="26" stroke="currentColor" stroke-width="1.8" marker-end="url(#d23-c)"/>
+    <text x="16" y="30" text-anchor="end" fill="currentColor" font-size="9.5">张力 F</text>
+    <text x="212" y="132" text-anchor="end" fill="currentColor" font-size="9.5">时间 t</text>
+
+    <!-- 衰减曲线 -->
+    <path d="M20 118 L38 118 L38 38 C64 78, 112 90, 200 94" stroke="#f97316" stroke-width="2.8"/>
+    <line x1="38" y1="38" x2="200" y2="38" stroke="currentColor" stroke-opacity="0.3" stroke-dasharray="4 3"/>
+    <circle cx="38" cy="38" r="4" fill="#f97316"/>
+    <text x="48" y="34" fill="#f97316" font-size="9.5" font-weight="700">初始峰值张力</text>
+
+    <!-- 下降箭头标注 -->
+    <line x1="128" y1="42" x2="128" y2="84" stroke="#f97316" stroke-width="2" marker-end="url(#d23-o)"/>
+    <text x="136" y="66" fill="#f97316" font-size="10" font-weight="700">张力下降</text>
+    <text x="136" y="79" fill="currentColor" opacity="0.8" font-size="9">弹性势能逐渐耗散</text>
+
+    <text x="112" y="148" text-anchor="middle" fill="currentColor" opacity="0.78" font-size="9.5">由串联与并联弹性元黏弹性决定</text>
+  </g>
+</svg>

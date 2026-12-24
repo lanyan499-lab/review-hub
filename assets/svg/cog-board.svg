@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 205" fill="none" role="img" aria-label="重心板直接测量人体一维重心原理图：W·X + W'·L' = N·L，X = (N·L - W'·L') / W">
+  <defs>
+    <marker id="d11-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 1L9 5L0 9Z" fill="#2563eb"/>
+    </marker>
+    <marker id="d11-o" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 1L9 5L0 9Z" fill="#f97316"/>
+    </marker>
+  </defs>
+
+  <text x="210" y="18" text-anchor="middle" fill="currentColor" font-size="12" font-weight="700">重心板测量人体一维重心（合力矩原理 · P63）</text>
+
+  <!-- 仰卧人体火柴人 -->
+  <circle cx="318" cy="66" r="10" stroke="currentColor" stroke-width="2"/>
+  <line x1="308" y1="70" x2="215" y2="74" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="292" y1="72" x2="245" y2="64" stroke="currentColor" stroke-width="2"/>
+  <line x1="215" y1="74" x2="104" y2="78" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="104" y1="78" x2="96" y2="66" stroke="currentColor" stroke-width="2"/>
+
+  <!-- 重心板 -->
+  <rect x="66" y="84" width="288" height="12" rx="3" fill="currentColor" fill-opacity="0.1" stroke="currentColor" stroke-width="2"/>
+
+  <!-- 左端支点▲ -->
+  <polygon points="74,97 64,116 84,116" fill="#f97316"/>
+  <text x="74" y="130" text-anchor="middle" fill="#f97316" font-size="10" font-weight="700">支点 O</text>
+
+  <!-- 右端秤与读数 N↑ -->
+  <rect x="330" y="112" width="38" height="22" rx="4" stroke="currentColor" stroke-width="2"/>
+  <text x="349" y="127" text-anchor="middle" fill="currentColor" font-size="10" font-weight="700">磅秤</text>
+  <line x1="348" y1="112" x2="348" y2="99" stroke="#2563eb" stroke-width="2.5" marker-end="url(#d11-b)"/>
+  <text x="366" y="102" fill="#2563eb" font-size="11" font-weight="700">N ↑</text>
+
+  <!-- 人体总重心与体重 W↓ -->
+  <circle cx="242" cy="74" r="5" fill="#f97316"/>
+  <line x1="242" y1="80" x2="242" y2="124" stroke="#f97316" stroke-width="2.5" marker-end="url(#d11-o)"/>
+  <text x="250" y="120" fill="#f97316" font-size="11" font-weight="700">W（体重）</text>
+
+  <!-- 板重 W'↓（距左支点 L'） -->
+  <circle cx="210" cy="90" r="3.5" fill="currentColor"/>
+  <line x1="210" y1="95" x2="210" y2="122" stroke="currentColor" stroke-opacity="0.75" stroke-width="1.8" marker-end="url(#d11-b)"/>
+  <text x="204" y="120" text-anchor="end" fill="currentColor" font-size="10">W'（板重）</text>
+
+  <!-- 距离标尺 L'、X 与 L -->
+  <line x1="74" y1="138" x2="210" y2="138" stroke="currentColor" stroke-opacity="0.6" stroke-width="1.5"/>
+  <text x="142" y="135" text-anchor="middle" fill="currentColor" font-size="9.5">L'（板重心距）</text>
+
+  <line x1="74" y1="152" x2="242" y2="152" stroke="#f97316" stroke-width="1.8"/>
+  <line x1="74" y1="147" x2="74" y2="157" stroke="#f97316" stroke-width="1.8"/>
+  <line x1="242" y1="147" x2="242" y2="157" stroke="#f97316" stroke-width="1.8"/>
+  <text x="158" y="149" text-anchor="middle" fill="#f97316" font-size="10.5" font-weight="700">X（人体重心坐标）</text>
+
+  <line x1="74" y1="168" x2="348" y2="168" stroke="#2563eb" stroke-width="1.8"/>
+  <line x1="74" y1="163" x2="74" y2="173" stroke="#2563eb" stroke-width="1.8"/>
+  <line x1="348" y1="163" x2="348" y2="173" stroke="#2563eb" stroke-width="1.8"/>
+  <text x="211" y="165" text-anchor="middle" fill="#2563eb" font-size="10" font-weight="700">L（两支点距）</text>
+
+  <!-- 官方复习纲要原式 -->
+  <text x="210" y="193" text-anchor="middle" fill="currentColor" font-size="11" font-weight="700">W·X + W'·L' = N·L  ⇒  X = (N·L − W'·L') / W</text>
+</svg>

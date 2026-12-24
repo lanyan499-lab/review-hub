@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 205" fill="none" role="img" aria-label="7秒短距离热身跑速度-时间梯形曲线图：0-3s匀加速9m、3-4s匀速6m、4-7s匀减速9m，总距离24m">
+  <defs>
+    <marker id="d27-c" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M0 1L9 5L0 9Z" fill="currentColor"/>
+    </marker>
+  </defs>
+
+  <text x="210" y="18" text-anchor="middle" fill="currentColor" font-size="12" font-weight="700">7 秒热身跑 v-t 曲线与分段位移（总计 S = 24 m）</text>
+
+  <!-- 坐标轴：原点(56,158)，x轴 1s=44px (0..7s -> 56..364)，y轴 1m/s=17px (0..6m/s -> 158..56) -->
+  <line x1="56" y1="158" x2="394" y2="158" stroke="currentColor" stroke-width="2" marker-end="url(#d27-c)"/>
+  <line x1="56" y1="158" x2="56" y2="32" stroke="currentColor" stroke-width="2" marker-end="url(#d27-c)"/>
+  <text x="50" y="36" text-anchor="end" fill="currentColor" font-size="10.5" font-weight="700">v (m/s)</text>
+  <text x="394" y="174" text-anchor="end" fill="currentColor" font-size="10.5" font-weight="700">t (s)</text>
+
+  <!-- 三段面积填充 -->
+  <!-- S1: 0-3s (56..188) -->
+  <polygon points="56,158 188,56 188,158" fill="#2563eb" fill-opacity="0.16"/>
+  <!-- S2: 3-4s (188..232) -->
+  <polygon points="188,56 232,56 232,158 188,158" fill="#f97316" fill-opacity="0.18"/>
+  <!-- S3: 4-7s (232..364) -->
+  <polygon points="232,56 364,158 232,158" fill="#2563eb" fill-opacity="0.16"/>
+
+  <!-- 分段虚线 -->
+  <line x1="188" y1="56" x2="188" y2="158" stroke="#f97316" stroke-width="1.6" stroke-dasharray="4 3"/>
+  <line x1="232" y1="56" x2="232" y2="158" stroke="#f97316" stroke-width="1.6" stroke-dasharray="4 3"/>
+  <line x1="56" y1="56" x2="188" y2="56" stroke="currentColor" stroke-opacity="0.25" stroke-dasharray="3 3"/>
+
+  <!-- 梯形主折线 -->
+  <polyline points="56,158 188,56 232,56 364,158" stroke="#2563eb" stroke-width="3" stroke-linejoin="round"/>
+
+  <!-- 坐标刻度 -->
+  <text x="48" y="162" text-anchor="end" fill="currentColor" font-size="10">0</text>
+  <text x="48" y="128" text-anchor="end" fill="currentColor" font-size="10">2</text>
+  <text x="48" y="94" text-anchor="end" fill="currentColor" font-size="10">4</text>
+  <text x="48" y="60" text-anchor="end" fill="currentColor" font-size="10" font-weight="700">6</text>
+
+  <text x="100" y="172" text-anchor="middle" fill="currentColor" font-size="9.5">1</text>
+  <text x="144" y="172" text-anchor="middle" fill="currentColor" font-size="9.5">2</text>
+  <text x="188" y="172" text-anchor="middle" fill="#f97316" font-size="10" font-weight="700">3</text>
+  <text x="232" y="172" text-anchor="middle" fill="#f97316" font-size="10" font-weight="700">4</text>
+  <text x="276" y="172" text-anchor="middle" fill="currentColor" font-size="9.5">5</text>
+  <text x="320" y="172" text-anchor="middle" fill="currentColor" font-size="9.5">6</text>
+  <text x="364" y="172" text-anchor="middle" fill="currentColor" font-size="10" font-weight="700">7</text>
+
+  <!-- 面积与公式标注 -->
+  <text x="145" y="132" text-anchor="middle" fill="#2563eb" font-size="10.5" font-weight="700">S₁ = 9 m</text>
+  <text x="122" y="96" text-anchor="middle" fill="#2563eb" font-size="9">a = +2 m/s²</text>
+
+  <text x="210" y="114" text-anchor="middle" fill="#f97316" font-size="10.5" font-weight="700">S₂</text>
+  <text x="210" y="128" text-anchor="middle" fill="#f97316" font-size="10.5" font-weight="700">6 m</text>
+  <text x="210" y="48" text-anchor="middle" fill="#f97316" font-size="9.5" font-weight="700">匀速 6 m/s</text>
+
+  <text x="278" y="132" text-anchor="middle" fill="#2563eb" font-size="10.5" font-weight="700">S₃ = 9 m</text>
+  <text x="302" y="96" text-anchor="middle" fill="#2563eb" font-size="9">a = −2 m/s²</text>
+
+  <text x="210" y="193" text-anchor="middle" fill="currentColor" font-size="10.5" font-weight="700">S总 = ½×2×3² + 6×1 + (6×3 − ½×2×3²) = 9 + 6 + 9 = 24 m</text>
+</svg>

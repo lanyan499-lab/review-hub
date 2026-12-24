@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 200" fill="none" role="img" aria-label="立定跳远摆臂动作作用示意图：上摆加速提高重心高度并增大地面支撑反作用力">
+  <defs>
+    <marker id="d20-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 1L9 5L0 9Z" fill="#2563eb"/>
+    </marker>
+    <marker id="d20-o" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 1L9 5L0 9Z" fill="#f97316"/>
+    </marker>
+  </defs>
+
+  <text x="210" y="18" text-anchor="middle" fill="currentColor" font-size="12" font-weight="700">摆动动作的作用（立定跳远上摆臂 + 支撑反作用力）</text>
+
+  <!-- 地面 -->
+  <line x1="20" y1="166" x2="250" y2="166" stroke="currentColor" stroke-width="2.2"/>
+
+  <!-- 立定跳远火柴人 -->
+  <g transform="translate(132, 92)">
+    <circle cx="8" cy="-42" r="9" stroke="currentColor" stroke-width="2.2"/>
+    <line x1="6" y1="-33" x2="-4" y2="12" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>
+    <!-- 蓄力后摆手臂虚影 -->
+    <line x1="2" y1="-22" x2="-32" y2="2" stroke="currentColor" stroke-opacity="0.35" stroke-width="2" stroke-dasharray="4 3"/>
+    <!-- 积极上摆手臂 -->
+    <line x1="2" y1="-22" x2="42" y2="-46" stroke="#2563eb" stroke-width="2.8" stroke-linecap="round"/>
+    <!-- 上摆加速弧箭头 -->
+    <path d="M-28 8 A54 54 0 0 0 44 -34" stroke="#2563eb" stroke-width="2.4" marker-end="url(#d20-b)"/>
+    <text x="50" y="-42" fill="#2563eb" font-size="10.5" font-weight="700">上摆加速 ↑</text>
+
+    <!-- 双腿蹬伸 -->
+    <line x1="-4" y1="12" x2="14" y2="42" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>
+    <line x1="14" y1="42" x2="0" y2="72" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>
+
+    <!-- 重心上升提示 -->
+    <circle cx="0" cy="4" r="5" fill="#f97316"/>
+    <line x1="0" y1="-2" x2="0" y2="-22" stroke="#f97316" stroke-width="2" marker-end="url(#d20-o)"/>
+    <text x="-10" y="-8" text-anchor="end" fill="#f97316" font-size="10" font-weight="700">重心相对高度↑</text>
+
+    <!-- 脚蹬地与地面支撑反作用力 -->
+    <line x1="-10" y1="74" x2="-10" y2="96" stroke="currentColor" stroke-opacity="0.7" stroke-width="2" marker-end="url(#d20-b)"/>
+    <line x1="12" y1="74" x2="12" y2="30" stroke="#f97316" stroke-width="3" marker-end="url(#d20-o)"/>
+    <text x="20" y="64" fill="#f97316" font-size="10.5" font-weight="700">支撑反作用力↑</text>
+  </g>
+
+  <!-- 右侧三大作用要点框 -->
+  <g transform="translate(262, 42)">
+    <rect x="0" y="0" width="144" height="130" rx="8" fill="currentColor" fill-opacity="0.04" stroke="currentColor" stroke-opacity="0.22"/>
+    <text x="10" y="22" fill="currentColor" font-size="11" font-weight="700">摆动动作三作用：</text>
+    <text x="10" y="44" fill="#2563eb" font-size="10" font-weight="600">① 提高人体重心</text>
+    <text x="22" y="58" fill="currentColor" font-size="9.5">相对高度</text>
+    <text x="10" y="80" fill="#f97316" font-size="10" font-weight="600">② 向上加速时</text>
+    <text x="22" y="94" fill="currentColor" font-size="9.5">增加对地面作用力</text>
+    <text x="10" y="114" fill="#2563eb" font-size="10" font-weight="600">③ 向上减速时</text>
+    <text x="22" y="126" fill="currentColor" font-size="9.5">减少下肢关节负荷</text>
+  </g>
+</svg>

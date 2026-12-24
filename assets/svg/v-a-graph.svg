@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 200" fill="none" role="img" aria-label="百米跑速度-时间曲线图：起跑段斜率大加速度大但速度小，冲刺末段平缓速度大但加速度接近零">
+  <defs>
+    <marker id="d19-c" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M0 1L9 5L0 9Z" fill="currentColor"/>
+    </marker>
+  </defs>
+
+  <text x="210" y="18" text-anchor="middle" fill="currentColor" font-size="12" font-weight="700">速度与加速度关系（百米跑 v-t 曲线 · 斜率即加速度 a）</text>
+
+  <!-- 坐标轴 -->
+  <line x1="48" y1="162" x2="394" y2="162" stroke="currentColor" stroke-width="2" marker-end="url(#d19-c)"/>
+  <line x1="48" y1="162" x2="48" y2="30" stroke="currentColor" stroke-width="2" marker-end="url(#d19-c)"/>
+  <text x="42" y="34" text-anchor="end" fill="currentColor" font-size="11" font-weight="700">速度 v</text>
+  <text x="394" y="178" text-anchor="end" fill="currentColor" font-size="11" font-weight="700">时间 t</text>
+
+  <!-- 曲线：起跑急升 -> 中段趋缓 -> 末段近水平 -->
+  <path d="M48 162 C72 90, 128 56, 224 54 L368 54" stroke="#2563eb" stroke-width="3"/>
+
+  <!-- 起跑段切线（陡峭斜率） -->
+  <line x1="44" y1="168" x2="102" y2="54" stroke="#f97316" stroke-width="2" stroke-dasharray="5 3"/>
+  <circle cx="62" cy="130" r="4.5" fill="#f97316"/>
+  <rect x="86" y="108" width="128" height="40" rx="6" fill="#f97316" fill-opacity="0.1" stroke="#f97316" stroke-opacity="0.45"/>
+  <text x="150" y="124" text-anchor="middle" fill="#f97316" font-size="10.5" font-weight="700">起跑段：斜率很陡</text>
+  <text x="150" y="140" text-anchor="middle" fill="#f97316" font-size="10">a 很大，但 v 仍较小</text>
+
+  <!-- 冲刺末段切线（水平） -->
+  <line x1="252" y1="54" x2="376" y2="54" stroke="#2563eb" stroke-width="2.5"/>
+  <circle cx="316" cy="54" r="4.5" fill="#2563eb"/>
+  <rect x="234" y="68" width="144" height="40" rx="6" fill="#2563eb" fill-opacity="0.1" stroke="#2563eb" stroke-opacity="0.45"/>
+  <text x="306" y="84" text-anchor="middle" fill="#2563eb" font-size="10.5" font-weight="700">冲刺末段：曲线趋平</text>
+  <text x="306" y="100" text-anchor="middle" fill="#2563eb" font-size="10">v 很大，但 a ≈ 0（匀速）</text>
+
+  <text x="220" y="188" text-anchor="middle" fill="currentColor" opacity="0.78" font-size="10">a&gt;0 加速 · a=0 匀速 · a&lt;0 减速（速度大≠加速度大）</text>
+</svg>

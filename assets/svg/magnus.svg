@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 200" fill="none" role="img" aria-label="马格努斯效应俯视原理图：旋转球两侧气流速度不同造成压差与侧向合力">
+  <defs>
+    <marker id="d03-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 1L9 5L0 9Z" fill="#2563eb"/>
+    </marker>
+    <marker id="d03-o" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 1L9 5L0 9Z" fill="#f97316"/>
+    </marker>
+  </defs>
+
+  <text x="210" y="18" text-anchor="middle" fill="currentColor" font-size="12" font-weight="700">马格努斯效应（俯视 · 球向右飞行并逆时针旋转）</text>
+
+  <!-- 上侧密集气流（相对气流从右向左，与球上缘同向 -> 流速大、压强小） -->
+  <path d="M385 52 C300 50, 255 44, 210 44 C165 44, 120 56, 35 62" stroke="#2563eb" stroke-width="2" marker-end="url(#d03-b)"/>
+  <path d="M385 68 C300 66, 255 56, 210 56 C165 56, 120 68, 35 76" stroke="#2563eb" stroke-width="2" marker-end="url(#d03-b)"/>
+  <path d="M385 84 C300 82, 255 68, 210 68 C165 68, 120 82, 35 90" stroke="#2563eb" stroke-width="2" marker-end="url(#d03-b)"/>
+  <text x="210" y="36" text-anchor="middle" fill="#2563eb" font-size="10.5" font-weight="700">流线密 · 流速大 → 压强小</text>
+
+  <!-- 下侧稀疏气流（与球下缘反向 -> 流速小、压强大） -->
+  <path d="M385 138 C300 144, 255 156, 210 156 C165 156, 120 148, 35 144" stroke="#2563eb" stroke-width="2" opacity="0.65" marker-end="url(#d03-b)"/>
+  <path d="M385 164 C300 168, 255 174, 210 174 C165 174, 120 168, 35 164" stroke="#2563eb" stroke-width="2" opacity="0.5" marker-end="url(#d03-b)"/>
+  <text x="210" y="191" text-anchor="middle" fill="currentColor" opacity="0.8" font-size="10.5">流线疏 · 流速小 → 压强大</text>
+
+  <!-- 旋转球体 -->
+  <circle cx="210" cy="108" r="28" fill="currentColor" fill-opacity="0.08" stroke="currentColor" stroke-width="2.2"/>
+  <!-- 逆时针旋转箭头 -->
+  <path d="M226 94 A22 22 0 0 0 194 94" stroke="#f97316" stroke-width="2.2" marker-end="url(#d03-o)"/>
+  <path d="M194 122 A22 22 0 0 0 226 122" stroke="#f97316" stroke-width="2.2" marker-end="url(#d03-o)"/>
+  <text x="210" y="112" text-anchor="middle" fill="currentColor" font-size="10" font-weight="700">旋转 ω</text>
+
+  <!-- 球前进速度提示 -->
+  <line x1="244" y1="108" x2="296" y2="108" stroke="currentColor" stroke-width="2" stroke-dasharray="4 3" marker-end="url(#d03-b)"/>
+  <text x="278" y="122" text-anchor="middle" fill="currentColor" font-size="10">球飞行 v</text>
+
+  <!-- 马格努斯合力（从高压区指向低压区 = 向上） -->
+  <line x1="156" y1="138" x2="156" y2="74" stroke="#f97316" stroke-width="3" marker-end="url(#d03-o)"/>
+  <text x="148" y="112" text-anchor="end" fill="#f97316" font-size="11" font-weight="700">空气动力</text>
+  <text x="148" y="126" text-anchor="end" fill="#f97316" font-size="10">合力偏转</text>
+
+  <text x="355" y="112" text-anchor="middle" fill="#2563eb" font-size="10">← 相对气流</text>
+</svg>

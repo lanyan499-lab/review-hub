@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 225" fill="none" role="img" aria-label="立定跳远离地前人体关节点坐标杆图与受力分析图">
+  <defs>
+    <marker id="d28-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 1L9 5L0 9Z" fill="#2563eb"/>
+    </marker>
+    <marker id="d28-o" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 1L9 5L0 9Z" fill="#f97316"/>
+    </marker>
+    <marker id="d28-c" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M0 1L9 5L0 9Z" fill="currentColor"/>
+    </marker>
+  </defs>
+
+  <text x="210" y="16" text-anchor="middle" fill="currentColor" font-size="11.5" font-weight="700">立定跳远离地前：人体杆图（10 点坐标）与外力受力图</text>
+
+  <!-- 坐标映射：X_svg = 46 + X_cm * 1.7；Y_svg = 186 - Y_cm * 1.15 -->
+  <!-- 背景网格（每 20 cm 一格） -->
+  <g stroke="currentColor" stroke-opacity="0.1" stroke-width="1">
+    <line x1="80" y1="32" x2="80" y2="186"/>
+    <line x1="114" y1="32" x2="114" y2="186"/>
+    <line x1="148" y1="32" x2="148" y2="186"/>
+    <line x1="182" y1="32" x2="182" y2="186"/>
+    <line x1="216" y1="32" x2="216" y2="186"/>
+    <line x1="250" y1="32" x2="250" y2="186"/>
+    <line x1="284" y1="32" x2="284" y2="186"/>
+    <line x1="318" y1="32" x2="318" y2="186"/>
+    <line x1="352" y1="32" x2="352" y2="186"/>
+    <line x1="386" y1="32" x2="386" y2="186"/>
+    <line x1="46" y1="163" x2="394" y2="163"/>
+    <line x1="46" y1="140" x2="394" y2="140"/>
+    <line x1="46" y1="117" x2="394" y2="117"/>
+    <line x1="46" y1="94" x2="394" y2="94"/>
+    <line x1="46" y1="71" x2="394" y2="71"/>
+    <line x1="46" y1="48" x2="394" y2="48"/>
+  </g>
+
+  <!-- 坐标轴 -->
+  <line x1="46" y1="186" x2="404" y2="186" stroke="currentColor" stroke-width="1.8" marker-end="url(#d28-c)"/>
+  <line x1="46" y1="186" x2="46" y2="26" stroke="currentColor" stroke-width="1.8" marker-end="url(#d28-c)"/>
+  <text x="40" y="32" text-anchor="end" fill="currentColor" font-size="9.5">Y(cm)</text>
+  <text x="412" y="180" text-anchor="end" fill="currentColor" font-size="9.5" font-weight="600">X(cm)</text>
+  <text x="46" y="199" text-anchor="middle" fill="currentColor" font-size="8.5">0</text>
+  <text x="131" y="199" text-anchor="middle" fill="currentColor" font-size="8.5">50</text>
+  <text x="216" y="199" text-anchor="middle" fill="currentColor" font-size="8.5">100</text>
+  <text x="301" y="199" text-anchor="middle" fill="currentColor" font-size="8.5">150</text>
+  <text x="386" y="199" text-anchor="middle" fill="currentColor" font-size="8.5">200</text>
+  <text x="40" y="120" text-anchor="end" fill="currentColor" font-size="8.5">60</text>
+  <text x="40" y="49" text-anchor="end" fill="currentColor" font-size="8.5">120</text>
+
+  <!-- 精确坐标点：
+       ①肩(120,105) -> (250, 65.25)
+       ②肘(150,95)  -> (301, 76.75)
+       ③腕(175,95)  -> (343.5, 76.75)
+       ④手(180,95)  -> (352, 76.75)
+       ⑤髋(75,85)   -> (173.5, 88.25)
+       ⑥膝(50,50)   -> (131, 128.5)
+       ⑦踝(10,30)   -> (63, 151.5)
+       ⑧足尖(20,20) -> (80, 163)
+       ⑨头(130,120) -> (267, 48)
+       ⑩重心(90,80) -> (199, 94)
+  -->
+
+  <!-- 人体杆图连线 -->
+  <polyline points="80,163 63,151.5 131,128.5 173.5,88.25 250,65.25 301,76.75 343.5,76.75 352,76.75" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+  <line x1="250" y1="65.25" x2="267" y2="48" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+
+  <!-- 受力图 1：重心⑩ 处重力 G↓ -->
+  <line x1="199" y1="94" x2="199" y2="152" stroke="#f97316" stroke-width="2.6" marker-end="url(#d28-o)"/>
+  <text x="206" y="148" fill="#f97316" font-size="11" font-weight="700">G = Mg ↓</text>
+
+  <!-- 受力图 2：足底支撑点 ⑧ (80,163) 地面支撑反作用力 Fx、Fy 与合力 F反 -->
+  <line x1="80" y1="163" x2="136" y2="163" stroke="#2563eb" stroke-width="2.2" marker-end="url(#d28-b)"/>
+  <text x="132" y="176" fill="#2563eb" font-size="10.5" font-weight="700">Fₓ →</text>
+  <line x1="80" y1="163" x2="80" y2="106" stroke="#2563eb" stroke-width="2.2" marker-end="url(#d28-b)"/>
+  <text x="72" y="114" text-anchor="end" fill="#2563eb" font-size="10.5" font-weight="700">Fᵧ ↑</text>
+  <line x1="80" y1="163" x2="128" y2="112" stroke="#2563eb" stroke-width="2" stroke-dasharray="4 3" marker-end="url(#d28-b)"/>
+  <text x="108" y="110" fill="#2563eb" font-size="9.5" font-weight="700">F反</text>
+
+  <!-- 10 个关节点标注 -->
+  <circle cx="250" cy="65.25" r="3.5" fill="currentColor"/><text x="246" y="59" text-anchor="end" fill="currentColor" font-size="9">①肩</text>
+  <circle cx="301" cy="76.75" r="3.5" fill="currentColor"/><text x="301" y="90" text-anchor="middle" fill="currentColor" font-size="9">②肘</text>
+  <circle cx="343.5" cy="76.75" r="3.5" fill="currentColor"/><text x="339" y="69" text-anchor="end" fill="currentColor" font-size="9">③腕</text>
+  <circle cx="352" cy="76.75" r="3.5" fill="currentColor"/><text x="358" y="79" fill="currentColor" font-size="9">④手</text>
+  <circle cx="173.5" cy="88.25" r="3.5" fill="currentColor"/><text x="169" y="82" text-anchor="end" fill="currentColor" font-size="9">⑤髋</text>
+  <circle cx="131" cy="128.5" r="3.5" fill="currentColor"/><text x="139" y="135" fill="currentColor" font-size="9">⑥膝</text>
+  <circle cx="63" cy="151.5" r="3.5" fill="currentColor"/><text x="58" y="148" text-anchor="end" fill="currentColor" font-size="9">⑦踝</text>
+  <circle cx="80" cy="163" r="4" fill="#2563eb"/><text x="80" y="177" text-anchor="middle" fill="currentColor" font-size="9">⑧足尖</text>
+  <circle cx="267" cy="48" r="5" fill="currentColor" fill-opacity="0.15" stroke="currentColor" stroke-width="1.8"/><text x="276" y="49" fill="currentColor" font-size="9">⑨头</text>
+  <circle cx="199" cy="94" r="5" fill="#f97316"/><text x="208" y="97" fill="#f97316" font-size="9.5" font-weight="700">⑩重心</text>
+
+  <!-- 底部核心公式汇总 -->
+  <text x="210" y="216" text-anchor="middle" fill="currentColor" font-size="9.8" font-weight="700">Acx = Fₓ/M · Acy = (Fᵧ−G)/M · M合 = Σ(rᵢ×Fᵢ) · Vx = (Xᵢ₊₁−Xᵢ₋₁)/(2Δt)</text>
+</svg>

@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 200" fill="none" role="img" aria-label="鞭打动作示意图：上肢肩肘腕手由近至远依次发力制动，速度峰值逐级增大">
+  <defs>
+    <marker id="d07-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 1L9 5L0 9Z" fill="#2563eb"/>
+    </marker>
+    <marker id="d07-c" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M0 1L9 5L0 9Z" fill="currentColor"/>
+    </marker>
+  </defs>
+
+  <text x="210" y="18" text-anchor="middle" fill="currentColor" font-size="12" font-weight="700">鞭打动作（上肢开放运动链：近至远依次发力与制动）</text>
+
+  <!-- 左半区：上肢四环节链 -->
+  <line x1="36" y1="62" x2="36" y2="150" stroke="currentColor" stroke-width="2.5" opacity="0.45"/>
+  <line x1="36" y1="88" x2="74" y2="70" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+  <line x1="74" y1="70" x2="112" y2="90" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>
+  <line x1="112" y1="90" x2="144" y2="74" stroke="#2563eb" stroke-width="2.4" stroke-linecap="round"/>
+
+  <circle cx="36" cy="88" r="5" fill="currentColor"/>
+  <circle cx="74" cy="70" r="5" fill="currentColor"/>
+  <circle cx="112" cy="90" r="5" fill="#2563eb"/>
+  <circle cx="144" cy="74" r="5.5" fill="#f97316"/>
+
+  <text x="36" y="106" text-anchor="middle" fill="currentColor" font-size="10">①肩</text>
+  <text x="74" y="58" text-anchor="middle" fill="currentColor" font-size="10">②肘</text>
+  <text x="112" y="108" text-anchor="middle" fill="#2563eb" font-size="10">③腕</text>
+  <text x="148" y="62" text-anchor="middle" fill="#f97316" font-size="10.5" font-weight="700">④手</text>
+
+  <!-- 传递方向箭头 -->
+  <path d="M40 132 Q92 146 146 116" stroke="#2563eb" stroke-width="2" marker-end="url(#d07-b)"/>
+  <text x="90" y="156" text-anchor="middle" fill="#2563eb" font-size="10" font-weight="600">由近至远动量传递</text>
+  <text x="90" y="172" text-anchor="middle" fill="currentColor" opacity="0.72" font-size="9.5">近端制动 → 远端加速</text>
+
+  <!-- 右半区：速度峰值时间序列曲线 -->
+  <line x1="186" y1="166" x2="402" y2="166" stroke="currentColor" stroke-width="1.8" marker-end="url(#d07-c)"/>
+  <line x1="186" y1="166" x2="186" y2="34" stroke="currentColor" stroke-width="1.8" marker-end="url(#d07-c)"/>
+  <text x="404" y="170" fill="currentColor" font-size="10.5">t</text>
+  <text x="182" y="34" text-anchor="end" fill="currentColor" font-size="10.5">v</text>
+
+  <!-- 肩曲线（最早、最低） -->
+  <path d="M192 164 Q224 110 264 164" stroke="currentColor" stroke-opacity="0.55" stroke-width="2"/>
+  <text x="226" y="130" text-anchor="middle" fill="currentColor" font-size="9.5">肩</text>
+
+  <!-- 肘曲线 -->
+  <path d="M214 164 Q264 78 312 164" stroke="currentColor" stroke-opacity="0.8" stroke-width="2"/>
+  <text x="264" y="114" text-anchor="middle" fill="currentColor" font-size="9.5">肘</text>
+
+  <!-- 腕曲线 -->
+  <path d="M248 164 Q306 46 356 164" stroke="#2563eb" stroke-width="2.2"/>
+  <text x="306" y="96" text-anchor="middle" fill="#2563eb" font-size="10" font-weight="600">腕</text>
+
+  <!-- 手曲线（最晚、最高） -->
+  <path d="M288 164 Q348 -8 392 164" stroke="#f97316" stroke-width="2.6"/>
+  <circle cx="344" cy="48" r="3.5" fill="#f97316"/>
+  <text x="352" y="46" fill="#f97316" font-size="10.5" font-weight="700">手（最高峰）</text>
+
+  <text x="294" y="186" text-anchor="middle" fill="currentColor" opacity="0.78" font-size="9.5">近端先达峰、远端后达峰且速度更高</text>
+</svg>

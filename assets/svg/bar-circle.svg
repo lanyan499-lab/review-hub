@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 200" fill="none" role="img" aria-label="单杠后回环动量守恒应用示意图：腿部摆动动量传递至上体转动">
+  <defs>
+    <marker id="d13-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 1L9 5L0 9Z" fill="#2563eb"/>
+    </marker>
+    <marker id="d13-o" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 1L9 5L0 9Z" fill="#f97316"/>
+    </marker>
+  </defs>
+
+  <text x="210" y="18" text-anchor="middle" fill="currentColor" font-size="12" font-weight="700">动量守恒应用：单杠后回环（动量传递）</text>
+
+  <!-- 阶段 1：双腿积极摆动获得动量 -->
+  <g transform="translate(105, 96)">
+    <!-- 杠支点 -->
+    <circle cx="0" cy="0" r="6" fill="#f97316"/>
+    <text x="0" y="-12" text-anchor="middle" fill="#f97316" font-size="9.5" font-weight="700">单杠</text>
+    <!-- 运动员上体近竖直，腿向前上摆 -->
+    <line x1="0" y1="0" x2="4" y2="-40" stroke="currentColor" stroke-width="2.4"/>
+    <circle cx="6" cy="-50" r="8" stroke="currentColor" stroke-width="2"/>
+    <line x1="0" y1="0" x2="-46" y2="38" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>
+    <!-- 双腿大摆动动量箭头 -->
+    <path d="M-56 32 A64 64 0 0 1 -58 -16" stroke="#2563eb" stroke-width="2.6" marker-end="url(#d13-b)"/>
+    <text x="-66" y="-22" text-anchor="middle" fill="#2563eb" font-size="10" font-weight="700">双腿摆动</text>
+    <text x="0" y="72" text-anchor="middle" fill="currentColor" font-size="10.5" font-weight="700">① 腿部获得较大动量</text>
+  </g>
+
+  <!-- 传递连接箭头 -->
+  <line x1="172" y1="96" x2="236" y2="96" stroke="currentColor" stroke-width="2" stroke-dasharray="4 3" marker-end="url(#d13-o)"/>
+  <text x="204" y="88" text-anchor="middle" fill="#f97316" font-size="10" font-weight="700">动量传递</text>
+
+  <!-- 阶段 2：双腿制动减速，动量传给上体绕杠回环 -->
+  <g transform="translate(310, 96)">
+    <circle cx="0" cy="0" r="6" fill="#f97316"/>
+    <text x="0" y="-12" text-anchor="middle" fill="#f97316" font-size="9.5" font-weight="700">单杠</text>
+    <!-- 上体向后下加速回环，双腿制动贴杠 -->
+    <line x1="0" y1="0" x2="-42" y2="-22" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>
+    <line x1="0" y1="0" x2="40" y2="20" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>
+    <circle cx="50" cy="25" r="8" stroke="currentColor" stroke-width="2"/>
+    <!-- 腿部减速标志 -->
+    <text x="-52" y="-30" text-anchor="middle" fill="currentColor" opacity="0.75" font-size="9.5">腿动量↓</text>
+    <!-- 上体动量增大加速转动箭头 -->
+    <path d="M56 12 A58 58 0 0 1 18 58" stroke="#f97316" stroke-width="2.8" marker-end="url(#d13-o)"/>
+    <text x="58" y="60" text-anchor="middle" fill="#f97316" font-size="10.5" font-weight="700">上体动量↑</text>
+    <text x="0" y="72" text-anchor="middle" fill="currentColor" font-size="10.5" font-weight="700">② 双腿动量减小 → 上体动量增加</text>
+  </g>
+
+  <text x="210" y="191" text-anchor="middle" fill="#2563eb" font-size="10">系统动量守恒：mvₜ − mv₀ = 0（合外力为 0）</text>
+</svg>

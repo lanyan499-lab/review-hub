@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 200" fill="none" role="img" aria-label="香蕉球俯视轨迹图：前段近直线、末段明显拐弯入网">
+  <defs>
+    <marker id="d04-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 1L9 5L0 9Z" fill="#2563eb"/>
+    </marker>
+    <marker id="d04-o" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 1L9 5L0 9Z" fill="#f97316"/>
+    </marker>
+  </defs>
+
+  <text x="210" y="18" text-anchor="middle" fill="currentColor" font-size="12" font-weight="700">香蕉球轨迹（球门俯视 · 马格努斯效应）</text>
+
+  <!-- 球门框（右侧） -->
+  <path d="M366 44 L394 44 L394 148 L366 148" stroke="currentColor" stroke-width="2.5"/>
+  <line x1="366" y1="44" x2="366" y2="148" stroke="currentColor" stroke-width="1.5" stroke-dasharray="4 4" opacity="0.5"/>
+  <text x="380" y="164" text-anchor="middle" fill="currentColor" font-size="10">球门</text>
+
+  <!-- 人墙 -->
+  <g stroke="currentColor" stroke-width="2">
+    <circle cx="215" cy="96" r="6"/>
+    <circle cx="215" cy="112" r="6"/>
+    <circle cx="215" cy="128" r="6"/>
+  </g>
+  <text x="215" y="148" text-anchor="middle" fill="currentColor" opacity="0.75" font-size="10">人墙</text>
+
+  <!-- 虚线初始直线方向 -->
+  <line x1="42" y1="156" x2="352" y2="128" stroke="currentColor" stroke-opacity="0.3" stroke-width="1.5" stroke-dasharray="5 4"/>
+
+  <!-- 香蕉球轨迹：前段近直线，后段急剧向左(上)拐弯入网 -->
+  <path d="M42 156 L175 144 C250 137, 305 112, 362 66" stroke="#2563eb" stroke-width="3" marker-end="url(#d04-b)"/>
+
+  <!-- 起点球与末段球 -->
+  <circle cx="42" cy="156" r="7" fill="currentColor" fill-opacity="0.12" stroke="currentColor" stroke-width="2"/>
+  <circle cx="298" cy="108" r="8" fill="#f97316" fill-opacity="0.18" stroke="#f97316" stroke-width="2"/>
+  <!-- 末段横向偏移力箭头 -->
+  <line x1="298" y1="100" x2="278" y2="66" stroke="#f97316" stroke-width="2.2" marker-end="url(#d04-o)"/>
+  <text x="255" y="54" text-anchor="middle" fill="#f97316" font-size="10" font-weight="700">末段偏转明显</text>
+
+  <!-- 阶段标注 -->
+  <rect x="44" y="50" width="142" height="44" rx="6" fill="currentColor" fill-opacity="0.05" stroke="currentColor" stroke-opacity="0.2"/>
+  <text x="115" y="68" text-anchor="middle" fill="currentColor" font-size="10" font-weight="700">前段：近直线飞行</text>
+  <text x="115" y="84" text-anchor="middle" fill="currentColor" opacity="0.78" font-size="9.5">平动速度大，轨迹变化小</text>
+
+  <rect x="210" y="160" width="148" height="32" rx="6" fill="#f97316" fill-opacity="0.1" stroke="#f97316" stroke-opacity="0.4"/>
+  <text x="284" y="174" text-anchor="middle" fill="#f97316" font-size="9.5" font-weight="700">后期平动速度骤减</text>
+  <text x="284" y="186" text-anchor="middle" fill="#f97316" font-size="9.5">旋转角速度衰减慢 → 拐弯</text>
+</svg>
