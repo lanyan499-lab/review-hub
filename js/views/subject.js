@@ -78,16 +78,21 @@
         });
       }).join('');
 
-      const formulaCount = (S.formulas || []).length;
+      const formulaList = S.formulas || [];
+      const formulaCount = formulaList.length;
+      const formulaMastered = formulaList.filter((f) => APP.store.isMastered(sid, f.id)).length;
+      const formulaPct = formulaCount ? Math.round((formulaMastered / formulaCount) * 100) : 0;
       const summarySectionHtml = formulaCount > 0
         ? '<section class="section">' +
             '<div class="section-head"><h2 class="t-section">汇总</h2></div>' +
             '<div class="list-group">' +
               APP.ui.ListRow({
                 title: '公式墙',
-                subtitle: '汇总本科目全部 ' + formulaCount + ' 条公式 · 支持遮盖右侧自测',
+                subtitle: '共 ' + formulaCount + ' 条公式 · 已掌握 ' + formulaMastered,
                 href: '#/s/' + encodeURIComponent(sid) + '/formula',
-                rightHtml: '<span class="tabular">' + formulaCount + ' 条</span>'
+                rightHtml:
+                  '<div style="width:72px">' + APP.ui.ProgressBar(formulaPct) + '</div>' +
+                  '<span class="tabular" style="min-width:34px;text-align:right">' + formulaPct + '%</span>'
               }) +
             '</div>' +
           '</section>'

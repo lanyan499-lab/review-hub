@@ -25,12 +25,16 @@
       const segOptions = [{ value: 'all', label: '全部 (' + formulas.length + ')' }]
         .concat(chapters.filter((c) => usedChapters.has(c.id)).map((c) => ({ value: c.id, label: c.name })));
 
+      const masteredTotal = formulas.filter((f) => APP.store.isMastered(sid, f.id)).length;
+
       const listHtml = visible.length > 0
         ? '<div class="formula-wall">' +
             visible.map((f) => {
               const masked = state.maskMode && !state.revealed.has(f.id);
               const exp = state.expanded.has(f.id);
               const ch = S.chapterMap[f.chapter];
+              const status = APP.store.getItemStatus(sid, f.id);
+              const isMastered = status === 'mastered';
               const mathHtml = masked
                 ? APP.util.renderLatex((f.lhsLatex || '') + ' =', (f.plainLhs || '') + ' =', false) +
                   '<span class="formula-mask">点击揭示右侧</span>'
@@ -49,7 +53,12 @@
                       '<span class="formula-card-title">' + esc(f.name) + (f.verify ? ' <span class="hint-dot" title="待核对教材原文"></span>' : '') + '</span>' +
                       (ch ? '<span class="formula-card-chapter">' + esc(ch.name) + '</span>' : '') +
                     '</div>' +
-                    '<span style="font-size:13px;color:var(--text-3);flex-shrink:0">' + (exp ? '收起' : '详情') + '</span>' +
+                    '<div class="formula-card-meta">' +
+                      '<button type="button" class="formula-status-btn" data-toggle-master="' + esc(f.id) + '" data-stop-card aria-pressed="' + isMastered + '" title="点击切换已掌握/未学">' +
+                        APP.ui.StatusMarker(status) +
+                      '</button>' +
+                      '<span style="font-size:13px;color:var(--text-3);flex-shrink:0">' + (exp ? '收起' : '详情') + '</span>' +
+                    '</div>' +
                   '</div>' +
                   '<div class="math-display">' + mathHtml + '</div>' +
                   (exp
@@ -71,7 +80,7 @@
           '<div class="page-header">' +
             '<div>' +
               '<h1 class="t-page">公式墙</h1>' +
-              '<p class="page-header-meta">' + esc(S.manifest.name) + ' · 共 ' + formulas.length + ' 条公式 · 点击卡片展开符号与适用条件</p>' +
+              '<p class="page-header-meta">' + esc(S.manifest.name) + ' · 共 ' + formulas.length + ' 条公式 · 已掌握 ' + masteredTotal + ' · 点击状态标签可切换</p>' +
             '</div>' +
             '<div class="page-header-actions">' +
               (state.maskMode ? '<button type="button" id="resetMaskBtn" class="btn-text">重新遮盖</button>' : '') +
@@ -106,6 +115,16 @@
       container.querySelectorAll('[data-fchap]').forEach((b) => {
         b.addEventListener('click', () => {
           state.chapter = b.getAttribute('data-fchap');
+          paint();
+        });
+      });
+
+      container.querySelectorAll('[data-toggle-master]').forEach((btn) => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const fid = btn.getAttribute('data-toggle-master');
+          const nowMastered = APP.store.toggleMastered(sid, fid);
+          APP.util.showToast(nowMastered ? '已标记为掌握' : '已取消掌握');
           paint();
         });
       });

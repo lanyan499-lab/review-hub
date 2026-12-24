@@ -1229,6 +1229,29 @@
   gap: 8px;
 }
 
+.formula-card-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.formula-status-btn {
+  padding: 4px 8px;
+  margin: -4px 0;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  display: inline-flex;
+  align-items: center;
+  cursor: pointer;
+  transition: background 120ms ease;
+}
+
+.formula-status-btn:hover {
+  background: var(--bg);
+}
+
 .formula-card-title {
   display: inline-flex;
   align-items: center;
