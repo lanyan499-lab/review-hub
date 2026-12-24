@@ -4,7 +4,7 @@
   APP.subjects = APP.subjects || {};
 
   // 集中版本号常量：每次发布更新递增，防止微信/手机端缓存旧脚本
-  APP.VERSION = APP.VERSION || '4';
+  APP.VERSION = APP.VERSION || '5';
 
   const loadPromises = {};
 
@@ -121,7 +121,7 @@
       return p;
     }
 
-    const v = encodeURIComponent(APP.VERSION || '4');
+    const v = encodeURIComponent(APP.VERSION || '5');
     const files = entry.files || [];
 
     const chain = files.reduce((promise, file) => {

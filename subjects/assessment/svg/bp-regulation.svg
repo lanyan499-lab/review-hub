@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 205" fill="none" role="img" aria-label="动脉血压双重调节机制图：左侧神经短期压力感受器反射，右侧体液长期RAAS系统">
+  <defs>
+    <marker id="as03-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M0 1L9 5L0 9Z" fill="#2563eb"/>
+    </marker>
+    <marker id="as03-o" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M0 1L9 5L0 9Z" fill="#f97316"/>
+    </marker>
+  </defs>
+
+  <text x="210" y="18" text-anchor="middle" fill="currentColor" font-size="12" font-weight="700">动脉血压的双重调节机制（神经短期 + 体液长期）</text>
+
+  <!-- 左：神经调节（急性短期） -->
+  <g transform="translate(12, 28)">
+    <rect x="0" y="0" width="190" height="166" rx="8" stroke="#2563eb" stroke-opacity="0.35" stroke-width="1.5"/>
+    <text x="95" y="18" text-anchor="middle" fill="#2563eb" font-size="11" font-weight="700">① 神经调节（急性短期）</text>
+
+    <rect x="18" y="28" width="154" height="24" rx="5" stroke="currentColor" stroke-width="1.5"/>
+    <text x="95" y="44" text-anchor="middle" fill="currentColor" font-size="10">颈动脉窦 / 主动脉弓压力感受器</text>
+
+    <line x1="95" y1="52" x2="95" y2="68" stroke="#2563eb" stroke-width="2" marker-end="url(#as03-b)"/>
+
+    <rect x="34" y="70" width="122" height="24" rx="5" fill="#2563eb" fill-opacity="0.1" stroke="#2563eb" stroke-width="1.5"/>
+    <text x="95" y="86" text-anchor="middle" fill="#2563eb" font-size="10.5" font-weight="700">延髓心血管中枢</text>
+
+    <line x1="95" y1="94" x2="95" y2="110" stroke="#2563eb" stroke-width="2" marker-end="url(#as03-b)"/>
+
+    <rect x="14" y="112" width="162" height="44" rx="5" stroke="currentColor" stroke-opacity="0.4" stroke-width="1.4"/>
+    <text x="95" y="128" text-anchor="middle" fill="currentColor" font-size="9.5" font-weight="700">血压↑：交感↓ · 副交感↑</text>
+    <text x="95" y="142" text-anchor="middle" fill="currentColor" opacity="0.82" font-size="9">心率↓ · 心输出量↓ · 血管舒张 → 降压</text>
+    <text x="95" y="153" text-anchor="middle" fill="#2563eb" font-size="8.5">（血压↓时交感↑，反之升压）</text>
+  </g>
+
+  <!-- 右：体液调节（长期缓慢 RAAS） -->
+  <g transform="translate(218, 28)">
+    <rect x="0" y="0" width="190" height="166" rx="8" stroke="#f97316" stroke-opacity="0.4" stroke-width="1.5"/>
+    <text x="95" y="18" text-anchor="middle" fill="#f97316" font-size="11" font-weight="700">② 体液调节（长期 RAAS）</text>
+
+    <rect x="22" y="28" width="146" height="22" rx="5" stroke="currentColor" stroke-width="1.5"/>
+    <text x="95" y="43" text-anchor="middle" fill="currentColor" font-size="10">血容量↓ → 肾脏分泌肾素</text>
+
+    <line x1="95" y1="50" x2="95" y2="64" stroke="#f97316" stroke-width="2" marker-end="url(#as03-o)"/>
+
+    <rect x="14" y="66" width="162" height="26" rx="5" fill="#f97316" fill-opacity="0.12" stroke="#f97316" stroke-width="1.5"/>
+    <text x="95" y="83" text-anchor="middle" fill="#f97316" font-size="10" font-weight="700">血管紧张素原 → I → 血管紧张素 II</text>
+
+    <line x1="56" y1="92" x2="56" y2="110" stroke="#f97316" stroke-width="2" marker-end="url(#as03-o)"/>
+    <line x1="134" y1="92" x2="134" y2="110" stroke="#f97316" stroke-width="2" marker-end="url(#as03-o)"/>
+
+    <rect x="10" y="112" width="82" height="44" rx="5" stroke="currentColor" stroke-opacity="0.4" stroke-width="1.4"/>
+    <text x="51" y="129" text-anchor="middle" fill="currentColor" font-size="9.5" font-weight="700">强缩血管</text>
+    <text x="51" y="145" text-anchor="middle" fill="#f97316" font-size="9">外周阻力↑</text>
+
+    <rect x="98" y="112" width="82" height="44" rx="5" stroke="currentColor" stroke-opacity="0.4" stroke-width="1.4"/>
+    <text x="139" y="129" text-anchor="middle" fill="currentColor" font-size="9.5" font-weight="700">促醛固酮</text>
+    <text x="139" y="145" text-anchor="middle" fill="#f97316" font-size="9">保钠 · 血容量↑</text>
+  </g>
+</svg>

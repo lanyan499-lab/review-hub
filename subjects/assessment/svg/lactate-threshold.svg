@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 205" fill="none" role="img" aria-label="乳酸阈测定原理图：左为斜坡测试与台阶测试负荷对比，右为血乳酸曲线与D-max最大垂距拐点">
+  <defs>
+    <marker id="as01-c" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M0 1L9 5L0 9Z" fill="currentColor"/>
+    </marker>
+    <marker id="as01-o" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 1L9 5L0 9Z" fill="#f97316"/>
+    </marker>
+  </defs>
+
+  <text x="210" y="18" text-anchor="middle" fill="currentColor" font-size="12" font-weight="700">乳酸阈测试：递增负荷方式 与 D-max 拐点判定</text>
+
+  <!-- 左半：斜坡测试 vs 台阶测试 -->
+  <g transform="translate(14, 30)">
+    <rect x="0" y="0" width="186" height="162" rx="8" stroke="currentColor" stroke-opacity="0.2" stroke-width="1.5"/>
+    <text x="93" y="18" text-anchor="middle" fill="currentColor" font-size="11" font-weight="700">斜坡测试 vs 台阶测试</text>
+    <line x1="26" y1="132" x2="174" y2="132" stroke="currentColor" stroke-width="1.8" marker-end="url(#as01-c)"/>
+    <line x1="26" y1="132" x2="26" y2="30" stroke="currentColor" stroke-width="1.8" marker-end="url(#as01-c)"/>
+    <text x="16" y="38" text-anchor="middle" fill="currentColor" font-size="9.5">负荷</text>
+    <text x="166" y="146" text-anchor="end" fill="currentColor" font-size="9.5">时间</text>
+    <!-- 斜坡测试（连续斜线） -->
+    <line x1="30" y1="126" x2="156" y2="42" stroke="#2563eb" stroke-width="2.2" stroke-dasharray="5 3"/>
+    <text x="64" y="64" fill="#2563eb" font-size="9.5" font-weight="700">斜坡（连续）</text>
+    <!-- 台阶测试（阶梯每 3-4min 增负荷） -->
+    <polyline points="30,126 60,126 60,104 92,104 92,82 124,82 124,60 156,60 156,42" stroke="#f97316" stroke-width="2.2"/>
+    <text x="128" y="114" text-anchor="middle" fill="#f97316" font-size="9.5" font-weight="700">台阶(3-4min)</text>
+    <text x="93" y="155" text-anchor="middle" fill="currentColor" opacity="0.75" font-size="9">每阶段最后 30s 采血，全程同一部位</text>
+  </g>
+
+  <!-- 右半：血乳酸曲线与 D-max 法 -->
+  <g transform="translate(216, 30)">
+    <rect x="0" y="0" width="190" height="162" rx="8" stroke="currentColor" stroke-opacity="0.2" stroke-width="1.5"/>
+    <text x="95" y="18" text-anchor="middle" fill="currentColor" font-size="11" font-weight="700">D-max 法确定乳酸阈</text>
+    <line x1="28" y1="132" x2="178" y2="132" stroke="currentColor" stroke-width="1.8" marker-end="url(#as01-c)"/>
+    <line x1="28" y1="132" x2="28" y2="30" stroke="currentColor" stroke-width="1.8" marker-end="url(#as01-c)"/>
+    <text x="20" y="38" text-anchor="middle" fill="currentColor" font-size="9">乳酸</text>
+    <text x="172" y="146" text-anchor="end" fill="currentColor" font-size="9">功率 (W)</text>
+    <!-- 首尾连线 -->
+    <line x1="36" y1="120" x2="164" y2="42" stroke="currentColor" stroke-opacity="0.5" stroke-width="1.6" stroke-dasharray="4 3"/>
+    <!-- 血乳酸急剧上升曲线 -->
+    <path d="M36 120 C76 118, 108 112, 126 98 C144 82, 154 62, 164 42" stroke="#2563eb" stroke-width="2.4"/>
+    <!-- 最大垂距 D-max 垂线 -->
+    <line x1="100" y1="81" x2="120" y2="103" stroke="#f97316" stroke-width="2" marker-end="url(#as01-o)"/>
+    <circle cx="121" cy="104" r="4" fill="#f97316"/>
+    <text x="86" y="76" text-anchor="end" fill="#f97316" font-size="9.5" font-weight="700">D-max</text>
+    <text x="132" y="114" fill="#f97316" font-size="9.5" font-weight="700">乳酸阈拐点</text>
+    <text x="95" y="155" text-anchor="middle" fill="currentColor" opacity="0.75" font-size="9">曲线到首尾连线垂距最大处</text>
+  </g>
+</svg>
