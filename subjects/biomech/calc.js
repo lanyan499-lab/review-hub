@@ -1,11 +1,13 @@
 (function (root) {
   'use strict';
-  const BM = (root.BM = root.BM || {});
-  BM.data = BM.data || {};
+  const APP = (root.APP = root.APP || {});
+  APP.subjects = APP.subjects || {};
+  const S = (APP.subjects.biomech = APP.subjects.biomech || {});
 
   const calcTemplates = [
     {
       id: 'k01',
+      type: 'calc',
       module: 'rot',
       title: '转速换算标准角速度',
       source: '原文',
@@ -18,6 +20,7 @@
     },
     {
       id: 'k02',
+      type: 'calc',
       module: 'kin',
       title: '离地重心速度求腾起最大高度',
       source: '原文',
@@ -30,6 +33,7 @@
     },
     {
       id: 'k03',
+      type: 'calc',
       module: 'kin',
       title: '赛艇桨频与每桨前进距离求平均速度',
       source: '原文',
@@ -42,6 +46,7 @@
     },
     {
       id: 'k04',
+      type: 'calc',
       module: 'kin',
       title: '匀变速直线运动位移计算',
       source: '补充',
@@ -54,6 +59,7 @@
     },
     {
       id: 'k05',
+      type: 'calc',
       module: 'kin',
       title: '斜抛速度正交分解（求水平/竖直分速度）',
       source: '补充',
@@ -66,6 +72,7 @@
     },
     {
       id: 'k06',
+      type: 'calc',
       module: 'kin',
       title: '高速摄像中心差分法求瞬时速度',
       source: '补充',
@@ -77,6 +84,7 @@
     },
     {
       id: 'k07',
+      type: 'calc',
       module: 'dyn',
       title: '【真题应用 1】纵跳腾空时间求腾起高度',
       source: '复习纲要',
@@ -88,6 +96,7 @@
     },
     {
       id: 'k08',
+      type: 'calc',
       module: 'kin',
       title: '【真题应用 2】分段匀加速+匀速+匀减速总位移',
       source: '复习纲要',
@@ -99,7 +108,7 @@
     }
   ];
 
-  BM.data.calcTemplates = calcTemplates;
+  S.calc = calcTemplates;
 
   if (typeof module !== 'undefined' && module.exports) {
     module.exports = calcTemplates;

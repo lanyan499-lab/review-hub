@@ -1,222 +1,230 @@
 (function (root) {
   'use strict';
-  const BM = (root.BM = root.BM || {});
-  BM.views = BM.views || {};
+  const APP = (root.APP = root.APP || {});
+  APP.views = APP.views || {};
 
-  BM.views.item = function renderItem(container, id) {
-    const allItems = BM.util.getAllItems();
-    const idx = allItems.findIndex((it) => it.id === id);
-    const item = idx >= 0 ? allItems[idx] : null;
+  APP.views.item = function renderItem(container, sid, iid, S) {
+    const esc = APP.util.escapeHtml;
+    const icon = APP.icons.svg;
+    const item = S.getItem(iid);
 
     if (!item) {
-      container.innerHTML =
-        '<div class="card empty-state">' +
-          '<strong>未找到考点 ' + BM.util.escapeHtml(id) + '</strong>' +
-          '<p style="margin-bottom:14px">该条目可能不存在。</p>' +
-          '<a href="#/learn" class="btn btn-primary">返回知识图鉴</a>' +
-        '</div>';
+      container.innerHTML = APP.ui.EmptyState('alert', '未找到知识点：' + iid, '<a href="#/s/' + encodeURIComponent(sid) + '" class="btn-text">返回科目主页</a>');
       return;
     }
 
-    const mod = BM.util.getModule(item.module);
-    const prevItem = idx > 0 ? allItems[idx - 1] : null;
-    const nextItem = idx < allItems.length - 1 ? allItems[idx + 1] : null;
-    const mnemonics = BM.data.getMnemonicsFor(item.id);
-    const linkedFormulas = (BM.data.formulas || []).filter((f) => (f.refIds || []).includes(item.id));
+    const chapterItems = S.getChapterItems(item.chapter);
+    const idx = chapterItems.findIndex((it) => it.id === item.id);
+    const prevItem = chapterItems.length > 1
+      ? chapterItems[(idx - 1 + chapterItems.length) % chapterItems.length]
+      : null;
+    const nextItem = chapterItems.length > 1
+      ? chapterItems[(idx + 1) % chapterItems.length]
+      : null;
+
+    const mnemonics = S.getMnemonicsFor(item.id);
+    const linkedFormulas = (S.formulas || []).filter((f) => (f.refIds || []).includes(item.id));
 
     function paint() {
-      const fav = BM.store.isFavorite(item.id);
-      const mastered = BM.store.isMastered(item.id);
+      const fav = APP.store.isFavorite(sid, item.id);
+      const mastered = APP.store.isMastered(sid, item.id);
 
-      let mainContentHtml = '';
+      let bodyHtml = '';
       if (item.type === 'term') {
-        mainContentHtml =
-          '<div class="detail-def-box">' +
-            '<div style="font-size:0.78rem;color:var(--text-muted);margin-bottom:6px">教材/笔记原文定义（高亮词为挖空关键词）</div>' +
-            '<div>' + BM.util.highlightDef(item.def) + '</div>' +
-          '</div>';
+        bodyHtml = '<div class="detail-def">' + APP.util.highlightDef(item.def) + '</div>';
       } else if (item.type === 'principle') {
-        const heading = item.subtype === 'app'
-          ? '压轴应用大题分步详解（共 ' + item.points.length + ' 个得分模块）'
-          : '简答 / 论述核心得分要点（共 ' + item.points.length + ' 条）';
-        mainContentHtml =
-          '<div class="detail-def-box">' +
-            '<div style="font-size:0.78rem;color:var(--text-muted);margin-bottom:8px">' + heading + '</div>' +
-            '<ol class="detail-points">' +
-              item.points.map((pt) => '<li>' + BM.util.escapeHtml(pt) + '</li>').join('') +
-            '</ol>' +
+        bodyHtml =
+          '<ol class="detail-points">' +
+            (item.points || []).map((pt) => '<li>' + esc(pt) + '</li>').join('') +
+          '</ol>';
+      } else if (item.type === 'choice') {
+        bodyHtml = '<div class="detail-def">' + esc(item.content || '') + '</div>';
+      } else if (item.type === 'formula') {
+        bodyHtml =
+          '<div class="math-display" style="margin-top:20px">' +
+            APP.util.renderLatex(item.latex, item.plain, true) +
+          '</div>' +
+          '<div style="margin-top:16px;font-size:15px;color:var(--text-2);display:flex;flex-direction:column;gap:6px">' +
+            (item.symbols ? '<div><strong>符号：</strong>' + esc(typeof item.symbols === 'string' ? item.symbols : JSON.stringify(item.symbols)) + '</div>' : '') +
+            (item.units ? '<div><strong>单位：</strong><span class="mono">' + esc(item.units) + '</span></div>' : '') +
+            (item.condition ? '<div><strong>适用条件：</strong>' + esc(item.condition) + '</div>' : '') +
           '</div>';
-      } else {
-        mainContentHtml =
-          '<div class="detail-def-box">' +
-            '<div style="font-size:0.78rem;color:var(--text-muted);margin-bottom:6px">选择题核心考点</div>' +
-            '<div>' + BM.util.escapeHtml(item.content) + '</div>' +
-          '</div>';
+      } else if (item.type === 'calc') {
+        const sample = APP.calc.generateProblem(S, item.id, { useOriginal: true, g: APP.store.getGlobalSettings().g || 9.8 });
+        bodyHtml =
+          '<div class="detail-def">' + esc(sample ? sample.prompt : (item.originalText || '')) + '</div>' +
+          (sample
+            ? '<div style="margin-top:16px">' +
+                sample.steps.map((st, i) =>
+                  '<div class="calc-step"><strong>' + (i + 1) + '. ' + esc(st.label) + '：</strong>' +
+                    (st.latex ? APP.util.renderLatex(st.latex, st.plain, false) : esc(st.text)) +
+                  '</div>'
+                ).join('') +
+              '</div>'
+            : '');
       }
 
-      const verifyBannerHtml = (item.flag === 'x' || item.verify)
-        ? '<div class="detail-block" style="border-color:var(--warning);background:var(--warning-soft);margin-bottom:14px">' +
-            '<div class="detail-block-title" style="color:var(--warning)">' +
-              (item.flag === 'x' ? '⚠ 笔记标记存疑（原笔记打 ✗）' : '⚠ 待核对教材项') +
-            '</div>' +
-            '<div style="font-size:0.9rem">' + BM.util.escapeHtml(item.verifyNote || '建议对照教材原文确认本条内容。') + '</div>' +
+      const verifyHtml = (item.flag === 'x' || item.verify)
+        ? '<div class="detail-note-line">' +
+            '<strong>' + (item.flag === 'x' ? '待核对（原笔记标记存疑）' : '待核对教材原文') + '：</strong>' +
+            esc(item.verifyNote || '建议对照教材核对本条内容。') +
           '</div>'
         : '';
 
-      const supplementHtml = item.supplement && item.supplement.text
-        ? '<div class="detail-block" style="border-color:var(--primary);background:var(--primary-soft)">' +
-            '<div class="detail-block-title" style="color:var(--primary)">纲要深化要点 <span class="badge badge-success">' + BM.util.escapeHtml(item.supplement.source || '复习纲要') + '</span></div>' +
-            '<p style="font-size:0.94rem">' + BM.util.escapeHtml(item.supplement.text) + '</p>' +
-          '</div>'
-        : '';
+      // 拓展内容默认收起（口诀 / 纲要深化 / 举例 / 易混辨析 / 关联公式）
+      const disclosures = [];
+      if (item.supplement && item.supplement.text) {
+        disclosures.push({
+          title: '纲要深化要点',
+          source: item.supplement.source || '复习纲要',
+          html: '<p>' + esc(item.supplement.text) + '</p>'
+        });
+      }
+      if (mnemonics.length > 0) {
+        disclosures.push({
+          title: '记忆口诀',
+          source: '补充',
+          html: mnemonics.map((m) => '<p style="font-weight:500">' + esc(m.text) + '</p>').join('')
+        });
+      }
+      if (item.example && item.example.text) {
+        disclosures.push({
+          title: '举例',
+          source: item.example.source || '补充',
+          html: '<p>' + esc(item.example.text) + '</p>'
+        });
+      }
+      if (item.confusion && item.confusion.text) {
+        disclosures.push({
+          title: '易混辨析',
+          source: item.confusion.source || '补充',
+          html: '<p>' + esc(item.confusion.text) + '</p>'
+        });
+      }
+      if (linkedFormulas.length > 0) {
+        disclosures.push({
+          title: '关联公式',
+          source: '',
+          html: linkedFormulas.map((f) =>
+            '<div style="display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 0;border-bottom:1px solid var(--line)">' +
+              '<span>' + esc(f.name) + '</span>' +
+              '<span>' + APP.util.renderLatex(f.latex, f.plain, false) + '</span>' +
+            '</div>'
+          ).join('')
+        });
+      }
 
-      const mnemonicHtml = mnemonics.length
-        ? '<div class="detail-block">' +
-            '<div class="detail-block-title">记忆口诀 <span class="badge badge-supp">补充</span></div>' +
-            mnemonics.map((m) =>
-              '<p style="font-weight:600;color:var(--primary)">' + BM.util.escapeHtml(m.text) + '</p>'
+      const disclosuresHtml = disclosures.length > 0
+        ? '<div class="disclosure-list">' +
+            disclosures.map((d) =>
+              '<details class="disclosure">' +
+                '<summary>' +
+                  '<span>' + esc(d.title) + (d.source ? '<span class="source-note">' + esc(d.source) + '</span>' : '') + '</span>' +
+                  icon('chevronDown', 'icon-sm') +
+                '</summary>' +
+                '<div class="disclosure-body">' + d.html + '</div>' +
+              '</details>'
             ).join('') +
           '</div>'
         : '';
 
-      const exampleHtml = item.example && item.example.text
-        ? '<div class="detail-block">' +
-            '<div class="detail-block-title">体育场景例子 <span class="badge badge-supp">' + BM.util.escapeHtml(item.example.source || '补充') + '</span></div>' +
-            '<p style="font-size:0.94rem">' + BM.util.escapeHtml(item.example.text) + '</p>' +
-          '</div>'
-        : '';
-
-      const confusionHtml = item.confusion && item.confusion.text
-        ? '<div class="detail-block">' +
-            '<div class="detail-block-title">易混辨析 <span class="badge badge-supp">' + BM.util.escapeHtml(item.confusion.source || '补充') + '</span></div>' +
-            '<p style="font-size:0.94rem">' + BM.util.escapeHtml(item.confusion.text) + '</p>' +
-          '</div>'
-        : '';
-
-      const formulaHtml = linkedFormulas.length
-        ? '<div class="detail-block">' +
-            '<div class="detail-block-title">关联公式</div>' +
-            '<div style="display:flex;flex-direction:column;gap:8px">' +
-              linkedFormulas.map((f) =>
-                '<div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding:8px 10px;border-radius:8px;background:var(--bg-subtle)">' +
-                  '<span><strong>' + BM.util.escapeHtml(f.name) + '</strong></span>' +
-                  '<span>' + BM.util.renderLatex(f.latex, f.plain, false) + '</span>' +
-                '</div>'
-              ).join('') +
+      const svgContent = item.img ? S.getSvg(item.img) : '';
+      const diagramColHtml = svgContent
+        ? '<div class="diagram-frame">' +
+            '<div id="detailDiagramStage" class="diagram-stage" role="button" tabindex="0" aria-label="点击放大查看原理图解">' +
+              svgContent +
+            '</div>' +
+            '<div class="diagram-foot">' +
+              '<span>' + esc(item.imgCaption || '') + '</span>' +
+              '<button type="button" id="detailZoomBtn" class="btn-text">' + icon('zoomIn', 'icon-sm') + '<span>放大</span></button>' +
             '</div>' +
           '</div>'
-        : '';
-
-      const diagramHtml = item.img
-        ? '<div class="diagram-box">' +
-            '<div id="itemDiagramCanvas" class="diagram-canvas" role="button" tabindex="0" aria-label="点击放大查看力学原理图">' +
-              BM.svgs.get(item.img, item.imgCaption) +
-            '</div>' +
-            '<div class="diagram-caption">' +
-              '<span>' + BM.util.escapeHtml(item.imgCaption || item.img) + '</span>' +
-              '<button type="button" id="zoomDiagramBtn" class="btn btn-sm">🔍 放大</button>' +
-            '</div>' +
-          '</div>'
-        : '<div class="diagram-box">' +
-            '<div class="diagram-canvas no-img">' +
-              '<span style="font-size:1.3rem">📝</span>' +
-              '<strong>无图</strong>' +
-              '<span style="font-size:0.82rem">本条目为纯文字定义/要点，重点背诵关键词</span>' +
-            '</div>' +
+        : '<div class="diagram-frame">' +
+            APP.ui.EmptyState('fileText', '无图 · 本条为纯文字定义或公式要点') +
           '</div>';
 
+      // 快捷进入针对性练习的文字按钮（保持本页唯一主操作克制，不放多个实心按钮）
+      let quickPracticeHtml = '';
+      if (item.type === 'term') {
+        quickPracticeHtml = '<a href="#/s/' + encodeURIComponent(sid) + '/session?scope=' + encodeURIComponent(item.chapter) + '&mode=cloze&level=medium&id=' + encodeURIComponent(item.id) + '" class="btn-text">' + icon('edit', 'icon-sm') + '<span>默写本条</span></a>';
+      } else if (item.type === 'calc') {
+        quickPracticeHtml = '<a href="#/s/' + encodeURIComponent(sid) + '/session?scope=all&mode=calc&id=' + encodeURIComponent(item.id) + '" class="btn-text">' + icon('calculator', 'icon-sm') + '<span>随机练题</span></a>';
+      } else if (item.id === 'p22' && S.manifest.hasCalc) {
+        quickPracticeHtml = '<a href="#/s/' + encodeURIComponent(sid) + '/session?scope=all&mode=calc&id=k07" class="btn-text">' + icon('calculator', 'icon-sm') + '<span>练习纵跳高度计算</span></a>';
+      } else if (item.id === 'p23' && S.manifest.hasCalc) {
+        quickPracticeHtml = '<a href="#/s/' + encodeURIComponent(sid) + '/session?scope=all&mode=calc&id=k08" class="btn-text">' + icon('calculator', 'icon-sm') + '<span>练习分段位移计算</span></a>';
+      }
+
       container.innerHTML =
-        '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:14px;flex-wrap:wrap">' +
-          '<a href="#/learn" class="btn btn-sm">← 返回图鉴</a>' +
-          '<div class="btn-group">' +
-            (prevItem ? '<a href="#/item/' + prevItem.id + '" class="btn btn-sm">上一条</a>' : '') +
-            (nextItem ? '<a href="#/item/' + nextItem.id + '" class="btn btn-sm">下一条</a>' : '') +
-          '</div>' +
-        '</div>' +
-
-        '<div class="detail-layout">' +
-          '<div class="detail-text-col card">' +
-            '<div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-bottom:10px">' +
-              '<span class="badge badge-module" style="background:' + mod.color + '">' + BM.util.escapeHtml(mod.name) + '</span>' +
-              (item.subtype === 'app'
-                ? '<span class="badge badge-supp">🔥 压轴应用大题</span>'
-                : '<span class="badge badge-neutral">' + BM.util.typeLabel(item) + '</span>') +
-              (item.page ? '<span class="badge badge-page">' + BM.util.escapeHtml(item.page) + '</span>' : '') +
-              (item.flag === 'x' ? '<span class="badge badge-danger">⚠ 笔记标记存疑</span>' : '') +
-              (item.verify && item.flag !== 'x' ? '<span class="badge badge-warn">待核对</span>' : '') +
+        '<div class="view-enter">' +
+          '<div class="detail-grid">' +
+            '<div class="detail-text-col">' +
+              '<div style="display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap">' +
+                '<h1 class="t-page">' + esc(item.title || item.name) + '</h1>' +
+                (item.page ? '<span class="mono" style="font-size:14px;color:var(--text-3)">' + esc(item.page) + '</span>' : '') +
+              '</div>' +
+              '<p class="page-header-meta">' + esc(APP.util.typeLabel(item)) + '</p>' +
+              verifyHtml +
+              bodyHtml +
+              disclosuresHtml +
             '</div>' +
-            '<h1 class="page-title" style="margin-bottom:14px">' + BM.util.escapeHtml(item.title) + '</h1>' +
-            verifyBannerHtml +
-            mainContentHtml +
-            supplementHtml +
-            mnemonicHtml +
-            exampleHtml +
-            confusionHtml +
-            formulaHtml +
-            '<div class="btn-group" style="margin-top:18px;padding-top:14px;border-top:1px solid var(--border)">' +
-              '<button type="button" id="btnFav" class="btn ' + (fav ? 'btn-accent' : '') + '" aria-pressed="' + fav + '">' + (fav ? '★ 已收藏' : '⭐ 收藏') + '</button>' +
-              '<button type="button" id="btnMaster" class="btn ' + (mastered ? 'btn-success' : '') + '" aria-pressed="' + mastered + '">' + (mastered ? '✅ 已掌握' : '✅ 标记已掌握') + '</button>' +
-              (item.type === 'term'
-                ? '<button type="button" id="btnAddToday" class="btn btn-soft">➕ 加入今日复习</button>' +
-                  '<a href="#/cloze?id=' + item.id + '" class="btn">✎ 去挖空默写</a>'
-                : '') +
-              (item.id === 'p22' ? '<a href="#/calc?id=k07" class="btn btn-soft">📐 练习纵跳高度计算</a>' : '') +
-              (item.id === 'p23' ? '<a href="#/calc?id=k08" class="btn btn-soft">📐 练习分段位移计算</a>' : '') +
-              (item.id === 'p24' ? '<a href="#/calc?id=k06" class="btn btn-soft">📐 练习中心差分计算</a>' : '') +
+
+            '<div class="detail-diagram-col">' +
+              diagramColHtml +
             '</div>' +
           '</div>' +
 
-          '<div class="detail-diagram-col">' +
-            diagramHtml +
+          '<div class="detail-footer-nav">' +
+            (prevItem
+              ? '<a href="#/s/' + encodeURIComponent(sid) + '/i/' + encodeURIComponent(prevItem.id) + '" class="btn-text">' + icon('chevronLeft', 'icon-sm') + '<span>上一个</span></a>'
+              : '<span></span>') +
+
+            '<div style="display:flex;align-items:center;gap:4px;flex-wrap:wrap">' +
+              '<button type="button" id="itemFavBtn" class="btn-text' + (fav ? ' is-active' : '') + '" aria-pressed="' + fav + '">' +
+                icon(fav ? 'starFilled' : 'star', 'icon-sm') + '<span>' + (fav ? '已收藏' : '收藏') + '</span>' +
+              '</button>' +
+              '<button type="button" id="itemMasterBtn" class="btn-text' + (mastered ? ' is-active' : '') + '" aria-pressed="' + mastered + '">' +
+                icon('check', 'icon-sm') + '<span>' + (mastered ? '已掌握' : '标记已掌握') + '</span>' +
+              '</button>' +
+              quickPracticeHtml +
+            '</div>' +
+
+            (nextItem
+              ? '<a href="#/s/' + encodeURIComponent(sid) + '/i/' + encodeURIComponent(nextItem.id) + '" class="btn-text"><span>下一个</span>' + icon('chevronRight', 'icon-sm') + '</a>'
+              : '<span></span>') +
           '</div>' +
         '</div>';
 
-      const btnFav = container.querySelector('#btnFav');
-      if (btnFav) {
-        btnFav.addEventListener('click', () => {
-          const added = BM.store.toggleFavorite(item.id);
-          BM.util.showToast(added ? '已加入收藏' : '已取消收藏');
+      const favBtn = container.querySelector('#itemFavBtn');
+      if (favBtn) {
+        favBtn.addEventListener('click', () => {
+          const added = APP.store.toggleFavorite(sid, item.id);
+          APP.util.showToast(added ? '已加入收藏' : '已取消收藏');
           paint();
         });
       }
 
-      const btnMaster = container.querySelector('#btnMaster');
-      if (btnMaster) {
-        btnMaster.addEventListener('click', () => {
-          const nowMastered = BM.store.toggleMastered(item.id);
-          BM.util.showToast(nowMastered ? '已标记为掌握' : '已取消掌握标记');
+      const masterBtn = container.querySelector('#itemMasterBtn');
+      if (masterBtn) {
+        masterBtn.addEventListener('click', () => {
+          const nowMastered = APP.store.toggleMastered(sid, item.id);
+          APP.util.showToast(nowMastered ? '已标记为掌握' : '已取消掌握');
           paint();
         });
       }
 
-      const btnAddToday = container.querySelector('#btnAddToday');
-      if (btnAddToday) {
-        btnAddToday.addEventListener('click', () => {
-          BM.store.addToTodayReview(item.id);
-          BM.util.showToast('已加入今日闪卡复习队列');
-        });
-      }
-
-      const openZoom = () => {
-        if (item.img) {
-          BM.app.openSvgModal(item.img, item.title, item.imgCaption);
-        }
+      const doZoom = () => {
+        if (item.img) APP.app.openSvgModal(sid, item.img, item.title || item.name, item.imgCaption);
       };
-
-      const canvas = container.querySelector('#itemDiagramCanvas');
-      const zoomBtn = container.querySelector('#zoomDiagramBtn');
-      if (canvas) {
-        canvas.addEventListener('click', openZoom);
-        canvas.addEventListener('keydown', (e) => {
-          if (e.key === 'Enter' || e.key === ' ') {
-            e.preventDefault();
-            openZoom();
-          }
+      const stage = container.querySelector('#detailDiagramStage');
+      const zoomBtn = container.querySelector('#detailZoomBtn');
+      if (stage) {
+        stage.addEventListener('click', doZoom);
+        stage.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); doZoom(); }
         });
       }
-      if (zoomBtn) {
-        zoomBtn.addEventListener('click', openZoom);
-      }
+      if (zoomBtn) zoomBtn.addEventListener('click', doZoom);
     }
 
     paint();

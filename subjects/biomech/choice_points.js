@@ -1,7 +1,8 @@
 (function (root) {
   'use strict';
-  const BM = (root.BM = root.BM || {});
-  BM.data = BM.data || {};
+  const APP = (root.APP = root.APP || {});
+  APP.subjects = APP.subjects || {};
+  const S = (APP.subjects.biomech = APP.subjects.biomech || {});
 
   const choicePoints = [
     {
@@ -688,9 +689,9 @@
     }
   ];
 
-  BM.data.choicePoints = choicePoints;
-  BM.data.trueFalseBank = trueFalseBank;
-  BM.data.fillBank = fillBank;
+  S.choicePoints = choicePoints;
+  S.trueFalseBank = trueFalseBank;
+  S.fillBank = fillBank;
 
   if (typeof module !== 'undefined' && module.exports) {
     module.exports = { choicePoints, trueFalseBank, fillBank };

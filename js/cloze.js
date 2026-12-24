@@ -1,20 +1,13 @@
 (function (root) {
   'use strict';
-  const BM = (root.BM = root.BM || {});
+  const APP = (root.APP = root.APP || {});
 
-  // 判分标准化：忽略中英文标点与空格，保留原文字符（不做同义词宽松判定）
   const PUNCT_SPACE_RE = /[\s\u3000，。、；：？！“”‘’"'（）()《》〈〉【】\[\],.;:?!—–\-·/\\]/g;
 
   function normalizeForGrade(str) {
-    return String(str || '')
-      .replace(PUNCT_SPACE_RE, '')
-      .toLowerCase();
+    return String(str || '').replace(PUNCT_SPACE_RE, '').toLowerCase();
   }
 
-  /**
-   * 解析定义中的 【关键词】 为片段数组
-   * 返回：{ parts: [{type:'text'|'blank', text, index}], keywords: [...] }
-   */
   function parseDefinition(def) {
     const src = String(def || '');
     const regex = /【([^】]+)】/g;
@@ -40,10 +33,6 @@
     return { parts, keywords, plain: src.replace(/[【】]/g, '') };
   }
 
-  /**
-   * 生成挖空题目
-   * difficulty: 'easy' | 'medium' | 'hard'
-   */
   function generateCloze(term, difficulty, seedIndex) {
     const parsed = parseDefinition(term.def);
     const diff = difficulty || 'medium';
@@ -59,7 +48,7 @@
       };
     }
 
-    let activeBlankSet = new Set();
+    const activeBlankSet = new Set();
     if (diff === 'easy') {
       const pick = parsed.keywords.length > 0
         ? (typeof seedIndex === 'number' ? seedIndex % parsed.keywords.length : Math.floor(Math.random() * parsed.keywords.length))
@@ -93,19 +82,11 @@
     };
   }
 
-  /**
-   * 判分（易/中档）
-   */
   function gradeBlanks(clozeObj, userInputs) {
     const results = clozeObj.blanks.map((b, idx) => {
       const raw = (userInputs[idx] || '').trim();
       const ok = normalizeForGrade(raw) === normalizeForGrade(b.answer);
-      return {
-        index: idx,
-        expected: b.answer,
-        actual: raw,
-        correct: ok
-      };
+      return { index: idx, expected: b.answer, actual: raw, correct: ok };
     });
     const correctCount = results.filter((r) => r.correct).length;
     const total = results.length;
@@ -118,10 +99,6 @@
     };
   }
 
-  /**
-   * 难档：基于 LCS 的逐字 Diff
-   * 忽略标点和空格进行比较，标注 ok（正确）/ miss（漏字）/ extra（多字）
-   */
   function diffCharacters(expectedRaw, actualRaw) {
     const expStr = normalizeForGrade(expectedRaw);
     const actStr = normalizeForGrade(actualRaw);
@@ -130,19 +107,14 @@
     const m = a.length;
     const n = b.length;
 
-    // 动态规划计算 LCS 长度表
     const dp = Array.from({ length: m + 1 }, () => new Uint16Array(n + 1));
     for (let i = m - 1; i >= 0; i--) {
       for (let j = n - 1; j >= 0; j--) {
-        if (a[i] === b[j]) {
-          dp[i][j] = dp[i + 1][j + 1] + 1;
-        } else {
-          dp[i][j] = dp[i + 1][j] >= dp[i][j + 1] ? dp[i + 1][j] : dp[i][j + 1];
-        }
+        if (a[i] === b[j]) dp[i][j] = dp[i + 1][j + 1] + 1;
+        else dp[i][j] = dp[i + 1][j] >= dp[i][j + 1] ? dp[i + 1][j] : dp[i][j + 1];
       }
     }
 
-    // 回溯构建逐字操作序列
     const ops = [];
     let i = 0;
     let j = 0;
@@ -166,24 +138,14 @@
         j++;
       }
     }
-    while (i < m) {
-      ops.push({ type: 'miss', char: a[i++] });
-      missed++;
-    }
-    while (j < n) {
-      ops.push({ type: 'extra', char: b[j++] });
-      extra++;
-    }
+    while (i < m) { ops.push({ type: 'miss', char: a[i++] }); missed++; }
+    while (j < n) { ops.push({ type: 'extra', char: b[j++] }); extra++; }
 
-    // 合并相邻同类 token 便于渲染
     const tokens = [];
     ops.forEach((op) => {
       const last = tokens[tokens.length - 1];
-      if (last && last.type === op.type) {
-        last.text += op.char;
-      } else {
-        tokens.push({ type: op.type, text: op.char });
-      }
+      if (last && last.type === op.type) last.text += op.char;
+      else tokens.push({ type: op.type, text: op.char });
     });
 
     const denom = Math.max(m, n, 1);
@@ -201,7 +163,7 @@
     };
   }
 
-  BM.cloze = {
+  APP.cloze = {
     normalizeForGrade,
     parseDefinition,
     generateCloze,
@@ -210,6 +172,6 @@
   };
 
   if (typeof module !== 'undefined' && module.exports) {
-    module.exports = BM.cloze;
+    module.exports = APP.cloze;
   }
 })(typeof window !== 'undefined' ? window : globalThis);

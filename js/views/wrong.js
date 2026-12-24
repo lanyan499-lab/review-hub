@@ -1,72 +1,41 @@
 (function (root) {
   'use strict';
-  const BM = (root.BM = root.BM || {});
-  BM.views = BM.views || {};
+  const APP = (root.APP = root.APP || {});
+  APP.views = APP.views || {};
 
-  BM.views.wrong = function renderWrong(container, params) {
-    const state = {
-      tab: params.get('tab') || 'wrong' // 'wrong' | 'fav'
-    };
-
-    function kindLabel(kind) {
-      const m = {
-        card: '闪卡忘记',
-        cloze: '挖空/默写',
-        choice: '单选题',
-        tf: '判断题',
-        fill: '填空题',
-        short: '简答自评',
-        calc: '应用计算'
-      };
-      return m[kind] || '错题';
-    }
+  APP.views.wrong = function renderWrong(container, sid, S, params) {
+    const esc = APP.util.escapeHtml;
+    const icon = APP.icons.svg;
+    let tab = (params && params.get('tab')) || 'wrong';
 
     function paint() {
-      const wrongs = BM.store.getWrongList();
-      const favIds = BM.store.getFavorites();
-      const favItems = favIds.map((id) => BM.util.getItemById(id)).filter(Boolean);
+      const wrongs = APP.store.getWrongList(sid);
+      const favIds = APP.store.getFavorites(sid);
+      const favItems = favIds.map((id) => S.getItem(id)).filter(Boolean);
 
       let bodyHtml = '';
-      if (state.tab === 'wrong') {
+      if (tab === 'wrong') {
         if (wrongs.length === 0) {
-          bodyHtml =
-            '<div class="card empty-state">' +
-              '<strong>✨ 错题本目前为空！</strong>' +
-              '<p style="margin-bottom:14px">在自测、挖空、计算中答错，或闪卡评“忘记”≥2 次的条目会自动收录到这里；连续答对 3 次后自动移出。</p>' +
-              '<a href="#/quiz?mode=mock" class="btn btn-primary">去做一套仿真卷检验</a>' +
-            '</div>';
+          bodyHtml = '<div class="list-group">' +
+            APP.ui.EmptyState('check', '错题本目前为空。答错的题目与闪卡忘记 ≥ 2 次的卡片会自动收录，连对 3 次自动移出。') +
+          '</div>';
         } else {
           bodyHtml =
-            '<div class="btn-group" style="margin-bottom:14px">' +
-              '<a href="#/quiz?mode=wrong" class="btn btn-accent">⚡ 一键生成错题专项测验（' + wrongs.length + ' 题）</a>' +
-              '<a href="#/cards?scope=wrong" class="btn btn-soft">🃏 错题名词闪卡重背</a>' +
-            '</div>' +
-            '<div style="display:flex;flex-direction:column;gap:10px">' +
+            '<div class="list-group">' +
               wrongs.map((w) => {
-                const mod = BM.util.getModule(w.module);
-                const link = w.kind === 'calc'
-                  ? '#/calc'
-                  : (BM.util.getItemById(w.refId) ? '#/item/' + w.refId : '#/learn');
-                const dots = [0, 1, 2].map((i) =>
-                  '<span class="status-dot ' + (i < (w.streakCorrect || 0) ? 'mastered' : 'new') + '"></span>'
-                ).join(' ');
+                const targetItem = S.getItem(w.refId);
+                const href = targetItem
+                  ? '#/s/' + encodeURIComponent(sid) + '/i/' + encodeURIComponent(targetItem.id)
+                  : '#/s/' + encodeURIComponent(sid);
                 return (
-                  '<div class="card">' +
-                    '<div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px">' +
-                      '<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">' +
-                        '<span class="badge badge-module" style="background:' + mod.color + '">' + BM.util.escapeHtml(mod.shortName) + '</span>' +
-                        '<span class="badge badge-danger">' + kindLabel(w.kind) + ' · 错 ' + w.wrongCount + ' 次</span>' +
-                        '<span class="badge badge-neutral" title="连续答对 3 次自动移出">消错进度 ' + dots + ' (' + (w.streakCorrect || 0) + '/3)</span>' +
-                      '</div>' +
-                      '<div class="btn-group">' +
-                        '<a href="' + link + '" class="btn btn-sm">查看考点</a>' +
-                        '<button type="button" class="btn btn-sm" data-remove-wrong="' + BM.util.escapeHtml(w.key) + '">手动移出</button>' +
-                      '</div>' +
+                  '<div class="list-row">' +
+                    '<div class="list-row-main">' +
+                      '<a href="' + href + '" class="list-row-title">' + esc(w.title || w.prompt) + '</a>' +
+                      '<span class="list-row-sub">错 ' + (w.wrongCount || 1) + ' 次 · 消错进度 ' + (w.streakCorrect || 0) + '/3' + (w.answerText ? ' · ' + esc(w.answerText) : '') + '</span>' +
                     '</div>' +
-                    '<div style="font-weight:700;margin-bottom:4px">' + BM.util.escapeHtml(w.prompt || w.title) + '</div>' +
-                    (w.answerText
-                      ? '<div style="font-size:0.88rem;color:var(--text-secondary)">参考答案：' + BM.util.escapeHtml(w.answerText) + '</div>'
-                      : '') +
+                    '<div class="list-row-right">' +
+                      '<button type="button" class="btn-text" data-rm-wrong="' + esc(w.key) + '">移出</button>' +
+                    '</div>' +
                   '</div>'
                 );
               }).join('') +
@@ -74,31 +43,22 @@
         }
       } else {
         if (favItems.length === 0) {
-          bodyHtml =
-            '<div class="card empty-state">' +
-              '<strong>暂无收藏考点</strong>' +
-              '<p style="margin-bottom:14px">在考点详情页或闪卡页面点击“⭐收藏”，可把重难点整理到这里集中突破。</p>' +
-              '<a href="#/learn" class="btn btn-primary">浏览知识图鉴</a>' +
-            '</div>';
+          bodyHtml = '<div class="list-group">' +
+            APP.ui.EmptyState('star', '暂无收藏知识点。在知识点详情或闪卡中点击星标即可收藏。') +
+          '</div>';
         } else {
           bodyHtml =
-            '<div class="btn-group" style="margin-bottom:14px">' +
-              '<a href="#/cards?scope=fav" class="btn btn-primary">🃏 仅背收藏闪卡</a>' +
-            '</div>' +
-            '<div class="learn-grid">' +
-              favItems.map((item) => {
-                const mod = BM.util.getModule(item.module);
+            '<div class="list-group">' +
+              favItems.map((it) => {
+                const ch = S.chapterMap[it.chapter];
                 return (
-                  '<div class="card" style="display:flex;flex-direction:column;gap:8px">' +
-                    '<div style="display:flex;justify-content:space-between;align-items:center;gap:6px">' +
-                      '<span class="badge badge-module" style="background:' + mod.color + '">' + BM.util.escapeHtml(mod.shortName) + '</span>' +
-                      (item.page ? '<span class="badge badge-page">' + BM.util.escapeHtml(item.page) + '</span>' : '') +
+                  '<div class="list-row">' +
+                    '<div class="list-row-main">' +
+                      '<a href="#/s/' + encodeURIComponent(sid) + '/i/' + encodeURIComponent(it.id) + '" class="list-row-title">' + esc(it.title || it.name) + '</a>' +
+                      '<span class="list-row-sub">' + esc((ch ? ch.name + ' · ' : '') + APP.util.typeLabel(it)) + '</span>' +
                     '</div>' +
-                    '<a href="#/item/' + item.id + '" style="font-weight:700;color:var(--text)">' + BM.util.escapeHtml(item.title) + '</a>' +
-                    '<div class="learn-card-excerpt">' + BM.util.escapeHtml(item.def ? BM.util.stripBrackets(item.def) : (item.points ? item.points[0] : item.content || '')) + '</div>' +
-                    '<div class="btn-group" style="margin-top:auto">' +
-                      '<a href="#/item/' + item.id + '" class="btn btn-sm btn-soft">查看详情</a>' +
-                      '<button type="button" class="btn btn-sm" data-unfav="' + item.id + '">取消收藏</button>' +
+                    '<div class="list-row-right">' +
+                      '<button type="button" class="btn-text" data-unfav="' + esc(it.id) + '">取消收藏</button>' +
                     '</div>' +
                   '</div>'
                 );
@@ -107,38 +67,55 @@
         }
       }
 
+      const primaryActionHtml = tab === 'wrong' && wrongs.length > 0
+        ? '<a href="#/s/' + encodeURIComponent(sid) + '/session?scope=all&mode=wrong" class="btn-primary btn-primary-desktop">' + icon('play', 'icon-sm') + '<span>专项重练</span></a>'
+        : '';
+
       container.innerHTML =
-        '<div class="page-head">' +
-          '<div>' +
-            '<h1 class="page-title">错题本与收藏</h1>' +
-            '<p class="page-sub">错题答对 3 次自动移出 · 支持一键生成专项测验</p>' +
+        '<div class="view-enter">' +
+          '<div class="page-header">' +
+            '<div>' +
+              '<h1 class="t-page">错题与收藏</h1>' +
+              '<p class="page-header-meta">' + esc(S.manifest.name) + ' · 错题连对 3 次自动移出</p>' +
+            '</div>' +
+            '<div class="page-header-actions">' + primaryActionHtml + '</div>' +
           '</div>' +
-        '</div>' +
 
-        '<div class="filter-bar">' +
-          '<button type="button" class="pill ' + (state.tab === 'wrong' ? 'active' : '') + '" data-tab="wrong">错题本（' + wrongs.length + '）</button>' +
-          '<button type="button" class="pill ' + (state.tab === 'fav' ? 'active' : '') + '" data-tab="fav">我的收藏（' + favItems.length + '）</button>' +
-        '</div>' +
+          '<div style="margin-top:20px">' +
+            APP.ui.Segmented([
+              { value: 'wrong', label: '错题本 (' + wrongs.length + ')' },
+              { value: 'fav', label: '我的收藏 (' + favItems.length + ')' }
+            ], tab, 'data-wtab') +
+          '</div>' +
 
-        bodyHtml;
+          '<section class="section" style="margin-top:16px">' + bodyHtml + '</section>' +
+        '</div>';
 
-      container.querySelectorAll('[data-tab]').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          state.tab = btn.getAttribute('data-tab');
+      if (tab === 'wrong' && wrongs.length > 0) {
+        APP.ui.setMobilePrimaryDock('<a href="#/s/' + encodeURIComponent(sid) + '/session?scope=all&mode=wrong" class="btn-primary">专项重练错题</a>');
+      } else {
+        APP.ui.setMobilePrimaryDock('');
+      }
+
+      container.querySelectorAll('[data-wtab]').forEach((b) => {
+        b.addEventListener('click', () => {
+          tab = b.getAttribute('data-wtab');
           paint();
         });
       });
-      container.querySelectorAll('[data-remove-wrong]').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          BM.store.removeWrong(btn.getAttribute('data-remove-wrong'));
-          BM.util.showToast('已移出错题本');
+
+      container.querySelectorAll('[data-rm-wrong]').forEach((b) => {
+        b.addEventListener('click', () => {
+          APP.store.removeWrong(sid, b.getAttribute('data-rm-wrong'));
+          APP.util.showToast('已移出错题本');
           paint();
         });
       });
-      container.querySelectorAll('[data-unfav]').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          BM.store.toggleFavorite(btn.getAttribute('data-unfav'));
-          BM.util.showToast('已取消收藏');
+
+      container.querySelectorAll('[data-unfav]').forEach((b) => {
+        b.addEventListener('click', () => {
+          APP.store.toggleFavorite(sid, b.getAttribute('data-unfav'));
+          APP.util.showToast('已取消收藏');
           paint();
         });
       });

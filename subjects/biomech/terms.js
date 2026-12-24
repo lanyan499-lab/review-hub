@@ -1,7 +1,8 @@
 (function (root) {
   'use strict';
-  const BM = (root.BM = root.BM || {});
-  BM.data = BM.data || {};
+  const APP = (root.APP = root.APP || {});
+  APP.subjects = APP.subjects || {};
+  const S = (APP.subjects.biomech = APP.subjects.biomech || {});
 
   const terms = [
     {
@@ -412,7 +413,7 @@
     }
   ];
 
-  BM.data.terms = terms;
+  S.terms = terms;
 
   if (typeof module !== 'undefined' && module.exports) {
     module.exports = terms;

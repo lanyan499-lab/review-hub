@@ -1,141 +1,125 @@
 (function (root) {
   'use strict';
-  const BM = (root.BM = root.BM || {});
-  BM.views = BM.views || {};
+  const APP = (root.APP = root.APP || {});
+  APP.views = APP.views || {};
 
-  BM.views.formula = function renderFormula(container) {
-    const formulas = BM.data.formulas || [];
-    const modules = BM.data.modules || [];
+  APP.views.formula = function renderFormula(container, sid, S) {
+    const esc = APP.util.escapeHtml;
+    const icon = APP.icons.svg;
+    const formulas = S.formulas || [];
+    const chapters = (S.manifest && S.manifest.chapters) || [];
+    const usedChapters = new Set(formulas.map((f) => f.chapter));
 
     const state = {
-      module: 'all',
+      chapter: 'all',
       maskMode: false,
-      revealedIds: new Set(),
-      expandedIds: new Set()
+      revealed: new Set(),
+      expanded: new Set()
     };
 
     function paint() {
-      const list = state.module === 'all'
+      const visible = state.chapter === 'all'
         ? formulas
-        : formulas.filter((f) => f.module === state.module);
+        : formulas.filter((f) => f.chapter === state.chapter);
 
-      const usedModIds = new Set(formulas.map((f) => f.module));
+      const segOptions = [{ value: 'all', label: '全部 (' + formulas.length + ')' }]
+        .concat(chapters.filter((c) => usedChapters.has(c.id)).map((c) => ({ value: c.id, label: c.name })));
+
+      const listHtml = visible.length > 0
+        ? '<div class="list-group">' +
+            visible.map((f) => {
+              const masked = state.maskMode && !state.revealed.has(f.id);
+              const exp = state.expanded.has(f.id);
+              const mathHtml = masked
+                ? APP.util.renderLatex((f.lhsLatex || '') + ' =', (f.plainLhs || '') + ' =', false) +
+                  '<span class="formula-mask">点击揭示右侧</span>'
+                : APP.util.renderLatex(f.latex, f.plain, false);
+
+              const refs = (f.refIds || [])
+                .map((rid) => S.getItem(rid))
+                .filter(Boolean)
+                .map((it) => '<a href="#/s/' + encodeURIComponent(sid) + '/i/' + encodeURIComponent(it.id) + '" class="btn-text is-active" data-stop-card style="height:28px;padding:0 6px">' + esc(it.title) + '</a>')
+                .join('');
+
+              return (
+                '<div class="list-row clickable" style="flex-direction:column;align-items:stretch;gap:12px" data-fid="' + esc(f.id) + '" role="button" tabindex="0" aria-expanded="' + exp + '">' +
+                  '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px">' +
+                    '<span style="font-size:15px;font-weight:500">' + esc(f.name) + (f.verify ? ' <span class="hint-dot" title="待核对教材原文"></span>' : '') + '</span>' +
+                    '<span style="font-size:13px;color:var(--text-3)">' + (exp ? '收起' : '详情') + '</span>' +
+                  '</div>' +
+                  '<div class="math-display">' + mathHtml + '</div>' +
+                  (exp
+                    ? '<div style="font-size:14px;color:var(--text-2);display:flex;flex-direction:column;gap:6px;padding-top:8px;border-top:1px solid var(--line)">' +
+                        (f.symbols ? '<div><strong>符号：</strong>' + esc(typeof f.symbols === 'string' ? f.symbols : JSON.stringify(f.symbols)) + '</div>' : '') +
+                        (f.units ? '<div><strong>单位：</strong><span class="mono">' + esc(f.units) + '</span></div>' : '') +
+                        (f.condition ? '<div><strong>适用条件：</strong>' + esc(f.condition) + '</div>' : '') +
+                        (refs ? '<div style="display:flex;flex-wrap:wrap;align-items:center;gap:4px"><strong>对应考点：</strong>' + refs + '</div>' : '') +
+                      '</div>'
+                    : '') +
+                '</div>'
+              );
+            }).join('') +
+          '</div>'
+        : APP.ui.EmptyState('sigma', '当前章节暂无公式');
 
       container.innerHTML =
-        '<div class="page-head">' +
-          '<div>' +
-            '<h1 class="page-title">公式墙（共 ' + formulas.length + ' 条）</h1>' +
-            '<p class="page-sub">点击卡片展开符号含义、单位与适用条件 · 开启“遮盖模式”隐藏公式右侧自测</p>' +
+        '<div class="view-enter">' +
+          '<div class="page-header">' +
+            '<div>' +
+              '<h1 class="t-page">公式速查</h1>' +
+              '<p class="page-header-meta">共 ' + formulas.length + ' 条公式 · 点击条目展开符号含义与适用条件</p>' +
+            '</div>' +
+            '<div class="page-header-actions">' +
+              (state.maskMode ? '<button type="button" id="resetMaskBtn" class="btn-text">重新遮盖</button>' : '') +
+              '<button type="button" id="toggleMaskBtn" class="btn-primary">' +
+                icon(state.maskMode ? 'eyeOff' : 'eye', 'icon-sm') +
+                '<span>' + (state.maskMode ? '关闭遮盖自测' : '遮盖右侧自测') + '</span>' +
+              '</button>' +
+            '</div>' +
           '</div>' +
-          '<div class="btn-group">' +
-            '<button type="button" id="toggleMaskBtn" class="btn ' + (state.maskMode ? 'btn-accent' : 'btn-soft') + '" aria-pressed="' + state.maskMode + '">' +
-              (state.maskMode ? '🙈 遮盖模式：开启中' : '👁 开启遮盖自测模式') +
-            '</button>' +
-            (state.maskMode
-              ? '<button type="button" id="resetMaskBtn" class="btn btn-sm">全部重新遮盖</button>'
-              : '') +
-          '</div>' +
-        '</div>' +
 
-        '<div class="filter-bar">' +
-          '<button type="button" class="pill ' + (state.module === 'all' ? 'active' : '') + '" data-fmod="all">全部公式 (' + formulas.length + ')</button>' +
-          modules.filter((m) => usedModIds.has(m.id)).map((m) =>
-            '<button type="button" class="pill ' + (state.module === m.id ? 'active' : '') + '" data-fmod="' + m.id + '">' + BM.util.escapeHtml(m.shortName) + '</button>'
-          ).join('') +
-        '</div>' +
+          (segOptions.length > 2
+            ? '<div style="margin-top:20px">' + APP.ui.Segmented(segOptions, state.chapter, 'data-fchap') + '</div>'
+            : '') +
 
-        '<div class="formula-grid">' +
-          list.map((f) => {
-            const mod = BM.util.getModule(f.module);
-            const masked = state.maskMode && !state.revealedIds.has(f.id);
-            const expanded = state.expandedIds.has(f.id);
-
-            let mathHtml = '';
-            if (masked) {
-              mathHtml =
-                BM.util.renderLatex(f.lhsLatex + ' =', f.plainLhs + ' =', false) +
-                '<span class="formula-mask">点击揭示右侧</span>';
-            } else {
-              mathHtml = BM.util.renderLatex(f.latex, f.plain, false);
-            }
-
-            const refLinks = (f.refIds || [])
-              .map((rid) => BM.util.getItemById(rid))
-              .filter(Boolean)
-              .map((it) => '<a href="#/item/' + it.id + '" class="badge badge-page" data-stop-card>' + BM.util.escapeHtml(it.title) + ' →</a>')
-              .join(' ');
-
-            return (
-              '<article class="card card-interactive formula-card" data-fid="' + f.id + '" tabindex="0" role="button" aria-expanded="' + expanded + '">' +
-                '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px">' +
-                  '<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">' +
-                    '<span class="badge badge-module" style="background:' + mod.color + '">' + BM.util.escapeHtml(mod.shortName) + '</span>' +
-                    '<strong>' + BM.util.escapeHtml(f.name) + '</strong>' +
-                    (f.verify ? '<span class="badge badge-warn">待核对</span>' : '') +
-                  '</div>' +
-                  '<span style="font-size:0.78rem;color:var(--text-muted)">' + (expanded ? '收起 ▲' : '详情 ▼') + '</span>' +
-                '</div>' +
-
-                '<div class="formula-math-box">' + mathHtml + '</div>' +
-
-                (expanded
-                  ? '<div style="font-size:0.86rem;display:flex;flex-direction:column;gap:6px;padding-top:8px;border-top:1px solid var(--border)">' +
-                      '<div><strong>符号含义：</strong>' + BM.util.escapeHtml(f.symbols) + '</div>' +
-                      '<div><strong>常用单位：</strong><span class="mono">' + BM.util.escapeHtml(f.units) + '</span></div>' +
-                      '<div><strong>适用条件：</strong>' + BM.util.escapeHtml(f.condition) + '</div>' +
-                      (refLinks ? '<div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:4px;align-items:center"><strong>对应考点：</strong>' + refLinks + '</div>' : '') +
-                    '</div>'
-                  : '') +
-              '</article>'
-            );
-          }).join('') +
+          '<section class="section" style="margin-top:16px">' + listHtml + '</section>' +
         '</div>';
 
-      const maskBtn = container.querySelector('#toggleMaskBtn');
-      if (maskBtn) {
-        maskBtn.addEventListener('click', () => {
-          state.maskMode = !state.maskMode;
-          state.revealedIds.clear();
-          paint();
-        });
-      }
+      container.querySelector('#toggleMaskBtn').addEventListener('click', () => {
+        state.maskMode = !state.maskMode;
+        state.revealed.clear();
+        paint();
+      });
 
       const resetBtn = container.querySelector('#resetMaskBtn');
       if (resetBtn) {
         resetBtn.addEventListener('click', () => {
-          state.revealedIds.clear();
+          state.revealed.clear();
           paint();
         });
       }
 
-      container.querySelectorAll('[data-fmod]').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          state.module = btn.getAttribute('data-fmod');
+      container.querySelectorAll('[data-fchap]').forEach((b) => {
+        b.addEventListener('click', () => {
+          state.chapter = b.getAttribute('data-fchap');
           paint();
         });
       });
 
-      container.querySelectorAll('.formula-card').forEach((card) => {
-        const fid = card.getAttribute('data-fid');
-        const toggleCard = () => {
-          if (state.maskMode && !state.revealedIds.has(fid)) {
-            state.revealedIds.add(fid);
-          } else if (state.expandedIds.has(fid)) {
-            state.expandedIds.delete(fid);
-          } else {
-            state.expandedIds.add(fid);
-          }
+      container.querySelectorAll('[data-fid]').forEach((row) => {
+        const fid = row.getAttribute('data-fid');
+        const toggle = () => {
+          if (state.maskMode && !state.revealed.has(fid)) state.revealed.add(fid);
+          else if (state.expanded.has(fid)) state.expanded.delete(fid);
+          else state.expanded.add(fid);
           paint();
         };
-        card.addEventListener('click', (e) => {
+        row.addEventListener('click', (e) => {
           if (e.target.closest('[data-stop-card]')) return;
-          toggleCard();
+          toggle();
         });
-        card.addEventListener('keydown', (e) => {
-          if (e.key === 'Enter' || e.key === ' ') {
-            e.preventDefault();
-            toggleCard();
-          }
+        row.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); }
         });
       });
     }

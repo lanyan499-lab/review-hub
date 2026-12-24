@@ -1,7 +1,8 @@
 (function (root) {
   'use strict';
-  const BM = (root.BM = root.BM || {});
-  BM.data = BM.data || {};
+  const APP = (root.APP = root.APP || {});
+  APP.subjects = APP.subjects || {};
+  const S = (APP.subjects.biomech = APP.subjects.biomech || {});
 
   const mnemonics = [
     {
@@ -111,11 +112,7 @@
     }
   ];
 
-  BM.data.mnemonics = mnemonics;
-
-  BM.data.getMnemonicsFor = function (refId) {
-    return mnemonics.filter((m) => m.refIds.includes(refId));
-  };
+  S.mnemonics = mnemonics;
 
   if (typeof module !== 'undefined' && module.exports) {
     module.exports = mnemonics;

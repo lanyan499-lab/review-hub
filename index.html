@@ -3,172 +3,104 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>《运动生物力学》复习站</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232563eb' stroke-width='2'%3E%3Ccircle cx='12' cy='5' r='2.5'/%3E%3Cpath d='M12 7.5v5.5l-4 5M12 13l4.5 4.5M7 10.5l5-1.5 5 2'/%3E%3C/svg%3E" />
-  <meta name="description" content="《运动生物力学》离线交互复习站：名词解释逐字背诵、SVG力学图解、闪卡间隔重复、挖空默写、模拟自测、计算训练与公式墙。" />
+  <title>复习站 · 多科目考试复习中心</title>
+  <meta name="description" content="纯静态离线多科目考试复习中心：逐层下钻导航、14 天倒推复习计划、考前突击模式、逐字背诵闪卡与挖空、SVG 原理图解。" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232563eb' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 2L2 7l10 5 10-5-10-5z'/%3E%3Cpath d='M2 17l10 5 10-5'/%3E%3Cpath d='M2 12l10 5 10-5'/%3E%3C/svg%3E" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous" />
-  <link rel="stylesheet" href="css/base.css" />
-  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/base.css?v=2" />
+  <link rel="stylesheet" href="css/components.css?v=2" />
+  <script>window.APP = window.APP || {}; window.APP.VERSION = '2';</script>
 </head>
 <body>
   <div class="app-shell">
-    <!-- 顶部导航栏 -->
-    <header class="top-header">
-      <div class="header-inner">
-        <a href="#/" class="brand" aria-label="返回首页">
-          <span class="brand-mark" aria-hidden="true">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="12" cy="5" r="2.5"></circle>
-              <path d="M12 7.5v5.5l-4 5"></path>
-              <path d="M12 13l4.5 4.5"></path>
-              <path d="M7 10.5l5-1.5 5 2"></path>
-              <path d="M3 21h18" stroke-dasharray="3 2"></path>
-            </svg>
-          </span>
-          <span class="brand-text">
-            <strong>运动生物力学</strong>
-            <small>Biomech Review</small>
-          </span>
+    <!-- 极简顶部栏：Logo · 面包屑 · 搜索 · 设置 -->
+    <header id="topBar" class="top-bar">
+      <div class="top-bar-inner">
+        <a href="#/" class="top-logo" aria-label="返回复习站总览">
+          <span class="top-logo-icon" id="topLogoIcon" aria-hidden="true"></span>
+          <span class="top-logo-text">复习站</span>
         </a>
 
-        <div class="global-search" id="globalSearchWrap">
-          <label for="globalSearchInput" class="sr-only">全局搜索术语、定义或页码</label>
-          <span class="search-icon" aria-hidden="true">⌕</span>
-          <input
-            id="globalSearchInput"
-            type="search"
-            class="search-input"
-            placeholder="搜术语 / 定义 / 页码 (如 P54)..."
-            autocomplete="off"
-            aria-label="全局搜索术语、定义或页码"
-          />
-          <div id="globalSearchDropdown" class="search-dropdown" role="listbox" hidden></div>
-        </div>
+        <nav id="topBreadcrumb" class="breadcrumb" aria-label="当前位置"></nav>
 
-        <div class="header-actions">
-          <button id="themeToggleBtn" class="icon-btn" type="button" aria-label="切换浅色或深色模式" title="切换深色/浅色模式">
-            <span id="themeIcon" aria-hidden="true">◐</span>
-          </button>
-          <a href="#/settings" class="icon-btn" aria-label="设置与进度管理" title="设置与进度导入导出">
-            <span aria-hidden="true">⚙</span>
-          </a>
+        <div class="top-actions">
+          <button id="openSearchBtn" class="icon-btn" type="button" aria-label="搜索知识点" title="搜索 (Ctrl+K)"></button>
+          <a id="openSettingsBtn" href="#/settings" class="icon-btn" aria-label="全局设置" title="全局设置"></a>
         </div>
       </div>
-
-      <!-- 桌面端二级导航 -->
-      <nav class="desktop-nav" aria-label="主导航">
-        <a href="#/" class="nav-link" data-route="/">首页</a>
-        <a href="#/learn" class="nav-link" data-route="/learn">知识图鉴</a>
-        <a href="#/cards" class="nav-link" data-route="/cards">闪卡背诵 <span class="nav-badge" id="navDueBadge" hidden>0</span></a>
-        <a href="#/cloze" class="nav-link" data-route="/cloze">挖空默写</a>
-        <a href="#/quiz" class="nav-link" data-route="/quiz">模拟自测</a>
-        <a href="#/calc" class="nav-link" data-route="/calc">计算训练</a>
-        <a href="#/formula" class="nav-link" data-route="/formula">公式墙</a>
-        <a href="#/wrong" class="nav-link" data-route="/wrong">错题与收藏 <span class="nav-badge nav-badge-warn" id="navWrongBadge" hidden>0</span></a>
-      </nav>
     </header>
 
     <!-- 主内容挂载点 -->
     <main id="appMain" class="app-main" tabindex="-1"></main>
 
-    <!-- 移动端底部导航 -->
-    <nav class="mobile-nav" aria-label="移动端快捷导航">
-      <a href="#/" class="mobile-nav-item" data-route="/" aria-label="首页">
-        <span class="m-icon" aria-hidden="true">⌂</span>
-        <span>首页</span>
-      </a>
-      <a href="#/learn" class="mobile-nav-item" data-route="/learn" aria-label="知识图鉴">
-        <span class="m-icon" aria-hidden="true">▤</span>
-        <span>图鉴</span>
-      </a>
-      <a href="#/cards" class="mobile-nav-item" data-route="/cards" aria-label="闪卡背诵">
-        <span class="m-icon" aria-hidden="true">❐</span>
-        <span>闪卡</span>
-      </a>
-      <a href="#/cloze" class="mobile-nav-item" data-route="/cloze" aria-label="挖空默写">
-        <span class="m-icon" aria-hidden="true">✎</span>
-        <span>挖空</span>
-      </a>
-      <a href="#/quiz" class="mobile-nav-item" data-route="/quiz" aria-label="模拟自测">
-        <span class="m-icon" aria-hidden="true">✓</span>
-        <span>自测</span>
-      </a>
-      <button type="button" id="mobileMoreBtn" class="mobile-nav-item" aria-label="更多功能（计算、公式、错题）" aria-expanded="false">
-        <span class="m-icon" aria-hidden="true">⋯</span>
-        <span>更多</span>
-      </button>
-    </nav>
+    <!-- 底部固定主按钮挂载点（手机端 < 640px 显示） -->
+    <div id="mobilePrimaryDock" class="mobile-primary-dock" hidden></div>
 
-    <!-- 移动端更多抽屉 -->
-    <div id="mobileMoreSheet" class="more-sheet" hidden role="dialog" aria-label="更多学习功能">
-      <div class="more-sheet-backdrop" data-close-more></div>
-      <div class="more-sheet-panel">
-        <div class="more-sheet-head">
-          <strong>更多工具</strong>
-          <button type="button" class="icon-btn" data-close-more aria-label="关闭菜单">✕</button>
+    <!-- 全局命令式搜索弹窗 -->
+    <div id="searchModal" class="modal-overlay" hidden role="dialog" aria-modal="true" aria-label="搜索知识点">
+      <div class="modal-backdrop" data-close-search></div>
+      <div class="modal-card modal-search">
+        <div class="search-modal-head">
+          <span class="search-modal-icon" id="searchModalIcon" aria-hidden="true"></span>
+          <input id="searchModalInput" type="search" class="search-modal-input" placeholder="搜索术语、定义、简答或页码..." autocomplete="off" aria-label="输入搜索关键词" />
+          <button type="button" class="icon-btn" data-close-search aria-label="关闭搜索"></button>
         </div>
-        <div class="more-sheet-grid">
-          <a href="#/calc" class="more-link" data-close-more>📐 计算训练</a>
-          <a href="#/formula" class="more-link" data-close-more>∑ 公式墙</a>
-          <a href="#/wrong" class="more-link" data-close-more>★ 错题与收藏</a>
-          <a href="#/settings" class="more-link" data-close-more>⚙ 设置与备份</a>
-        </div>
+        <div class="search-scope-bar" id="searchScopeBar"></div>
+        <div id="searchModalResults" class="search-modal-results" role="listbox"></div>
       </div>
     </div>
 
+    <!-- 底部弹出面板容器 -->
+    <div id="sheetRoot" class="sheet-overlay" hidden role="dialog" aria-modal="true" aria-label="开始复习"></div>
+
     <!-- 图解放大模态框 -->
     <div id="svgModal" class="modal-overlay" hidden role="dialog" aria-modal="true" aria-labelledby="svgModalTitle">
-      <div class="modal-backdrop" data-close-modal></div>
+      <div class="modal-backdrop" data-close-svg-modal></div>
       <div class="modal-card modal-svg">
         <div class="modal-header">
-          <h3 id="svgModalTitle">力学原理图解</h3>
-          <button type="button" class="icon-btn" data-close-modal aria-label="关闭放大视图">✕</button>
+          <h3 id="svgModalTitle" class="modal-title">原理图解</h3>
+          <button type="button" id="closeSvgModalBtn" class="icon-btn" data-close-svg-modal aria-label="关闭放大视图"></button>
         </div>
         <div id="svgModalBody" class="modal-svg-body"></div>
         <p id="svgModalCaption" class="modal-svg-caption"></p>
       </div>
     </div>
 
-    <!-- 全局轻提示 -->
+    <!-- 轻提示容器 -->
     <div id="toastContainer" class="toast-container" aria-live="polite"></div>
   </div>
 
-  <!-- KaTeX CDN（离线或加载失败时自动回退为纯文本公式，不报错） -->
+  <!-- KaTeX CDN（离线自动回退为纯文本公式） -->
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
 
-  <!-- 知识库数据（经典脚本挂载至 window.BM，兼容 file:// 双击离线运行） -->
-  <script defer src="data/modules.js"></script>
-  <script defer src="data/terms.js"></script>
-  <script defer src="data/principles.js"></script>
-  <script defer src="data/choice_points.js"></script>
-  <script defer src="data/formulas.js"></script>
-  <script defer src="data/calc.js"></script>
-  <script defer src="data/mnemonics.js"></script>
+  <!-- 科目注册表（仅启动时加载，科目内容按需加载） -->
+  <script defer src="subjects/registry.js?v=2"></script>
 
-  <!-- SVG 内联图解注册表 -->
-  <script defer src="assets/svg/registry.js"></script>
+  <!-- 核心模块与组件 -->
+  <script defer src="js/icons.js?v=2"></script>
+  <script defer src="js/katex-helper.js?v=2"></script>
+  <script defer src="js/store.js?v=2"></script>
+  <script defer src="js/loader.js?v=2"></script>
+  <script defer src="js/srs.js?v=2"></script>
+  <script defer src="js/plan.js?v=2"></script>
+  <script defer src="js/cloze.js?v=2"></script>
+  <script defer src="js/calc.js?v=2"></script>
+  <script defer src="js/quiz.js?v=2"></script>
+  <script defer src="js/ui.js?v=2"></script>
+  <script defer src="js/router.js?v=2"></script>
 
-  <!-- 核心引擎 -->
-  <script defer src="js/katex-helper.js"></script>
-  <script defer src="js/store.js"></script>
-  <script defer src="js/srs.js"></script>
-  <script defer src="js/cloze.js"></script>
-  <script defer src="js/quiz.js"></script>
-  <script defer src="js/calc.js"></script>
+  <!-- 视图模块 -->
+  <script defer src="js/views/home.js?v=2"></script>
+  <script defer src="js/views/subject.js?v=2"></script>
+  <script defer src="js/views/chapter.js?v=2"></script>
+  <script defer src="js/views/item.js?v=2"></script>
+  <script defer src="js/views/session.js?v=2"></script>
+  <script defer src="js/views/formula.js?v=2"></script>
+  <script defer src="js/views/wrong.js?v=2"></script>
+  <script defer src="js/views/stats.js?v=2"></script>
+  <script defer src="js/views/settings.js?v=2"></script>
 
-  <!-- 页面视图 -->
-  <script defer src="js/views/home.js"></script>
-  <script defer src="js/views/learn.js"></script>
-  <script defer src="js/views/item.js"></script>
-  <script defer src="js/views/cards.js"></script>
-  <script defer src="js/views/cloze.js"></script>
-  <script defer src="js/views/quiz.js"></script>
-  <script defer src="js/views/calc.js"></script>
-  <script defer src="js/views/formula.js"></script>
-  <script defer src="js/views/wrong.js"></script>
-  <script defer src="js/views/settings.js"></script>
-
-  <!-- 路由与主程序 -->
-  <script defer src="js/app.js"></script>
+  <!-- 应用启动入口 -->
+  <script defer src="js/app.js?v=2"></script>
 </body>
 </html>

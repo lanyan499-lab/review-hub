@@ -1,11 +1,13 @@
 (function (root) {
   'use strict';
-  const BM = (root.BM = root.BM || {});
-  BM.data = BM.data || {};
+  const APP = (root.APP = root.APP || {});
+  APP.subjects = APP.subjects || {};
+  const S = (APP.subjects.biomech = APP.subjects.biomech || {});
 
   const formulas = [
     {
       id: 'f01',
+      type: 'formula',
       module: 'kin',
       name: '匀变速速度公式',
       lhsLatex: 'v',
@@ -21,6 +23,7 @@
     },
     {
       id: 'f02',
+      type: 'formula',
       module: 'kin',
       name: '匀变速位移公式',
       lhsLatex: 'x',
@@ -36,6 +39,7 @@
     },
     {
       id: 'f03',
+      type: 'formula',
       module: 'kin',
       name: '速度-位移公式',
       lhsLatex: 'v^2 - v_0^2',
@@ -51,6 +55,7 @@
     },
     {
       id: 'f04',
+      type: 'formula',
       module: 'kin',
       name: '速度分解',
       lhsLatex: 'v_x,\\; v_y',
@@ -66,6 +71,7 @@
     },
     {
       id: 'f05',
+      type: 'formula',
       module: 'kin',
       name: '角速度',
       lhsLatex: '\\omega',
@@ -81,6 +87,7 @@
     },
     {
       id: 'f06',
+      type: 'formula',
       module: 'dyn',
       name: '牛顿第二定律',
       lhsLatex: 'F',
@@ -96,6 +103,7 @@
     },
     {
       id: 'f07',
+      type: 'formula',
       module: 'dyn',
       name: '动量定理',
       lhsLatex: 'F\\Delta t',
@@ -111,6 +119,7 @@
     },
     {
       id: 'f08',
+      type: 'formula',
       module: 'dyn',
       name: '动量守恒',
       lhsLatex: 'mv_t - mv_0',
@@ -126,6 +135,7 @@
     },
     {
       id: 'f09',
+      type: 'formula',
       module: 'rot',
       name: '动量矩定理',
       lhsLatex: 'M(t_2 - t_1)',
@@ -141,6 +151,7 @@
     },
     {
       id: 'f10',
+      type: 'formula',
       module: 'rot',
       name: '动量矩守恒',
       lhsLatex: 'I_1\\omega_1',
@@ -156,6 +167,7 @@
     },
     {
       id: 'f11',
+      type: 'formula',
       module: 'rot',
       name: '转动惯量',
       lhsLatex: 'I',
@@ -171,6 +183,7 @@
     },
     {
       id: 'f12',
+      type: 'formula',
       module: 'body',
       name: '稳定系数',
       lhsLatex: 'k',
@@ -186,6 +199,7 @@
     },
     {
       id: 'f13',
+      type: 'formula',
       module: 'body',
       name: '重心板一维重心公式（P63）',
       lhsLatex: 'X',
@@ -201,6 +215,7 @@
     },
     {
       id: 'f14',
+      type: 'formula',
       module: 'kin',
       name: '中心差分速度',
       lhsLatex: 'v_{xi}',
@@ -216,6 +231,7 @@
     },
     {
       id: 'f15',
+      type: 'formula',
       module: 'tech',
       name: '肌肉功率',
       lhsLatex: 'P',
@@ -232,6 +248,7 @@
     },
     {
       id: 'f16',
+      type: 'formula',
       module: 'kin',
       name: '速度合成与方向角（P29）',
       lhsLatex: 'v,\\; \\theta',
@@ -247,6 +264,7 @@
     },
     {
       id: 'f17',
+      type: 'formula',
       module: 'kin',
       name: '竖直上抛最大高度与上升时间（P28）',
       lhsLatex: 'H,\\; t',
@@ -262,6 +280,7 @@
     },
     {
       id: 'f18',
+      type: 'formula',
       module: 'kin',
       name: '由腾空时间求重心腾起高度（纵跳应用题）',
       lhsLatex: 'H',
@@ -277,6 +296,7 @@
     },
     {
       id: 'f19',
+      type: 'formula',
       module: 'rot',
       name: '角加速度（P35）',
       lhsLatex: '\\beta',
@@ -292,6 +312,7 @@
     },
     {
       id: 'f20',
+      type: 'formula',
       module: 'dyn',
       name: '力矩与外力对重心合力矩（P54）',
       lhsLatex: 'M,\\; M_{\\text{合}}',
@@ -307,7 +328,7 @@
     }
   ];
 
-  BM.data.formulas = formulas;
+  S.formulas = formulas;
 
   if (typeof module !== 'undefined' && module.exports) {
     module.exports = formulas;
