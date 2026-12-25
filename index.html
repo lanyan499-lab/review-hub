@@ -7,9 +7,9 @@
   <meta name="description" content="纯静态离线多科目考试复习中心：逐层下钻导航、14 天倒推复习计划、考前突击模式、逐字背诵闪卡与挖空、SVG 原理图解。" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232563eb' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 2L2 7l10 5 10-5-10-5z'/%3E%3Cpath d='M2 17l10 5 10-5'/%3E%3Cpath d='M2 12l10 5 10-5'/%3E%3C/svg%3E" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous" />
-  <link rel="stylesheet" href="css/base.css?v=6" />
-  <link rel="stylesheet" href="css/components.css?v=6" />
-  <script>window.APP = window.APP || {}; window.APP.VERSION = '6';</script>
+  <link rel="stylesheet" href="css/base.css?v=7" />
+  <link rel="stylesheet" href="css/components.css?v=7" />
+  <script>window.APP = window.APP || {}; window.APP.VERSION = '7';</script>
 </head>
 <body>
   <div class="app-shell">
@@ -20,6 +20,9 @@
           <span class="top-logo-icon" id="topLogoIcon" aria-hidden="true"></span>
           <span class="top-logo-text">复习站</span>
         </a>
+
+        <a id="mobileBackBtn" class="icon-btn mobile-back-btn" href="#/" aria-label="返回上一级" hidden></a>
+        <span id="mobileTopTitle" class="mobile-top-title" hidden></span>
 
         <nav id="topBreadcrumb" class="breadcrumb" aria-label="当前位置"></nav>
 
@@ -74,33 +77,33 @@
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
 
   <!-- 科目注册表（仅启动时加载，科目内容按需加载） -->
-  <script defer src="subjects/registry.js?v=6"></script>
+  <script defer src="subjects/registry.js?v=7"></script>
 
   <!-- 核心模块与组件 -->
-  <script defer src="js/icons.js?v=6"></script>
-  <script defer src="js/katex-helper.js?v=6"></script>
-  <script defer src="js/store.js?v=6"></script>
-  <script defer src="js/loader.js?v=6"></script>
-  <script defer src="js/srs.js?v=6"></script>
-  <script defer src="js/plan.js?v=6"></script>
-  <script defer src="js/cloze.js?v=6"></script>
-  <script defer src="js/calc.js?v=6"></script>
-  <script defer src="js/quiz.js?v=6"></script>
-  <script defer src="js/ui.js?v=6"></script>
-  <script defer src="js/router.js?v=6"></script>
+  <script defer src="js/icons.js?v=7"></script>
+  <script defer src="js/katex-helper.js?v=7"></script>
+  <script defer src="js/store.js?v=7"></script>
+  <script defer src="js/loader.js?v=7"></script>
+  <script defer src="js/srs.js?v=7"></script>
+  <script defer src="js/plan.js?v=7"></script>
+  <script defer src="js/cloze.js?v=7"></script>
+  <script defer src="js/calc.js?v=7"></script>
+  <script defer src="js/quiz.js?v=7"></script>
+  <script defer src="js/ui.js?v=7"></script>
+  <script defer src="js/router.js?v=7"></script>
 
   <!-- 视图模块 -->
-  <script defer src="js/views/home.js?v=6"></script>
-  <script defer src="js/views/subject.js?v=6"></script>
-  <script defer src="js/views/chapter.js?v=6"></script>
-  <script defer src="js/views/item.js?v=6"></script>
-  <script defer src="js/views/session.js?v=6"></script>
-  <script defer src="js/views/formula.js?v=6"></script>
-  <script defer src="js/views/wrong.js?v=6"></script>
-  <script defer src="js/views/stats.js?v=6"></script>
-  <script defer src="js/views/settings.js?v=6"></script>
+  <script defer src="js/views/home.js?v=7"></script>
+  <script defer src="js/views/subject.js?v=7"></script>
+  <script defer src="js/views/chapter.js?v=7"></script>
+  <script defer src="js/views/item.js?v=7"></script>
+  <script defer src="js/views/session.js?v=7"></script>
+  <script defer src="js/views/formula.js?v=7"></script>
+  <script defer src="js/views/wrong.js?v=7"></script>
+  <script defer src="js/views/stats.js?v=7"></script>
+  <script defer src="js/views/settings.js?v=7"></script>
 
   <!-- 应用启动入口 -->
-  <script defer src="js/app.js?v=6"></script>
+  <script defer src="js/app.js?v=7"></script>
 </body>
 </html>

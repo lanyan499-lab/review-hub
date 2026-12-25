@@ -463,6 +463,11 @@
   max-width: 100%;
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+
+.segmented::-webkit-scrollbar {
+  display: none;
 }
 
 .segmented-item {
@@ -554,9 +559,146 @@
 .subject-card-foot {
   display: flex;
   align-items: center;
-  gap: 10px;
+  justify-content: space-between;
+  gap: 12px;
   font-size: 13px;
   color: var(--text-2);
+}
+
+.subject-card-prog {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 104px;
+  flex-shrink: 0;
+}
+
+@media (max-width: 639px) {
+  .subject-card {
+    padding: 14px 16px;
+    gap: 8px;
+  }
+}
+
+/* 科目页轻提示与快捷工具条 */
+.inline-meta-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: var(--text-2);
+  font-size: 14px;
+}
+
+.inline-meta-link:hover {
+  color: var(--accent);
+}
+
+.quick-links-bar {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--text-2);
+  flex-wrap: wrap;
+}
+
+.quick-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--text-2);
+  transition: color 120ms ease;
+}
+
+.quick-link:hover {
+  color: var(--accent);
+}
+
+.quick-link-num {
+  font-size: 12px;
+  color: var(--text-3);
+}
+
+.quick-links-sep {
+  color: var(--text-3);
+}
+
+/* 科目页章节行：桌面左文右进度，手机紧凑双行 */
+.chapter-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 72px auto;
+  grid-template-rows: auto auto;
+  column-gap: 12px;
+  row-gap: 2px;
+  align-items: center;
+}
+
+.chapter-row-name {
+  grid-column: 1;
+  grid-row: 1;
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.chapter-row-count {
+  grid-column: 1;
+  grid-row: 2;
+  font-size: 13px;
+  color: var(--text-3);
+  white-space: nowrap;
+}
+
+.chapter-row-bar {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  width: 72px;
+}
+
+.chapter-row-end {
+  grid-column: 3;
+  grid-row: 1 / span 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.chapter-row-pct {
+  font-size: 13px;
+  color: var(--text-2);
+  min-width: 34px;
+  text-align: right;
+}
+
+@media (max-width: 639px) {
+  .list-row {
+    padding: 12px 14px;
+  }
+
+  .chapter-row {
+    grid-template-columns: minmax(0, 1fr) auto;
+    row-gap: 6px;
+  }
+
+  .chapter-row-end {
+    grid-column: 2;
+    grid-row: 1;
+    gap: 4px;
+  }
+
+  .chapter-row-bar {
+    grid-column: 2;
+    grid-row: 2;
+    width: 96px;
+    justify-self: end;
+  }
 }
 
 /* 科目主页“更多 ⋯”弹出菜单 */
@@ -614,12 +756,25 @@
   margin: 4px 6px;
 }
 
-/* 知识点详情页：桌面 55/45 双栏，手机图上文下 */
+/* 知识点详情页：桌面 55/45 双栏（无图时单栏），手机图上文下 */
 .detail-grid {
   display: grid;
   grid-template-columns: minmax(0, 55fr) minmax(0, 45fr);
   gap: 32px;
   align-items: start;
+}
+
+.detail-grid.is-single {
+  grid-template-columns: minmax(0, 1fr);
+  max-width: 720px;
+}
+
+.detail-quick-practice {
+  margin-top: 16px;
+}
+
+.detail-quick-practice .btn-text {
+  padding-left: 0;
 }
 
 @media (max-width: 767px) {
@@ -760,7 +915,47 @@
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
+}
+
+.detail-footer-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.detail-nav-spacer {
+  min-width: 72px;
+}
+
+@media (max-width: 639px) {
+  .detail-footer-nav {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 35;
+    margin-top: 0;
+    padding: 8px 12px calc(8px + env(safe-area-inset-bottom, 0px));
+    background: var(--surface);
+    border-top: 1px solid var(--line);
+  }
+
+  .detail-action-label {
+    display: none;
+  }
+
+  .detail-action-btn {
+    width: 40px;
+    height: 40px;
+    padding: 0;
+  }
+
+  .detail-nav-link {
+    padding: 0 8px;
+    height: 40px;
+  }
 }
 
 /* BottomSheet 底部弹出面板 */
@@ -1036,6 +1231,37 @@
   margin-top: 16px;
 }
 
+@media (max-width: 639px) {
+  .session-card {
+    padding: 16px;
+  }
+
+  .flashcard {
+    min-height: 310px;
+  }
+
+  .flashcard-face {
+    padding: 16px;
+    gap: 12px;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .flashcard-term {
+    font-size: 21px;
+  }
+
+  .rating-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .rate-btn {
+    min-height: 52px;
+    padding: 10px 8px;
+  }
+}
+
 .rating-row.two-col {
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
@@ -1307,17 +1533,44 @@
 
 /* 公式与计算步骤 */
 .math-display {
-  padding: 16px 12px;
+  max-width: 100%;
+  padding: 14px 12px;
   border-radius: var(--radius-sm);
   background: var(--bg);
   text-align: center;
   font-size: 18px;
   overflow-x: auto;
-  min-height: 56px;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+  min-height: 52px;
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
+}
+
+.katex-display,
+.katex-display > .katex {
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+}
+
+.math-display .katex {
+  max-width: 100%;
+}
+
+@media (max-width: 639px) {
+  .formula-card {
+    padding: 14px;
+    gap: 10px;
+  }
+
+  .math-display {
+    justify-content: flex-start;
+    font-size: 16px;
+  }
 }
 
 .formula-mask {

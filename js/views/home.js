@@ -63,47 +63,41 @@
             (globalPlan.totalRolledOver > 0 ? ' · 已顺延 ' + globalPlan.totalRolledOver + ' 项' : '');
         }
       } else {
-        heroSub = '为科目设置考试日期，自动生成 14 天倒推复习计划';
+        heroSub = activeSubjects.length + ' 门科目 · 点击科目开始复习或设置考试日期';
       }
 
-      const taskListHtml = globalPlan.tasks.length > 0
-        ? '<div class="list-group">' +
-            globalPlan.tasks.map((t) => {
-              const sub = t.isCram
-                ? '突击模式 · 距考试 ' + t.daysUntilExam + ' 天'
-                : ('第 ' + t.dayIndex + '/' + t.totalDays + ' 天 · ' + t.phaseLabel);
-              const rightHtml = t.completed
-                ? '<span class="status-mark" style="color:var(--ok)">' + icon('check', 'icon-sm') + '<span>已完成</span></span>'
-                : '<span class="tabular">' + APP.util.formatMinutes(t.estimatedSeconds) + '</span>';
-              return APP.ui.ListRow({
-                title: t.name,
-                subtitle: sub,
-                href: '#/s/' + encodeURIComponent(t.sid),
-                accentColor: t.color,
-                rightHtml
-              });
-            }).join('') +
-          '</div>'
-        : '<div class="list-group">' +
-            APP.ui.EmptyState('calendar', '今天暂无计划任务，点击下方科目进入设置考试日期或自由复习') +
-          '</div>';
+      const taskSectionHtml = globalPlan.tasks.length > 0
+        ? '<section class="section">' +
+            '<div class="section-head"><h2 class="t-section">今日任务</h2></div>' +
+            '<div class="list-group">' +
+              globalPlan.tasks.map((t) => {
+                const sub = t.isCram
+                  ? '突击模式 · 距考试 ' + t.daysUntilExam + ' 天'
+                  : ('第 ' + t.dayIndex + '/' + t.totalDays + ' 天 · ' + t.phaseLabel);
+                const rightHtml = t.completed
+                  ? '<span class="status-mark" style="color:var(--ok)">' + icon('check', 'icon-sm') + '<span>已完成</span></span>'
+                  : '<span class="tabular">' + APP.util.formatMinutes(t.estimatedSeconds) + '</span>';
+                return APP.ui.ListRow({
+                  title: t.name,
+                  subtitle: sub,
+                  href: '#/s/' + encodeURIComponent(t.sid),
+                  accentColor: t.color,
+                  rightHtml
+                });
+              }).join('') +
+            '</div>' +
+          '</section>'
+        : '';
 
       const renderSubjectCard = ({ entry, plan, prog }) => {
-        let metaLine = '未设置考试日期';
+        let metaLine = '未设考试日期';
         if (plan.status === 'active') {
-          metaLine = '考试 ' + APP.util.formatShortDate(plan.examDate) + ' · 剩余 ' + plan.daysUntilExam + ' 天';
+          metaLine = '距考 ' + plan.daysUntilExam + ' 天 · ' + APP.util.formatShortDate(plan.examDate);
         } else if (plan.status === 'upcoming') {
-          metaLine = '考试 ' + APP.util.formatShortDate(plan.examDate) + ' · ' + plan.phaseLabel;
+          metaLine = APP.util.formatShortDate(plan.examDate) + ' · ' + plan.phaseLabel;
         } else if (plan.status === 'archived') {
           metaLine = '已于 ' + APP.util.formatShortDate(plan.examDate) + ' 结束';
         }
-
-        const footHtml = prog.total > 0
-          ? '<div class="subject-card-foot">' +
-              '<div style="flex:1">' + APP.ui.ProgressBar(prog.pct, entry.color) + '</div>' +
-              '<span class="tabular">' + prog.pct + '%</span>' +
-            '</div>'
-          : '<div class="subject-card-meta" style="color:var(--text-3)">点击进入查看章节与考点</div>';
 
         return (
           '<a class="subject-card" href="#/s/' + encodeURIComponent(entry.id) + '">' +
@@ -112,8 +106,15 @@
               '<span class="subject-card-title">' + esc(entry.name) + '</span>' +
               (plan.isCram ? '<span class="tag-cram">突击中</span>' : icon('chevronRight', 'icon-sm')) +
             '</div>' +
-            '<div class="subject-card-meta">' + esc(metaLine) + '</div>' +
-            footHtml +
+            '<div class="subject-card-foot">' +
+              '<span class="subject-card-meta">' + esc(metaLine) + '</span>' +
+              (prog.total > 0
+                ? '<div class="subject-card-prog">' +
+                    '<div style="flex:1">' + APP.ui.ProgressBar(prog.pct, entry.color) + '</div>' +
+                    '<span class="tabular">' + prog.pct + '%</span>' +
+                  '</div>'
+                : '') +
+            '</div>' +
           '</a>'
         );
       };
@@ -136,15 +137,12 @@
             '<p class="page-header-meta">' + esc(heroSub) + '</p>' +
           '</section>' +
 
-          '<section class="section">' +
-            '<div class="section-head"><h2 class="t-section">今日任务</h2></div>' +
-            taskListHtml +
-          '</section>' +
+          taskSectionHtml +
 
           '<section class="section">' +
             '<div class="section-head">' +
               '<h2 class="t-section">全部科目</h2>' +
-              '<a href="#/settings" class="btn-text">' + icon('plus', 'icon-sm') + '<span>添加与管理</span></a>' +
+              '<a href="#/settings" class="btn-text">' + icon('plus', 'icon-sm') + '<span>管理</span></a>' +
             '</div>' +
             '<div class="subject-grid">' +
               activeSubjects.map(renderSubjectCard).join('') +

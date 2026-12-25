@@ -129,35 +129,36 @@
         : '';
 
       const svgContent = item.img ? S.getSvg(item.img) : '';
-      const diagramColHtml = svgContent
-        ? '<div class="diagram-frame">' +
-            '<div id="detailDiagramStage" class="diagram-stage" role="button" tabindex="0" aria-label="点击放大查看原理图解">' +
-              svgContent +
-            '</div>' +
-            '<div class="diagram-foot">' +
-              '<span>' + esc(item.imgCaption || '') + '</span>' +
-              '<button type="button" id="detailZoomBtn" class="btn-text">' + icon('zoomIn', 'icon-sm') + '<span>放大</span></button>' +
+      const hasDiagram = Boolean(svgContent);
+      const diagramColHtml = hasDiagram
+        ? '<div class="detail-diagram-col">' +
+            '<div class="diagram-frame">' +
+              '<div id="detailDiagramStage" class="diagram-stage" role="button" tabindex="0" aria-label="点击放大查看原理图解">' +
+                svgContent +
+              '</div>' +
+              '<div class="diagram-foot">' +
+                '<span>' + esc(item.imgCaption || '') + '</span>' +
+                '<button type="button" id="detailZoomBtn" class="btn-text">' + icon('zoomIn', 'icon-sm') + '<span>放大</span></button>' +
+              '</div>' +
             '</div>' +
           '</div>'
-        : '<div class="diagram-frame">' +
-            APP.ui.EmptyState('fileText', '无图 · 本条为纯文字定义或公式要点') +
-          '</div>';
+        : '';
 
-      // 快捷进入针对性练习的文字按钮（保持本页唯一主操作克制，不放多个实心按钮）
+      // 快捷进入针对性练习的轻量文字链（放正文下方，避免挤占手机底部栏）
       let quickPracticeHtml = '';
       if (item.type === 'term') {
-        quickPracticeHtml = '<a href="#/s/' + encodeURIComponent(sid) + '/session?scope=' + encodeURIComponent(item.chapter) + '&mode=cloze&level=medium&id=' + encodeURIComponent(item.id) + '" class="btn-text">' + icon('edit', 'icon-sm') + '<span>默写本条</span></a>';
+        quickPracticeHtml = '<a href="#/s/' + encodeURIComponent(sid) + '/session?scope=' + encodeURIComponent(item.chapter) + '&mode=cloze&level=medium&id=' + encodeURIComponent(item.id) + '" class="btn-text is-active">' + icon('edit', 'icon-sm') + '<span>默写本条</span></a>';
       } else if (item.type === 'calc') {
-        quickPracticeHtml = '<a href="#/s/' + encodeURIComponent(sid) + '/session?scope=all&mode=calc&id=' + encodeURIComponent(item.id) + '" class="btn-text">' + icon('calculator', 'icon-sm') + '<span>随机练题</span></a>';
+        quickPracticeHtml = '<a href="#/s/' + encodeURIComponent(sid) + '/session?scope=all&mode=calc&id=' + encodeURIComponent(item.id) + '" class="btn-text is-active">' + icon('calculator', 'icon-sm') + '<span>随机练题</span></a>';
       } else if (item.id === 'p22' && S.manifest.hasCalc) {
-        quickPracticeHtml = '<a href="#/s/' + encodeURIComponent(sid) + '/session?scope=all&mode=calc&id=k07" class="btn-text">' + icon('calculator', 'icon-sm') + '<span>练习纵跳高度计算</span></a>';
+        quickPracticeHtml = '<a href="#/s/' + encodeURIComponent(sid) + '/session?scope=all&mode=calc&id=k07" class="btn-text is-active">' + icon('calculator', 'icon-sm') + '<span>练习纵跳高度计算</span></a>';
       } else if (item.id === 'p23' && S.manifest.hasCalc) {
-        quickPracticeHtml = '<a href="#/s/' + encodeURIComponent(sid) + '/session?scope=all&mode=calc&id=k08" class="btn-text">' + icon('calculator', 'icon-sm') + '<span>练习分段位移计算</span></a>';
+        quickPracticeHtml = '<a href="#/s/' + encodeURIComponent(sid) + '/session?scope=all&mode=calc&id=k08" class="btn-text is-active">' + icon('calculator', 'icon-sm') + '<span>练习分段位移计算</span></a>';
       }
 
       container.innerHTML =
         '<div class="view-enter">' +
-          '<div class="detail-grid">' +
+          '<div class="detail-grid' + (hasDiagram ? '' : ' is-single') + '">' +
             '<div class="detail-text-col">' +
               '<div style="display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap">' +
                 '<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">' +
@@ -169,32 +170,30 @@
               '<p class="page-header-meta">' + esc(APP.util.typeLabel(item)) + (item.important && item.importantNote ? ' · ' + esc(item.importantNote) : '') + '</p>' +
               verifyHtml +
               bodyHtml +
+              (quickPracticeHtml ? '<div class="detail-quick-practice">' + quickPracticeHtml + '</div>' : '') +
               disclosuresHtml +
             '</div>' +
 
-            '<div class="detail-diagram-col">' +
-              diagramColHtml +
-            '</div>' +
+            diagramColHtml +
           '</div>' +
 
           '<div class="detail-footer-nav">' +
             (prevItem
-              ? '<a href="#/s/' + encodeURIComponent(sid) + '/i/' + encodeURIComponent(prevItem.id) + '" class="btn-text">' + icon('chevronLeft', 'icon-sm') + '<span>上一个</span></a>'
-              : '<span></span>') +
+              ? '<a href="#/s/' + encodeURIComponent(sid) + '/i/' + encodeURIComponent(prevItem.id) + '" class="btn-text detail-nav-link">' + icon('chevronLeft', 'icon-sm') + '<span>上一条</span></a>'
+              : '<span class="detail-nav-spacer"></span>') +
 
-            '<div style="display:flex;align-items:center;gap:4px;flex-wrap:wrap">' +
-              '<button type="button" id="itemFavBtn" class="btn-text' + (fav ? ' is-active' : '') + '" aria-pressed="' + fav + '">' +
-                icon(fav ? 'starFilled' : 'star', 'icon-sm') + '<span>' + (fav ? '已收藏' : '收藏') + '</span>' +
+            '<div class="detail-footer-actions">' +
+              '<button type="button" id="itemFavBtn" class="btn-text detail-action-btn' + (fav ? ' is-active' : '') + '" aria-pressed="' + fav + '" aria-label="' + (fav ? '已收藏' : '收藏') + '" title="' + (fav ? '已收藏' : '收藏') + '">' +
+                icon(fav ? 'starFilled' : 'star', 'icon-sm') + '<span class="detail-action-label">' + (fav ? '已收藏' : '收藏') + '</span>' +
               '</button>' +
-              '<button type="button" id="itemMasterBtn" class="btn-text' + (mastered ? ' is-active' : '') + '" aria-pressed="' + mastered + '">' +
-                icon('check', 'icon-sm') + '<span>' + (mastered ? '已掌握' : '标记已掌握') + '</span>' +
+              '<button type="button" id="itemMasterBtn" class="btn-text detail-action-btn' + (mastered ? ' is-active' : '') + '" aria-pressed="' + mastered + '" aria-label="' + (mastered ? '已掌握' : '标记已掌握') + '" title="' + (mastered ? '已掌握' : '标记已掌握') + '">' +
+                icon('check', 'icon-sm') + '<span class="detail-action-label">' + (mastered ? '已掌握' : '标记已掌握') + '</span>' +
               '</button>' +
-              quickPracticeHtml +
             '</div>' +
 
             (nextItem
-              ? '<a href="#/s/' + encodeURIComponent(sid) + '/i/' + encodeURIComponent(nextItem.id) + '" class="btn-text"><span>下一个</span>' + icon('chevronRight', 'icon-sm') + '</a>'
-              : '<span></span>') +
+              ? '<a href="#/s/' + encodeURIComponent(sid) + '/i/' + encodeURIComponent(nextItem.id) + '" class="btn-text detail-nav-link"><span>下一条</span>' + icon('chevronRight', 'icon-sm') + '</a>'
+              : '<span class="detail-nav-spacer"></span>') +
           '</div>' +
         '</div>';
 

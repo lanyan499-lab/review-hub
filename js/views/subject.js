@@ -40,8 +40,9 @@
         metaHtml = '<span>考试已于 ' + esc(APP.util.formatShortDate(plan.examDate)) + ' 结束</span>';
       } else {
         metaHtml =
-          '<span>未设置考试日期</span>' +
-          '<button type="button" id="quickSetDateBtn" class="btn-text is-active" style="height:28px;padding:0 8px">设置日期</button>';
+          '<button type="button" id="quickSetDateBtn" class="inline-meta-link">' +
+            '<span>未设考试日期 · 设置</span>' + icon('chevronRight', 'icon-sm') +
+          '</button>';
       }
 
       const dateEditorHtml = showDatePicker
@@ -62,41 +63,35 @@
             '</div>' +
             '<p class="plan-summary">' + esc(plan.summaryText) + '</p>' +
           '</div>'
-        : '<div class="plan-strip"><p class="plan-summary">' + esc(plan.summaryText) + '</p></div>';
+        : (plan.status === 'upcoming'
+          ? '<div class="plan-strip"><p class="plan-summary">' + esc(plan.summaryText) + '</p></div>'
+          : '');
 
       const chapterRowsHtml = chapters.map((ch) => {
         const items = S.getChapterItems(ch.id);
         const mastered = items.filter((it) => APP.store.isMastered(sid, it.id)).length;
         const pct = items.length ? Math.round((mastered / items.length) * 100) : 0;
-        return APP.ui.ListRow({
-          title: ch.name,
-          subtitle: items.length + ' 个知识点',
-          href: '#/s/' + encodeURIComponent(sid) + '/c/' + encodeURIComponent(ch.id),
-          rightHtml:
-            '<div style="width:72px">' + APP.ui.ProgressBar(pct) + '</div>' +
-            '<span class="tabular" style="min-width:34px;text-align:right">' + pct + '%</span>'
-        });
+        return (
+          '<a class="list-row clickable chapter-row" href="#/s/' + encodeURIComponent(sid) + '/c/' + encodeURIComponent(ch.id) + '">' +
+            '<span class="chapter-row-name">' + esc(ch.name) + '</span>' +
+            '<span class="chapter-row-count">' + items.length + ' 个知识点</span>' +
+            '<div class="chapter-row-bar">' + APP.ui.ProgressBar(pct) + '</div>' +
+            '<span class="chapter-row-end">' +
+              '<span class="chapter-row-pct tabular">' + pct + '%</span>' +
+              '<span class="list-row-chevron">' + icon('chevronRight', 'icon-sm') + '</span>' +
+            '</span>' +
+          '</a>'
+        );
       }).join('');
 
-      const formulaList = S.formulas || [];
-      const formulaCount = formulaList.length;
-      const formulaMastered = formulaList.filter((f) => APP.store.isMastered(sid, f.id)).length;
-      const formulaPct = formulaCount ? Math.round((formulaMastered / formulaCount) * 100) : 0;
-      const summarySectionHtml = formulaCount > 0
-        ? '<section class="section">' +
-            '<div class="section-head"><h2 class="t-section">汇总</h2></div>' +
-            '<div class="list-group">' +
-              APP.ui.ListRow({
-                title: '公式墙',
-                subtitle: '共 ' + formulaCount + ' 条公式 · 已掌握 ' + formulaMastered,
-                href: '#/s/' + encodeURIComponent(sid) + '/formula',
-                rightHtml:
-                  '<div style="width:72px">' + APP.ui.ProgressBar(formulaPct) + '</div>' +
-                  '<span class="tabular" style="min-width:34px;text-align:right">' + formulaPct + '%</span>'
-              }) +
-            '</div>' +
-          '</section>'
-        : '';
+      const formulaCount = (S.formulas || []).length;
+      const quickLinks = [];
+      if (formulaCount > 0) {
+        quickLinks.push('<a href="#/s/' + encodeURIComponent(sid) + '/formula" class="quick-link">公式墙<span class="quick-link-num tabular">' + formulaCount + '</span></a>');
+      }
+      quickLinks.push('<a href="#/s/' + encodeURIComponent(sid) + '/wrong" class="quick-link">错题本' + (wrongCount > 0 ? '<span class="quick-link-num tabular">' + wrongCount + '</span>' : '') + '</a>');
+      quickLinks.push('<a href="#/s/' + encodeURIComponent(sid) + '/stats" class="quick-link">统计</a>');
+      const quickLinksHtml = '<nav class="quick-links-bar" aria-label="科目工具">' + quickLinks.join('<span class="quick-links-sep" aria-hidden="true">·</span>') + '</nav>';
 
       const cramMenuLabel = plan.isCram ? '关闭考前突击' : '开启考前突击';
 
@@ -146,11 +141,9 @@
           planStripHtml +
 
           '<section class="section">' +
-            '<div class="section-head"><h2 class="t-section">章节</h2></div>' +
+            '<div class="section-head"><h2 class="t-section">章节</h2>' + quickLinksHtml + '</div>' +
             '<div class="list-group">' + chapterRowsHtml + '</div>' +
           '</section>' +
-
-          summarySectionHtml +
         '</div>';
 
       // 手机端底部固定唯一主按钮

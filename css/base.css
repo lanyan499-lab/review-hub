@@ -201,6 +201,11 @@ p {
   flex-shrink: 0;
 }
 
+.mobile-back-btn,
+.mobile-top-title {
+  display: none;
+}
+
 /* 主区域 */
 .app-main {
   flex: 1;
@@ -215,17 +220,15 @@ p {
 }
 
 .view-enter {
-  animation: viewFadeUp 150ms ease-out both;
+  animation: viewFadeIn 150ms ease-out;
 }
 
-@keyframes viewFadeUp {
+@keyframes viewFadeIn {
   from {
     opacity: 0;
-    transform: translateY(8px);
   }
   to {
     opacity: 1;
-    transform: translateY(0);
   }
 }
 
@@ -282,22 +285,48 @@ p {
 }
 
 @media (max-width: 639px) {
+  h1, .t-page {
+    font-size: 24px;
+  }
+
   .top-bar-inner {
-    padding: 0 16px;
+    padding: 0 14px;
     gap: 8px;
   }
 
-  .top-logo-text {
+  body.is-subpage .top-logo,
+  body.is-subpage .breadcrumb {
     display: none;
   }
 
+  body.is-subpage .mobile-back-btn {
+    display: inline-flex;
+    margin-left: -6px;
+  }
+
+  body.is-subpage .mobile-top-title {
+    display: block;
+    flex: 1;
+    min-width: 0;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--text);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
   .app-main {
-    padding: 24px 16px 104px;
+    padding: 16px 14px 92px;
+  }
+
+  .section {
+    margin-top: 24px;
   }
 
   .page-header {
     flex-direction: column;
-    gap: 12px;
+    gap: 10px;
   }
 
   .page-header-actions .btn-primary-desktop {

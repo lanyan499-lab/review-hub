@@ -44,19 +44,23 @@
         ? '<div class="list-group">' +
             visible.map((it) => {
               const status = APP.store.getItemStatus(sid, it.id);
+              const statusLabels = { mastered: '已掌握', learning: '学习中', new: '未学' };
               let hintTooltip = '';
               if (it.flag === 'x' || it.verify) hintTooltip = it.verifyNote || '待核对教材原文';
               else if (it.source === '补充') hintTooltip = '补充拓展题型';
 
-              const pageHtml = it.page ? '<span class="mono" style="color:var(--text-3)">' + esc(it.page) + '</span>' : '';
+              const subParts = [];
+              if (activeType === 'all') subParts.push(APP.util.typeLabel(it));
+              if (it.page) subParts.push(it.page);
+              if (it.important) subParts.push('重点');
+
+              const statusDotHtml = '<span class="status-dot ' + esc(status) + '" title="' + (statusLabels[status] || '未学') + '" aria-label="' + (statusLabels[status] || '未学') + '"></span>';
               return APP.ui.ListRow({
                 title: it.title || it.name,
-                subtitle: activeType === 'all' ? APP.util.typeLabel(it) : '',
+                subtitle: subParts.join(' · '),
                 href: '#/s/' + encodeURIComponent(sid) + '/i/' + encodeURIComponent(it.id),
-                badgeText: it.important ? '重点' : '',
-                badgeTitle: it.importantNote || '多份资料重复出现的高频重点',
                 hintTooltip,
-                rightHtml: pageHtml + APP.ui.StatusMarker(status)
+                rightHtml: statusDotHtml
               });
             }).join('') +
           '</div>'

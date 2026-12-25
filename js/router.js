@@ -88,6 +88,27 @@
     if (typeof document === 'undefined') return;
     const el = document.getElementById('topBreadcrumb');
     if (el) el.innerHTML = APP.ui.renderBreadcrumb(items);
+
+    const isSub = Array.isArray(items) && items.length > 0;
+    document.body.classList.toggle('is-subpage', isSub);
+
+    const backBtn = document.getElementById('mobileBackBtn');
+    const titleEl = document.getElementById('mobileTopTitle');
+    if (backBtn && titleEl) {
+      if (isSub) {
+        const prev = items.length >= 2 ? items[items.length - 2] : { href: '#/' };
+        const curr = items[items.length - 1];
+        backBtn.setAttribute('href', (prev && prev.href) || '#/');
+        backBtn.innerHTML = APP.icons.svg('chevronLeft');
+        backBtn.hidden = false;
+        titleEl.textContent = (curr && curr.label) || '';
+        titleEl.hidden = false;
+      } else {
+        backBtn.hidden = true;
+        titleEl.hidden = true;
+        titleEl.textContent = '';
+      }
+    }
   }
 
   function navigate(hash) {
