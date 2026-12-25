@@ -711,12 +711,20 @@
   right: 0;
   top: calc(100% + 6px);
   min-width: 210px;
+  max-width: calc(100vw - 28px);
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: var(--radius);
   box-shadow: var(--shadow-float);
   padding: 6px;
   z-index: 50;
+}
+
+@media (max-width: 639px) {
+  .more-popover {
+    left: 0;
+    right: auto;
+  }
 }
 
 .more-item {

@@ -21,7 +21,11 @@
       calc: '计算'
     };
 
+    const importantCount = chapterItems.filter((it) => it.important).length;
     const availableTabs = [{ value: 'all', label: '全部' }];
+    if (importantCount > 0) {
+      availableTabs.push({ value: 'important', label: '重点 (' + importantCount + ')' });
+    }
     allowedTypes.forEach((tp) => {
       if (chapterItems.some((it) => it.type === tp)) {
         availableTabs.push({ value: tp, label: typeNames[tp] || tp });
@@ -38,7 +42,9 @@
       const masteredCount = chapterItems.filter((it) => APP.store.isMastered(sid, it.id)).length;
       const visible = activeType === 'all'
         ? chapterItems
-        : chapterItems.filter((it) => it.type === activeType);
+        : (activeType === 'important'
+          ? chapterItems.filter((it) => it.important)
+          : chapterItems.filter((it) => it.type === activeType));
 
       const rowsHtml = visible.length > 0
         ? '<div class="list-group">' +
@@ -50,15 +56,16 @@
               else if (it.source === '补充') hintTooltip = '补充拓展题型';
 
               const subParts = [];
-              if (activeType === 'all') subParts.push(APP.util.typeLabel(it));
+              if (activeType === 'all' || activeType === 'important') subParts.push(APP.util.typeLabel(it));
               if (it.page) subParts.push(it.page);
-              if (it.important) subParts.push('重点');
 
               const statusDotHtml = '<span class="status-dot ' + esc(status) + '" title="' + (statusLabels[status] || '未学') + '" aria-label="' + (statusLabels[status] || '未学') + '"></span>';
               return APP.ui.ListRow({
                 title: it.title || it.name,
                 subtitle: subParts.join(' · '),
                 href: '#/s/' + encodeURIComponent(sid) + '/i/' + encodeURIComponent(it.id),
+                badgeText: it.important ? '重点' : '',
+                badgeTitle: it.importantNote || '多份资料重复出现的高频重点',
                 hintTooltip,
                 rightHtml: statusDotHtml
               });
