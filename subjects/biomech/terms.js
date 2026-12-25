@@ -17,7 +17,9 @@
       example: { text: '哑铃弯举时，前臂相对上臂屈曲 90°，即肘关节屈角为 90°。', source: '补充' },
       confusion: { text: '区分“相对关节角”（以标准解剖位为 0° 并指明屈/伸等活动类型）与两节段夹角（如直立伸肘时两节段夹角为 180°，而相对关节角为 0°）。', source: '补充' },
       flag: '',
-      verify: false
+      verify: false,
+      important: true,
+      importantNote: '两份复习资料与原笔记均重点列出（3 次重复）'
     },
     {
       id: 't02',
@@ -31,7 +33,9 @@
       example: { text: '滚动的自行车车轮、跑步时下肢随身体向前平移的同时绕髋关节摆动。', source: '补充' },
       confusion: { text: '人体绝大多数体育动作都是平动与转动叠加的复合运动，而非单一的纯平动或纯转动。', source: '补充' },
       flag: '',
-      verify: false
+      verify: false,
+      important: true,
+      importantNote: '两份复习资料与原笔记均重点列出（3 次重复）'
     },
     {
       id: 't03',
@@ -43,9 +47,12 @@
       img: 'longjump-phases.svg',
       imgCaption: '以跳远为例观察步长（空间）、腾空时间（时间）与出手/起跳速度（时空）',
       example: { text: '空间特征：步长；时间特征：支撑时间、腾空时间；时空特征：铅球出手速度。', source: '原文关联 p06' },
+      supplement: { text: '空间特征含三级跳远每跳距离及三跳距离之比（空间节律）；时间特征含步频及支撑与腾空时间之比（时间节律）；时空特征含起跳离地时质心腾起速度、途中跑单步平均速度等。', source: '复习纲要' },
       confusion: { text: '时空特征同时包含空间与时间量（如速度、加速度），不要漏掉“时空特征”这一项。', source: '补充' },
       flag: '',
-      verify: false
+      verify: false,
+      important: true,
+      importantNote: '两份复习资料与原笔记均重点列出（3 次重复）'
     },
     {
       id: 't04',
@@ -60,7 +67,9 @@
       supplement: { text: '最常见的是地面支撑反作用力；静止站立时与体重相等，运动中可能大于或小于体重（超重或失重）。', source: '复习纲要' },
       confusion: { text: '支撑反作用力是外力（地面/器械作用于人体），属于牛顿第三定律中的作用力与反作用力关系。', source: '补充' },
       flag: '',
-      verify: false
+      verify: false,
+      important: true,
+      importantNote: '两份复习资料与原笔记均重点列出（3 次重复）'
     },
     {
       id: 't05',
@@ -75,7 +84,9 @@
       supplement: { text: '亦称“转矩”，大小 M = F·d（力×力臂），单位 N·m；肌力矩 = 肌肉拉力 × 肌力臂。', source: '复习纲要' },
       confusion: { text: '力矩描述“转动效果”，单位为 N·m；不要与只描述平动效果的“力”混淆。', source: '补充' },
       flag: '',
-      verify: false
+      verify: false,
+      important: true,
+      importantNote: '两份复习资料与原笔记均重点列出（3 次重复）'
     },
     {
       id: 't06',
@@ -87,6 +98,7 @@
       img: 'lever-3types.svg',
       imgCaption: '屈肘弯举时，肱二头肌产生的肌力矩对抗前臂及器械的重力矩/外力矩',
       example: { text: '手持哑铃屈肘时，肱二头肌收缩绕肘关节产生肌力矩，对抗哑铃和前臂的重力矩。', source: '补充' },
+      supplement: { text: '补充复习资料（P55）已明确收录“肌力矩：对抗重力矩与外力矩的”，属于正式复习范围。', source: '复习纲要' },
       confusion: { text: '笔记对该条打了 ✗ 标记，请核对教材 P54 原文及老师划重点范围。', source: '补充' },
       flag: 'x',
       verify: true,
@@ -134,7 +146,9 @@
       supplement: { text: '环节质心是环节的质量中心；纵长环节的质心大致位于其纵轴上、靠近近侧端关节。', source: '复习纲要' },
       confusion: { text: '注意分子是“上部尺寸”（近端/上端到质心的距离），分母是“本环节全长”，不要与“环节相对质量”混淆。', source: '补充' },
       flag: '',
-      verify: false
+      verify: false,
+      important: true,
+      importantNote: '两份复习资料与原笔记均重点列出（3 次重复）'
     },
     {
       id: 't10',
@@ -163,7 +177,9 @@
       supplement: { text: '又称人体重心。重心是重力的作用点，仅为一个几何点；人体重心是一个变量，会随呼吸、消化、血液循环及身体姿势的改变而变化。', source: '复习纲要' },
       confusion: { text: '人体总重心随身体姿态变化而移动，不一定固定在人体内部某一点。', source: '补充' },
       flag: '',
-      verify: false
+      verify: false,
+      important: true,
+      importantNote: '两份复习资料与原笔记均重点列出（3 次重复）'
     },
     {
       id: 't12',
@@ -178,7 +194,9 @@
       supplement: { text: '又称平衡的稳定程度或稳定度，包括静态稳定度（静止时抵抗干扰的能力）和动态稳定度（重心偏移后干扰除去时恢复初始平衡的能力）。', source: '复习纲要' },
       confusion: { text: '“平衡”是合外力与合外力矩均为 0 的状态；“稳定性”是受干扰后抵抗倾倒、保持平衡的能力。', source: '补充' },
       flag: '',
-      verify: false
+      verify: false,
+      important: true,
+      importantNote: '两份复习资料与原笔记均重点列出（3 次重复）'
     },
     {
       id: 't13',
@@ -193,7 +211,9 @@
       supplement: { text: 'I = Σmr²（质点为 I = mr²）。转动惯量越大，转动状态越难改变；其大小与物体质量、质量相对转轴的分布及转轴位置有关。', source: '复习纲要' },
       confusion: { text: '平动惯性只看质量 m；转动惯量 I = mr² 同时取决于质量分布到转轴的距离平方，距轴越远 I 越大。', source: '补充' },
       flag: '',
-      verify: false
+      verify: false,
+      important: true,
+      importantNote: '两份复习资料与原笔记均重点列出（3 次重复）'
     },
     {
       id: 't14',
@@ -207,7 +227,9 @@
       example: { text: '两脚分开站立时，支撑面积等于两脚底接触面积加上两脚之间围成的区域面积。', source: '补充' },
       confusion: { text: '容易漏背“各支撑部位之间所围成的面积”——不仅包含脚底本身，还包含两脚间围成的区域。', source: '补充' },
       flag: '',
-      verify: false
+      verify: false,
+      important: true,
+      importantNote: '两份复习资料与原笔记均重点列出（3 次重复）'
     },
     {
       id: 't15',
@@ -221,7 +243,9 @@
       example: { text: '重心越低或支撑面某方向越宽，该方向的稳定角 θ 越大，越不易向该侧倾倒。', source: '补充' },
       confusion: { text: '注意是“重心垂直投影线”与“重心至支撑面边缘相应点连线”之间的夹角，不是与地面的夹角。', source: '补充' },
       flag: '',
-      verify: false
+      verify: false,
+      important: true,
+      importantNote: '两份复习资料与原笔记均重点列出（3 次重复）'
     },
     {
       id: 't16',
@@ -236,7 +260,9 @@
       supplement: { text: '动量改变量常记为 ΔK = I = F(t − t₀) = mv_t − mv_0；动量定理是矢量式，应用时常取分量式，式中力为平均冲力。', source: '复习纲要' },
       confusion: { text: '区分“动量定理”（合外力冲量 = 动量改变量）与“动量守恒”（合外力为 0 时总动量不变）。', source: '补充' },
       flag: '',
-      verify: false
+      verify: false,
+      important: true,
+      importantNote: '两份复习资料与原笔记均重点列出（3 次重复）'
     },
     {
       id: 't17',
@@ -262,9 +288,12 @@
       img: 'bernoulli.svg',
       imgCaption: '流体通过变截面管道：细段流线密、流速大、压强小',
       example: { text: '乒乓球、足球旋转时两侧空气相对流速不等，流速大的一侧压强小，产生侧向压力差。', source: '补充' },
+      supplement: { text: '流线疏处压强大，流线密处压强小（补充资料亦标页码 P90/P91）。', source: '复习纲要' },
       confusion: { text: '记住口诀“快流低压”：流速大→压强小，切勿背反。', source: '补充' },
       flag: '',
-      verify: false
+      verify: false,
+      important: true,
+      importantNote: '两份复习资料与原笔记均重点列出（3 次重复）'
     },
     {
       id: 't19',
@@ -293,7 +322,9 @@
       supplement: { text: '官方复习纲要标页码 P91。效应大小与速度、转速、流体密度、球体质量、形状及表面粗糙程度等有关。', source: '复习纲要' },
       confusion: { text: '伯努利定律解释“流速大压强小”的流体机理；马格努斯效应特指旋转物体受空气动力而改变轨迹的现象。', source: '补充' },
       flag: '',
-      verify: false
+      verify: false,
+      important: true,
+      importantNote: '两份复习资料与原笔记均重点列出（3 次重复）'
     },
     {
       id: 't21',
@@ -322,7 +353,9 @@
       example: { text: '标枪投掷、羽毛球杀球、排球扣球挥臂过程均为典型的上肢鞭打动作。', source: '补充' },
       confusion: { text: '关键不仅在于“依次发力”，还要背全“近至远”和“发力和制动”——近端环节制动将动量传递给远端环节。', source: '补充' },
       flag: '',
-      verify: false
+      verify: false,
+      important: true,
+      importantNote: '两份复习资料与原笔记均重点列出（3 次重复）'
     },
     {
       id: 't23',
@@ -336,7 +369,9 @@
       example: { text: '跳高/体操落地时屈髋屈膝屈踝缓冲，接传球时双手顺势后撤缓冲控制球体。', source: '补充' },
       confusion: { text: '定义包含两个动作目的：一是延长作用时间减少冲力，二是控制外界物体（如接球停球），背诵勿遗漏。', source: '补充' },
       flag: '',
-      verify: false
+      verify: false,
+      important: true,
+      importantNote: '两份复习资料与原笔记均重点列出（3 次重复）'
     },
     {
       id: 't24',
@@ -350,7 +385,9 @@
       example: { text: '跳远腾空收腹举腿、排球扣杀空中收腹挥臂压腿均为典型相向运动。', source: '原文关联 p14' },
       confusion: { text: '前提必须是“腾空状态”（无外力矩），依靠“肌群收缩”（内力矩）驱动上下肢反向转动。', source: '补充' },
       flag: '',
-      verify: false
+      verify: false,
+      important: true,
+      importantNote: '两份复习资料与原笔记均重点列出（3 次重复）'
     },
     {
       id: 't25',
@@ -364,7 +401,9 @@
       example: { text: '跑步时双臂与双腿交替摆动带动肩横轴与髋横轴绕纵轴反向扭转；铁饼、标枪投掷前的躯干预扭转。', source: '原文关联 p14' },
       confusion: { text: '明确三个轴：主动转动的是“肩横轴”与“髋横轴”，旋转围绕的是身体“纵轴（垂直轴）”。', source: '补充' },
       flag: '',
-      verify: false
+      verify: false,
+      important: true,
+      importantNote: '两份复习资料与原笔记均重点列出（3 次重复）'
     },
     {
       id: 't26',

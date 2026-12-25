@@ -50,7 +50,7 @@
                 '<div class="formula-card" data-fid="' + esc(f.id) + '" role="button" tabindex="0" aria-expanded="' + exp + '">' +
                   '<div class="formula-card-head">' +
                     '<div style="min-width:0">' +
-                      '<span class="formula-card-title">' + esc(f.name) + (f.verify ? ' <span class="hint-dot" title="待核对教材原文"></span>' : '') + '</span>' +
+                      '<span class="formula-card-title">' + esc(f.name) + (f.important ? ' <span class="tag-important" title="高频重点公式">重点</span>' : '') + (f.verify ? ' <span class="hint-dot" title="待核对教材原文"></span>' : '') + '</span>' +
                       (ch ? '<span class="formula-card-chapter">' + esc(ch.name) + '</span>' : '') +
                     '</div>' +
                     '<div class="formula-card-meta">' +

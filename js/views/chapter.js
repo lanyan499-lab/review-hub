@@ -53,6 +53,8 @@
                 title: it.title || it.name,
                 subtitle: activeType === 'all' ? APP.util.typeLabel(it) : '',
                 href: '#/s/' + encodeURIComponent(sid) + '/i/' + encodeURIComponent(it.id),
+                badgeText: it.important ? '重点' : '',
+                badgeTitle: it.importantNote || '多份资料重复出现的高频重点',
                 hintTooltip,
                 rightHtml: pageHtml + APP.ui.StatusMarker(status)
               });

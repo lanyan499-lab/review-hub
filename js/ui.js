@@ -80,6 +80,9 @@
     const barHtml = opts.accentColor
       ? '<span class="list-row-bar" style="background:' + esc(opts.accentColor) + '"></span>'
       : '';
+    const badgeHtml = opts.badgeText
+      ? '<span class="tag-important"' + (opts.badgeTitle ? ' title="' + esc(opts.badgeTitle) + '"' : '') + '>' + esc(opts.badgeText) + '</span>'
+      : '';
     const hintHtml = opts.hintTooltip
       ? '<span class="hint-dot" title="' + esc(opts.hintTooltip) + '" aria-label="' + esc(opts.hintTooltip) + '"></span>'
       : '';
@@ -96,6 +99,7 @@
         '<div class="list-row-main">' +
           '<span class="list-row-title">' +
             '<span class="list-row-title-text">' + esc(opts.title) + '</span>' +
+            badgeHtml +
             hintHtml +
           '</span>' +
           subHtml +

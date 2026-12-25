@@ -11,10 +11,12 @@
       module: 'rot',
       title: '动量矩定理',
       page: 'P84',
-      content: '作用在转动物体上的冲量矩等于同一时间内转动物体动量矩的改变：M(t₂−t₁) = I₂ω₂ − I₁ω₁；相关词：偏心力矩',
+      content: '作用在转动物体上的冲量矩等于同一时间内转动物体动量矩的改变：M(t₂−t₁) = I₂ω₂ − I₁ω₁；冲量矩单位 N·m·s（方向与力矩同），动量矩单位 kg·m²/s（方向与角速度同）；例：跳水前空翻需在蹬板瞬间形成偏心力矩',
       img: 'inertia-leg.svg',
       imgCaption: '动量矩定理：冲量矩 M(t₂−t₁) = I₂ω₂ − I₁ω₁',
       verify: false,
+      important: true,
+      importantNote: '两份复习资料均重点列出',
       question: {
         stem: '作用在转动物体上的冲量矩等于同一时间内转动物体动量矩的改变，其公式表达正确的是（ ）。',
         options: [
@@ -37,6 +39,8 @@
       img: 'stability-angle.svg',
       imgCaption: '平衡条件：∑F = 0 且 ∑M = 0',
       verify: false,
+      important: true,
+      importantNote: '两份复习资料均重点列出',
       question: {
         stem: '物体处于力学平衡状态的必要且充分条件是（ ）。',
         options: [
@@ -59,6 +63,8 @@
       img: 'lever-3types.svg',
       imgCaption: 'Ⅰ类抬头、Ⅱ类提踵、Ⅲ类肱二头肌屈肘弯举',
       verify: false,
+      important: true,
+      importantNote: '两份复习资料均重点列出',
       question: {
         stem: '下列人体动作与骨杠杆分类对应正确的是（ ）。',
         options: [
@@ -81,6 +87,8 @@
       img: 'sprint-vt-trapezoid.svg',
       imgCaption: 'v-t 曲线的斜率代表加速度 a，曲线与时间轴所围面积代表位移 s',
       verify: false,
+      important: true,
+      importantNote: '两份复习资料均重点列出',
       question: {
         stem: '匀变速直线运动中，位移 x 与初速度 v₀、加速度 a、时间 t 的关系式是（ ）。',
         options: [
@@ -103,6 +111,8 @@
       img: 'swing-arm.svg',
       imgCaption: '立定跳远摆臂上摆加速时增加对地面的作用力与地面反作用力',
       verify: false,
+      important: true,
+      importantNote: '两份复习资料均重点列出',
       question: {
         stem: '下列哪一项不属于体育运动中摆动动作的作用？（ ）',
         options: [
@@ -121,10 +131,12 @@
       module: 'dyn',
       title: '牛顿第二定律 F=ma',
       page: '',
-      content: '合外力不为 0 时，加速度与合外力成正比，与质量成反比，加速度方向与合外力方向一致',
+      content: '合外力不为 0 时，加速度与合外力成正比，与质量成反比，加速度方向与合外力方向一致；三要点：(1) F 为合外力 (2) 矢量关系式 (3) 加速度与合外力的瞬时关系',
       img: null,
       imgCaption: '无图',
       verify: false,
+      important: true,
+      importantNote: '两份复习资料均重点列出',
       question: {
         stem: '根据牛顿第二定律 F = ma，当物体所受合外力不为 0 时，关于加速度的叙述正确的是（ ）。',
         options: [
@@ -147,6 +159,8 @@
       img: 'velocity-decompose.svg',
       imgCaption: '铅球斜抛速度 v 按出手角 θ 分解为水平分量 v·cosθ 与竖直分量 v·sinθ',
       verify: false,
+      important: true,
+      importantNote: '两份复习资料均重点列出',
       question: {
         stem: '铅球以速度 v、与水平方向成 θ 角出手，其水平分速度 v_x 与竖直分速度 v_y 分别为（ ）。',
         options: [
@@ -169,6 +183,8 @@
       img: null,
       imgCaption: '无图',
       verify: false,
+      important: true,
+      importantNote: '两份复习资料均重点列出',
       question: {
         stem: '描述物体转动快慢的物理量——角速度 ω 的定义式为（ ）。',
         options: [
@@ -191,6 +207,8 @@
       img: 'banana-kick.svg',
       imgCaption: '香蕉球轨迹：前段近直线，末段因平动减速快、旋转衰减慢而明显拐弯',
       verify: false,
+      important: true,
+      importantNote: '两份复习资料均重点列出',
       question: {
         stem: '足球比赛中的“香蕉球”在飞行末段发生明显弧线拐弯，这主要体现了下列哪种力学原理？（ ）',
         options: [
@@ -209,10 +227,12 @@
       module: 'fluid',
       title: '骑姿与空气阻力',
       page: 'P95',
-      content: '骑姿由姿势角 α（躯干与竖直方向夹角）和肘关节角 β 确定。风速增大阻力明显增加；α 角越小（躯干越直立）阻力越大（α 由 110°→90° 阻力增 14%，90°→70° 增 20%，70°→50° 增 14%）；全力俯身冲刺时 α 最大、迎风面积最小，故阻力最小',
+      content: '骑姿由姿势角 α（躯干与竖直方向夹角）和肘关节角 β 确定。4 种骑姿：全力冲刺（α=110°, β=75°，阻力最小）、匀高速（α=90°, β=90°）、正常比赛骑行（α=70°, β=125°）、放松骑行（α=50°, β=180°）。风速增大阻力明显增加；α 由 110°→90° 阻力增 14%，90°→70° 增 20%，70°→50° 增 14%',
       img: null,
       imgCaption: '无图',
       verify: false,
+      important: true,
+      importantNote: '两份复习资料均重点列出',
       question: {
         stem: '骑行姿势角 α（躯干与竖直方向的夹角）对空气阻力影响很大，下列哪种情况空气阻力最小？（ ）',
         options: [
@@ -257,6 +277,8 @@
       img: 'inertia-leg.svg',
       imgCaption: 'I = mr²：质量距转轴越远（r 越大），转动惯量越大',
       verify: false,
+      important: true,
+      importantNote: '两份复习资料均重点列出',
       question: {
         stem: '关于人体环节转动惯量 I = mr² 的说法，正确的是（ ）。',
         options: [
@@ -297,7 +319,7 @@
       module: 'kin',
       title: '中心差分求速度',
       page: '',
-      content: 'v_xi = (x_{i+1} − x_{i−1}) / (2Δt)，v_yi = (y_{i+1} − y_{i−1}) / (2Δt)',
+      content: '瞬时速度 v_xi = (x_{i+1} − x_{i−1}) / (2Δt)，v_yi = (y_{i+1} − y_{i−1}) / (2Δt)；瞬时加速度 a_xi = (v_{x(i+1)} − v_{x(i−1)}) / (2Δt)（教材 P23）',
       img: null,
       imgCaption: '无图',
       verify: false,
@@ -319,10 +341,12 @@
       module: 'kin',
       title: '竖直上抛最大高度计算公式',
       page: 'P28',
-      content: '最高点 v_t = 0，由 v_t² − v₀² = 2as 取 a = −g, s = H，得 H = v₀²/(2g)；上升时间 t = v₀/g；下落回到抛出点时间与上升时间相同，速度大小相等、方向相反',
+      content: '最高点 v_t = 0，由 v_t² − v₀² = 2as 取 a = −g, s = H，得 H = v₀²/(2g)；上升时间 t = v₀/g；返回原点总时间 t = 2v₀/g；下落回到抛出点时间与上升时间相同，速度大小相等、方向相反',
       img: null,
       imgCaption: '无图',
       verify: false,
+      important: true,
+      importantNote: '两份复习资料均重点列出（且教材画星标注）',
       question: {
         stem: '竖直上抛运动中，已知离地初速度 v₀ 与重力加速度 g，其最大腾起高度 H 与上升时间 t 分别为（ ）。',
         options: [

@@ -35,7 +35,8 @@
       symbols: 'x：位移；v₀：初速度；a：加速度；t：时间',
       units: 'x: m；v₀: m/s；a: m/s²；t: s',
       condition: '匀变速直线运动',
-      refIds: ['c04']
+      refIds: ['c04'],
+      important: true
     },
     {
       id: 'f03',
@@ -67,7 +68,8 @@
       symbols: 'v：合速度；θ：速度与水平方向夹角；v_x：水平分速度；v_y：竖直分速度',
       units: 'v, v_x, v_y: m/s；θ: ° 或 rad',
       condition: '平面斜抛或二维速度矢量分解',
-      refIds: ['c07']
+      refIds: ['c07'],
+      important: true
     },
     {
       id: 'f05',
@@ -83,7 +85,8 @@
       symbols: 'ω：角速度；Δφ：角位移；Δt：时间间隔',
       units: 'ω: rad/s；Δφ: rad；Δt: s（1 转 = 2π rad）',
       condition: '绕轴转动的角运动',
-      refIds: ['c08']
+      refIds: ['c08'],
+      important: true
     },
     {
       id: 'f06',
@@ -99,7 +102,8 @@
       symbols: 'F：合外力；m：物体质量；a：加速度',
       units: 'F: N；m: kg；a: m/s²',
       condition: '合外力不为 0，加速度方向与合外力方向一致',
-      refIds: ['c06']
+      refIds: ['c06'],
+      important: true
     },
     {
       id: 'f07',
@@ -115,7 +119,8 @@
       symbols: 'F：合外力；Δt：作用时间；FΔt：冲量 I；m：质量；v_t, v_0：末/初速度',
       units: 'I = FΔt: N·s；mv: kg·m/s',
       condition: '物体在某段时间内动量变化等于所受合外力的冲量（落地缓冲、超越器械）',
-      refIds: ['t16', 'p10', 'p11']
+      refIds: ['t16', 'p10', 'p11'],
+      important: true
     },
     {
       id: 'f08',
@@ -147,7 +152,8 @@
       symbols: 'M：外力矩；M(t₂−t₁)：冲量矩；I：转动惯量；ω：角速度',
       units: 'M: N·m；I: kg·m²；ω: rad/s',
       condition: '转动物体所受冲量矩等于同一时间内动量矩的改变',
-      refIds: ['c01', 'p13']
+      refIds: ['c01', 'p13'],
+      important: true
     },
     {
       id: 'f10',
@@ -179,7 +185,8 @@
       symbols: 'I：转动惯量；m：质量；r：质量到转轴的距离（转动半径）',
       units: 'I: kg·m²；m: kg；r: m',
       condition: '质点绕轴转动（刚体为各质点 Σm_i r_i²）；质量离轴越远 I 越大',
-      refIds: ['t13', 'c12']
+      refIds: ['t13', 'c12'],
+      important: true
     },
     {
       id: 'f12',
@@ -195,7 +202,8 @@
       symbols: 'k：稳定系数；稳定力矩：重力维持平衡的力矩；倾倒力矩：外力造成倾倒的力矩',
       units: '无量纲（比值）',
       condition: '评价下支撑动作稳定性；k > 1 时保持稳定，k 越大越稳',
-      refIds: ['p04', 't12']
+      refIds: ['p04', 't12'],
+      important: true
     },
     {
       id: 'f13',
@@ -211,7 +219,8 @@
       symbols: 'W：体重；X：人体重心距左支点距离；W\'：重心板重；L\'：板重心距左支点距离；L：两端支点距；N：磅秤读数',
       units: 'W, W\', N: N（或 kgf）；X, L, L\': m',
       condition: '合力矩原理直接测量人体一维重心（已按官方复习纲要 PPT 核准）',
-      refIds: ['p09', 't11']
+      refIds: ['p09', 't11'],
+      important: true
     },
     {
       id: 'f14',
@@ -227,7 +236,8 @@
       symbols: 'v_xi：第 i 帧水平速度；x_{i+1}, x_{i−1}：前后相邻帧坐标；Δt：相邻两帧时间间隔',
       units: 'v_xi: m/s；x: m；Δt: s',
       condition: '运动影片/高速摄像离散坐标数据求瞬时速度（y 方向同理）',
-      refIds: ['c14']
+      refIds: ['c14'],
+      important: true
     },
     {
       id: 'f15',
@@ -276,7 +286,8 @@
       symbols: 'H：最大腾起高度；v₀：离地竖直初速度；g：重力加速度；t：上升时间',
       units: 'H: m；v₀: m/s；g: m/s²；t: s',
       condition: '最高点速度 v_t = 0，下落时间与上升时间相等',
-      refIds: ['c15']
+      refIds: ['c15'],
+      important: true
     },
     {
       id: 'f18',
@@ -292,7 +303,8 @@
       symbols: 'H：重心腾起高度；T腾空：离地至着地的总腾空时间；t = T腾空/2：半程时间',
       units: 'H: m；g: m/s²；T: s',
       condition: '原地纵跳测力台由腾空时间近似算腾起高度（⚠ 务必先除以 2 取半程！）',
-      refIds: ['p22']
+      refIds: ['p22'],
+      important: true
     },
     {
       id: 'f19',
@@ -325,6 +337,56 @@
       units: 'M: N·m；F: N；d, r_i: m',
       condition: '用于计算单力矩及立定跳远等动作外力对重心的合力矩（重力过重心力矩为 0）',
       refIds: ['t05', 'p24']
+    },
+    {
+      id: 'f21',
+      type: 'formula',
+      module: 'kin',
+      name: '中心差分瞬时加速度（P23）',
+      lhsLatex: 'a_{xi}',
+      rhsLatex: '\\frac{v_{x(i+1)} - v_{x(i-1)}}{2\\Delta t}',
+      latex: 'a_{xi} = \\frac{v_{x(i+1)} - v_{x(i-1)}}{2\\Delta t}',
+      plainLhs: 'a_xi',
+      plainRhs: '(v_{x(i+1)} − v_{x(i−1)}) / 2Δt',
+      plain: 'a_xi = (v_{x(i+1)} − v_{x(i−1)}) / 2Δt',
+      symbols: 'a_xi：第 i 帧水平瞬时加速度；v_{x(i+1)}, v_{x(i−1)}：前后相邻帧水平速度；Δt：帧间隔',
+      units: 'a_xi: m/s²；v: m/s；Δt: s',
+      condition: '高速摄像离散速度数据求瞬时加速度（补充复习资料 P23 新增）',
+      refIds: ['c14']
+    },
+    {
+      id: 'f22',
+      type: 'formula',
+      module: 'kin',
+      name: '自由落体运动公式（P26）',
+      lhsLatex: 'v_t,\\; H',
+      rhsLatex: 'gt,\\; \\frac{1}{2}gt^2,\\; v_t = \\sqrt{2gH}',
+      latex: 'v_t = gt,\\quad H = \\frac{1}{2}gt^2,\\quad v_t = \\sqrt{2gH}',
+      plainLhs: 'v_t, H',
+      plainRhs: 'gt, ½gt², v_t = √(2gH)',
+      plain: 'v_t = gt, H = ½gt², v_t = √(2gH)',
+      symbols: 'H：下落距离；g：重力加速度（约 9.8 m/s²）；t：下落时间；v_t：末速度',
+      units: 'H: m；g: m/s²；t: s；v_t: m/s',
+      condition: '初速度 v₀ = 0、a = g 的匀加速直线运动；t、H、v_t 知其一可知其余',
+      refIds: ['p21', 'p22'],
+      important: true
+    },
+    {
+      id: 'f23',
+      type: 'formula',
+      module: 'kin',
+      name: '竖直上抛速度、高度与返回时间（P28）',
+      lhsLatex: 'v_t,\\; t_{\\text{返回}}',
+      rhsLatex: 'v_0 - gt,\\; \\frac{2v_0}{g}',
+      latex: 'v_t = v_0 - gt,\\quad H = v_0 t - \\frac{1}{2}gt^2,\\quad t_{\\text{返回}} = \\frac{2v_0}{g}',
+      plainLhs: 'v_t, t返回',
+      plainRhs: 'v₀ − gt, 2v₀/g',
+      plain: 'v_t = v₀ − gt, H = v₀t − ½gt², t返回 = 2v₀/g',
+      symbols: 'v₀：竖直向上初速度；g：重力加速度；t：时间；t返回：回到抛出点总时间',
+      units: 'v: m/s；H: m；t: s',
+      condition: '竖直上抛（a = −g），上升时间 v₀/g，返回原点总时间 2v₀/g',
+      refIds: ['c15'],
+      important: true
     }
   ];
 

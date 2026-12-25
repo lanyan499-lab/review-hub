@@ -160,10 +160,13 @@
           '<div class="detail-grid">' +
             '<div class="detail-text-col">' +
               '<div style="display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap">' +
-                '<h1 class="t-page">' + esc(item.title || item.name) + '</h1>' +
+                '<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">' +
+                  '<h1 class="t-page">' + esc(item.title || item.name) + '</h1>' +
+                  (item.important ? '<span class="tag-important" title="' + esc(item.importantNote || '多份资料重复出现的高频重点') + '">高频重点</span>' : '') +
+                '</div>' +
                 (item.page ? '<span class="mono" style="font-size:14px;color:var(--text-3)">' + esc(item.page) + '</span>' : '') +
               '</div>' +
-              '<p class="page-header-meta">' + esc(APP.util.typeLabel(item)) + '</p>' +
+              '<p class="page-header-meta">' + esc(APP.util.typeLabel(item)) + (item.important && item.importantNote ? ' · ' + esc(item.importantNote) : '') + '</p>' +
               verifyHtml +
               bodyHtml +
               disclosuresHtml +

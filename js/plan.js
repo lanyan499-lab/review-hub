@@ -249,7 +249,9 @@
       .forEach(pushTerm);
     // 4. 待核对 verify:true
     (S.terms || []).filter((t) => t.verify || t.flag === 'x').forEach(pushTerm);
-    // 5. 其余全部名词
+    // 5. 高频重点（多份资料重复出现）
+    getOrderedTerms(S).filter((t) => t.important).forEach(pushTerm);
+    // 6. 其余全部名词
     getOrderedTerms(S).forEach(pushTerm);
 
     return out;
