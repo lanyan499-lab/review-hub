@@ -154,6 +154,8 @@
         quickPracticeHtml = '<a href="#/s/' + encodeURIComponent(sid) + '/session?scope=all&mode=calc&id=k07" class="btn-text is-active">' + icon('calculator', 'icon-sm') + '<span>练习纵跳高度计算</span></a>';
       } else if (item.id === 'p23' && S.manifest.hasCalc) {
         quickPracticeHtml = '<a href="#/s/' + encodeURIComponent(sid) + '/session?scope=all&mode=calc&id=k08" class="btn-text is-active">' + icon('calculator', 'icon-sm') + '<span>练习分段位移计算</span></a>';
+      } else if (item.id === 'p25' && S.manifest.hasCalc) {
+        quickPracticeHtml = '<a href="#/s/' + encodeURIComponent(sid) + '/session?scope=all&mode=calc&id=k11" class="btn-text is-active">' + icon('calculator', 'icon-sm') + '<span>练习百米单步指标计算</span></a>';
       }
 
       container.innerHTML =

@@ -387,6 +387,23 @@
       condition: '竖直上抛（a = −g），上升时间 v₀/g，返回原点总时间 2v₀/g',
       refIds: ['c15'],
       important: true
+    },
+    {
+      id: 'f24',
+      type: 'formula',
+      module: 'kin',
+      name: '百米跑单步步长、步频与平均速度（官方串讲）',
+      lhsLatex: 'v_{\\text{步}},\\; f_{\\text{步}}',
+      rhsLatex: '\\frac{L_{\\text{支}} + L_{\\text{腾}}}{t_{\\text{步}}},\\; \\frac{1}{t_{\\text{步}}}',
+      latex: 'L_{\\text{步}} = L_{\\text{支}} + L_{\\text{腾}},\\quad f_{\\text{步}} = \\frac{1}{t_{\\text{步}}},\\quad v_{\\text{步}} = \\frac{L_{\\text{步}}}{t_{\\text{步}}}',
+      plainLhs: 'L步, f步, v步',
+      plainRhs: 'L支+L腾, 1/t步, L步/t步',
+      plain: '单步步长=支撑前移+腾空前移；步频=1/单步时间；单步平均速度=单步步长/单步时间',
+      symbols: 't步 = t支撑 + t腾空；t支撑 = t缓冲 + t蹬伸；膝活动度 = 着地屈角 − 最大缓冲屈角',
+      units: 'L: m；f: 步/秒；t: s；v: m/s',
+      condition: '短跑单步运动学技术指标填表计算大题（官方串讲 PPT）',
+      refIds: ['p25', 'k11'],
+      important: true
     }
   ];
 

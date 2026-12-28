@@ -98,11 +98,12 @@
       img: 'lever-3types.svg',
       imgCaption: '屈肘弯举时，肱二头肌产生的肌力矩对抗前臂及器械的重力矩/外力矩',
       example: { text: '手持哑铃屈肘时，肱二头肌收缩绕肘关节产生肌力矩，对抗哑铃和前臂的重力矩。', source: '补充' },
-      supplement: { text: '补充复习资料（P55）已明确收录“肌力矩：对抗重力矩与外力矩的”，属于正式复习范围。', source: '复习纲要' },
-      confusion: { text: '笔记对该条打了 ✗ 标记，请核对教材 P54 原文及老师划重点范围。', source: '补充' },
-      flag: 'x',
-      verify: true,
-      verifyNote: '笔记中打了 ✗，含义不明（可能是不考，也可能是没掌握），建议核对教材 P54。'
+      supplement: { text: '老师官方串讲 PPT《重要概念》（P54）与补充复习资料（P55）均已正式收录，确定在考试范围内。', source: '复习纲要' },
+      confusion: { text: '原手写笔记曾打 ✗，但已由官方串讲 PPT 确认属于正式重点概念。', source: '补充' },
+      flag: '',
+      verify: false,
+      important: true,
+      importantNote: '老师官方串讲 PPT《重要概念》正式收录'
     },
     {
       id: 't07',
@@ -116,7 +117,9 @@
       example: { text: 'Ⅰ类：抬头（寰枕关节为支点）；Ⅱ类：提踵（跖趾关节为支点）；Ⅲ类：肱二头肌屈肘弯举（肘关节为支点）。', source: '原文关联 c03' },
       confusion: { text: 'Ⅱ类杠杆（阻力在支点与动力之间，动力臂>阻力臂）才省力；Ⅲ类杠杆（动力在支点与阻力之间，动力臂<阻力臂）费力但省距离、获高速度，是人体最常见类型。', source: '补充' },
       flag: '',
-      verify: false
+      verify: false,
+      important: true,
+      importantNote: '老师官方串讲 PPT《重要概念》正式收录'
     },
     {
       id: 't08',
@@ -131,7 +134,9 @@
       supplement: { text: '研究转动时可忽略人体形状和形变，整个人体可视为多刚体模型；刚体有 6 个自由度：3 个平动自由度、3 个转动自由度。', source: '复习纲要' },
       confusion: { text: '刚体是理想化力学模型，特点是形状和大小不变、内部各点相对位置不变（受力时不发生形变）。', source: '补充' },
       flag: '',
-      verify: false
+      verify: false,
+      important: true,
+      importantNote: '老师官方串讲 PPT《重要概念》正式收录'
     },
     {
       id: 't09',
@@ -162,7 +167,9 @@
       example: { text: '若人体总质量为 70 kg、某环节质量为 7 kg，则该环节相对质量为 10%。', source: '补充' },
       confusion: { text: '“相对质量”是环节质量除以全身总质量（无量纲比例/百分比），不是与其他环节的比值。', source: '补充' },
       flag: '',
-      verify: false
+      verify: false,
+      important: true,
+      importantNote: '老师官方串讲 PPT《重要概念》正式收录'
     },
     {
       id: 't11',
@@ -276,7 +283,9 @@
       example: { text: '中长跑保持稳定匀速跑以利用惯性节能；举重上举保持动作连贯避免频繁变速克服惯性。', source: '原文关联 p08' },
       confusion: { text: '惯性是物体固有属性，不是一种“力”；质量越大惯性越大，与速度大小无关。', source: '补充' },
       flag: '',
-      verify: false
+      verify: false,
+      important: true,
+      importantNote: '老师官方串讲 PPT《重要概念》正式收录'
     },
     {
       id: 't18',
@@ -336,10 +345,12 @@
       img: null,
       imgCaption: '无图',
       example: { text: '爆发力项目（如举重抓举、立定跳远）需要肌肉在较大力量下同时输出较高收缩速度，以获得最大功率 P = F·v。', source: '补充' },
-      confusion: { text: '笔记对该条打了 ✗ 标记，请核对教材 P116 原文及考试范围。', source: '补充' },
-      flag: 'x',
-      verify: true,
-      verifyNote: '笔记中打了 ✗，含义不明（可能是不考，也可能是没掌握），建议核对教材 P116。'
+      supplement: { text: '老师官方串讲 PPT《重要概念》（P116）已正式收录，确定在考试范围内。', source: '复习纲要' },
+      confusion: { text: '原手写笔记曾打 ✗，但已由官方串讲 PPT 确认属于正式重点概念。', source: '补充' },
+      flag: '',
+      verify: false,
+      important: true,
+      importantNote: '老师官方串讲 PPT《重要概念》正式收录'
     },
     {
       id: 't22',
@@ -351,6 +362,7 @@
       img: 'whip-chain.svg',
       imgCaption: '上肢肩→肘→腕→手由近至远依次达到速度峰值且远端峰值逐级放大',
       example: { text: '标枪投掷、羽毛球杀球、排球扣球挥臂过程均为典型的上肢鞭打动作。', source: '补充' },
+      supplement: { text: '官方串讲 PPT 补充举例：射门、投球、鞭腿。', source: '复习纲要' },
       confusion: { text: '关键不仅在于“依次发力”，还要背全“近至远”和“发力和制动”——近端环节制动将动量传递给远端环节。', source: '补充' },
       flag: '',
       verify: false,
