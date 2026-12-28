@@ -210,6 +210,12 @@
       modes.push({ id: 'cards', label: '闪卡背诵', meta: '' });
       modes.push({ id: 'cloze', label: '挖空默写', meta: '易 / 中 / 难', hasLevels: true });
       modes.push({ id: 'quiz', label: '小测验', meta: '10 题' });
+      const scopeShortCount = state.scope === 'all'
+        ? (S.principles || []).length
+        : (S.principles || []).filter((p) => p.chapter === state.scope).length;
+      if (scopeShortCount > 0) {
+        modes.push({ id: 'short', label: '简答分步练', meta: scopeShortCount + ' 题' });
+      }
       if (hasCalc) {
         modes.push({ id: 'calc', label: '计算训练', meta: '' });
       }

@@ -140,6 +140,15 @@
         return segs;
       }
 
+      if (mode === 'short') {
+        let list = filterScope(S.principles || []);
+        if (focusId && !list.some((p) => p.id === focusId)) {
+          list = (S.principles || []).slice();
+        }
+        if (list.length) segs.push({ kind: 'short_drill', title: '简答分步练', items: list, initialId: focusId || list[0].id });
+        return segs;
+      }
+
       return segs;
     }
 
@@ -188,6 +197,17 @@
           userAnswer: '',
           graded: null,
           revealedSteps: 0
+        };
+      }
+      if (seg.kind === 'short_drill') {
+        const selIdx = Math.max(0, seg.items.findIndex((p) => p.id === seg.initialId));
+        return {
+          index: selIdx,
+          userText: '',
+          revealedSteps: 0,
+          checked: new Set(),
+          submitted: false,
+          lastRatio: null
         };
       }
       return {};
@@ -241,6 +261,8 @@
         subPct = seg.paper.questions.length ? segState.index / seg.paper.questions.length : 1;
       } else if (seg.kind === 'cram_skim' || seg.kind === 'calc') {
         subPct = 0.5;
+      } else if (seg.kind === 'short_drill') {
+        subPct = seg.items.length ? (segState.index + 1) / seg.items.length : 1;
       }
       return Math.round(((segIdx + subPct) / segments.length) * 100);
     }
@@ -1067,6 +1089,163 @@
       });
     }
 
+    // ---------- 渲染简答分步练（与计算训练一致的分步展开 + 自评） ----------
+    function paintShortDrill() {
+      const seg = segments[segIdx];
+      const items = seg.items || [];
+      const item = items[segState.index] || items[0];
+      if (!item) { paintSummary(); return; }
+
+      const points = item.points || [];
+      const revealed = Math.min(points.length, segState.revealedSteps);
+      const hasSvg = Boolean(item.img && S.getSvg(item.img));
+
+      const stepsHtml = points.slice(0, revealed).map((pt, idx) => {
+        const isChecked = segState.checked.has(idx);
+        return (
+          '<label class="calc-step short-step-check">' +
+            '<input type="checkbox" class="short-step-cb" data-step-idx="' + idx + '"' + (isChecked ? ' checked' : '') + (segState.submitted ? ' disabled' : '') + ' />' +
+            '<span><strong>第 ' + (idx + 1) + ' 步：</strong>' + esc(pt) + '</span>' +
+          '</label>'
+        );
+      }).join('');
+
+      let fbHtml = '';
+      if (segState.submitted && segState.lastRatio !== null) {
+        const pct = Math.round(segState.lastRatio * 100);
+        const passed = segState.lastRatio >= 0.6;
+        fbHtml = '<p style="margin-top:12px;font-weight:600;color:' + (passed ? 'var(--ok)' : 'var(--danger)') + '">' +
+          '命中 ' + segState.checked.size + ' / ' + points.length + ' 步（' + pct + '%）' +
+          (passed ? ' · 本题过关' : ' · 低于 60%，已收录至错题本') +
+        '</p>';
+      }
+
+      container.innerHTML =
+        '<div class="session-stage view-enter">' +
+          topChromeHtml('简答分步练 · ' + (segState.index + 1) + '/' + items.length) +
+          '<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px">' +
+            '<select id="shortItemSelect" class="select-input" style="max-width:100%;flex:1;min-width:0" aria-label="选择简答题">' +
+              items.map((p, i) => '<option value="' + i + '"' + (i === segState.index ? ' selected' : '') + '>' + (i + 1) + '. ' + esc(p.title) + '</option>').join('') +
+            '</select>' +
+            (hasSvg ? '<button type="button" id="shortZoomSvgBtn" class="btn-text">' + icon('zoomIn', 'icon-sm') + '<span>看原理图</span></button>' : '') +
+          '</div>' +
+
+          '<div class="session-card">' +
+            '<div class="detail-prompt-box" style="margin-top:0">' +
+              '<span class="detail-prompt-label">原题目' + (item.page ? ' · ' + esc(item.page) : '') + '</span>' +
+              '<div class="detail-prompt-text">' + esc(item.title) + '</div>' +
+            '</div>' +
+
+            '<textarea id="shortUserTa" class="text-area" style="margin-top:14px" placeholder="先试着列出你的解题步骤或得分要点，再点击下方“下一步”逐步核对..."' + (segState.submitted ? ' readonly' : '') + '>' + esc(segState.userText) + '</textarea>' +
+
+            '<div style="margin-top:18px;padding-top:14px;border-top:1px solid var(--line)">' +
+              '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">' +
+                '<span style="font-size:14px;font-weight:600;color:var(--text-2)">分步解析（勾选已答中要点）</span>' +
+                '<div style="display:flex;gap:4px">' +
+                  '<button type="button" id="shortNextStep" class="btn-text"' + (revealed >= points.length ? ' disabled' : '') + '>下一步 (' + revealed + '/' + points.length + ')</button>' +
+                  '<button type="button" id="shortAllStep" class="btn-text"' + (revealed >= points.length ? ' disabled' : '') + '>全部展开</button>' +
+                '</div>' +
+              '</div>' +
+              (stepsHtml || '<p style="margin-top:8px;font-size:13px;color:var(--text-3)">点击“下一步”按步骤逐条查看参考要点，与计算题解析一致。</p>') +
+            '</div>' +
+
+            fbHtml +
+
+            '<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:20px;padding-top:14px;border-top:1px solid var(--line)">' +
+              '<div style="display:flex;gap:4px">' +
+                '<button type="button" id="shortPrevBtn" class="btn-text"' + (segState.index === 0 ? ' disabled' : '') + '>上一题</button>' +
+                '<button type="button" id="shortNextBtn" class="btn-text"' + (segState.index >= items.length - 1 ? ' disabled' : '') + '>下一题</button>' +
+              '</div>' +
+              (!segState.submitted
+                ? '<button type="button" id="shortConfirmBtn" class="btn-primary">' + (revealed === 0 ? '展开并提交自评' : '确认自评得分') + '</button>'
+                : '<button type="button" id="shortRetryBtn" class="btn-outline">重练本题</button>') +
+            '</div>' +
+          '</div>' +
+        '</div>';
+
+      const switchTo = (nextIndex) => {
+        segState.index = nextIndex;
+        segState.userText = '';
+        segState.revealedSteps = 0;
+        segState.checked = new Set();
+        segState.submitted = false;
+        segState.lastRatio = null;
+        paint();
+      };
+
+      const ta = container.querySelector('#shortUserTa');
+      if (ta) ta.addEventListener('input', () => { segState.userText = ta.value; });
+
+      container.querySelector('#shortItemSelect').addEventListener('change', (e) => {
+        switchTo(Number(e.target.value));
+      });
+
+      const zoomBtn = container.querySelector('#shortZoomSvgBtn');
+      if (zoomBtn) {
+        zoomBtn.addEventListener('click', () => APP.app.openSvgModal(sid, item.img, item.title, item.imgCaption));
+      }
+
+      container.querySelector('#shortNextStep').addEventListener('click', () => {
+        segState.revealedSteps = Math.min(points.length, segState.revealedSteps + 1);
+        paint();
+      });
+
+      container.querySelector('#shortAllStep').addEventListener('click', () => {
+        segState.revealedSteps = points.length;
+        paint();
+      });
+
+      container.querySelectorAll('.short-step-cb').forEach((cb) => {
+        cb.addEventListener('change', () => {
+          const i = Number(cb.getAttribute('data-step-idx'));
+          if (cb.checked) segState.checked.add(i);
+          else segState.checked.delete(i);
+        });
+      });
+
+      const confBtn = container.querySelector('#shortConfirmBtn');
+      if (confBtn) {
+        confBtn.addEventListener('click', () => {
+          if (segState.revealedSteps < points.length) {
+            segState.revealedSteps = points.length;
+            APP.util.showToast('已展开全部步骤，请勾选答中的要点后再点一次确认');
+            paint();
+            return;
+          }
+          const ratio = points.length ? segState.checked.size / points.length : 1;
+          segState.submitted = true;
+          segState.lastRatio = ratio;
+          metrics.answered += 1;
+          const wKey = 'short_' + item.id;
+          if (ratio >= 0.6) {
+            metrics.correct += 1;
+            APP.store.recordCorrectForWrong(sid, wKey);
+          } else {
+            APP.store.addWrong(sid, {
+              key: wKey,
+              refId: item.id,
+              kind: 'short',
+              title: item.title,
+              chapter: item.chapter || item.module || '',
+              prompt: item.title,
+              answerText: points.join('；')
+            });
+          }
+          paint();
+        });
+      }
+
+      const retryBtn = container.querySelector('#shortRetryBtn');
+      if (retryBtn) retryBtn.addEventListener('click', () => switchTo(segState.index));
+
+      container.querySelector('#shortPrevBtn').addEventListener('click', () => {
+        if (segState.index > 0) switchTo(segState.index - 1);
+      });
+      container.querySelector('#shortNextBtn').addEventListener('click', () => {
+        if (segState.index < items.length - 1) switchTo(segState.index + 1);
+      });
+    }
+
     function paint() {
       if (sessionDone) { paintSummary(); return; }
       if (showingTransition) { paintTransition(); return; }
@@ -1078,6 +1257,7 @@
       else if (seg.kind === 'cloze') paintCloze();
       else if (seg.kind === 'quiz') paintQuiz();
       else if (seg.kind === 'calc') paintCalc();
+      else if (seg.kind === 'short_drill') paintShortDrill();
     }
 
     paint();

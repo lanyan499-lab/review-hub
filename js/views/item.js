@@ -34,9 +34,15 @@
         bodyHtml = '<div class="detail-def">' + APP.util.highlightDef(item.def) + '</div>';
       } else if (item.type === 'principle') {
         bodyHtml =
-          '<ol class="detail-points">' +
-            (item.points || []).map((pt) => '<li>' + esc(pt) + '</li>').join('') +
-          '</ol>';
+          '<div class="detail-prompt-box">' +
+            '<span class="detail-prompt-label">原题目</span>' +
+            '<div class="detail-prompt-text">' + esc(item.title) + (item.page ? '（' + esc(item.page) + '）' : '') + '</div>' +
+          '</div>' +
+          '<div class="detail-steps-list">' +
+            (item.points || []).map((pt, i) =>
+              '<div class="calc-step"><strong>第 ' + (i + 1) + ' 步：</strong>' + esc(pt) + '</div>'
+            ).join('') +
+          '</div>';
       } else if (item.type === 'choice') {
         bodyHtml = '<div class="detail-def">' + esc(item.content || '') + '</div>';
       } else if (item.type === 'formula') {
@@ -145,18 +151,22 @@
         : '';
 
       // 快捷进入针对性练习的轻量文字链（放正文下方，避免挤占手机底部栏）
-      let quickPracticeHtml = '';
+      const quickPracticeLinks = [];
       if (item.type === 'term') {
-        quickPracticeHtml = '<a href="#/s/' + encodeURIComponent(sid) + '/session?scope=' + encodeURIComponent(item.chapter) + '&mode=cloze&level=medium&id=' + encodeURIComponent(item.id) + '" class="btn-text is-active">' + icon('edit', 'icon-sm') + '<span>默写本条</span></a>';
+        quickPracticeLinks.push('<a href="#/s/' + encodeURIComponent(sid) + '/session?scope=' + encodeURIComponent(item.chapter) + '&mode=cloze&level=medium&id=' + encodeURIComponent(item.id) + '" class="btn-text is-active">' + icon('edit', 'icon-sm') + '<span>默写本条</span></a>');
+      } else if (item.type === 'principle') {
+        quickPracticeLinks.push('<a href="#/s/' + encodeURIComponent(sid) + '/session?scope=' + encodeURIComponent(item.chapter) + '&mode=short&id=' + encodeURIComponent(item.id) + '" class="btn-text is-active">' + icon('edit', 'icon-sm') + '<span>分步练习本题</span></a>');
       } else if (item.type === 'calc') {
-        quickPracticeHtml = '<a href="#/s/' + encodeURIComponent(sid) + '/session?scope=all&mode=calc&id=' + encodeURIComponent(item.id) + '" class="btn-text is-active">' + icon('calculator', 'icon-sm') + '<span>随机练题</span></a>';
-      } else if (item.id === 'p22' && S.manifest.hasCalc) {
-        quickPracticeHtml = '<a href="#/s/' + encodeURIComponent(sid) + '/session?scope=all&mode=calc&id=k07" class="btn-text is-active">' + icon('calculator', 'icon-sm') + '<span>练习纵跳高度计算</span></a>';
-      } else if (item.id === 'p23' && S.manifest.hasCalc) {
-        quickPracticeHtml = '<a href="#/s/' + encodeURIComponent(sid) + '/session?scope=all&mode=calc&id=k08" class="btn-text is-active">' + icon('calculator', 'icon-sm') + '<span>练习分段位移计算</span></a>';
-      } else if (item.id === 'p25' && S.manifest.hasCalc) {
-        quickPracticeHtml = '<a href="#/s/' + encodeURIComponent(sid) + '/session?scope=all&mode=calc&id=k11" class="btn-text is-active">' + icon('calculator', 'icon-sm') + '<span>练习百米单步指标计算</span></a>';
+        quickPracticeLinks.push('<a href="#/s/' + encodeURIComponent(sid) + '/session?scope=all&mode=calc&id=' + encodeURIComponent(item.id) + '" class="btn-text is-active">' + icon('calculator', 'icon-sm') + '<span>随机练题</span></a>');
       }
+      if (item.id === 'p22' && S.manifest.hasCalc) {
+        quickPracticeLinks.push('<a href="#/s/' + encodeURIComponent(sid) + '/session?scope=all&mode=calc&id=k07" class="btn-text is-active">' + icon('calculator', 'icon-sm') + '<span>练习纵跳高度计算</span></a>');
+      } else if (item.id === 'p23' && S.manifest.hasCalc) {
+        quickPracticeLinks.push('<a href="#/s/' + encodeURIComponent(sid) + '/session?scope=all&mode=calc&id=k08" class="btn-text is-active">' + icon('calculator', 'icon-sm') + '<span>练习分段位移计算</span></a>');
+      } else if (item.id === 'p25' && S.manifest.hasCalc) {
+        quickPracticeLinks.push('<a href="#/s/' + encodeURIComponent(sid) + '/session?scope=all&mode=calc&id=k11" class="btn-text is-active">' + icon('calculator', 'icon-sm') + '<span>练习百米单步指标计算</span></a>');
+      }
+      const quickPracticeHtml = quickPracticeLinks.join('');
 
       container.innerHTML =
         '<div class="view-enter">' +
