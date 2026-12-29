@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 205" fill="none" role="img" aria-label="年度周期训练负荷动态调控示意图：准备期高量中强、竞赛期低量高强含赛前减量、过渡期低负荷积极性休息">
+  <defs>
+    <marker id="cd04-c" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M0 1L9 5L0 9Z" fill="currentColor"/>
+    </marker>
+  </defs>
+
+  <text x="210" y="18" text-anchor="middle" fill="currentColor" font-size="12" font-weight="700">年度周期负荷调控：训练量 vs 训练强度（含赛前减量）</text>
+
+  <!-- 阶段背景分隔 -->
+  <rect x="46" y="34" width="144" height="122" fill="#2563eb" fill-opacity="0.06"/>
+  <rect x="190" y="34" width="136" height="122" fill="#f97316" fill-opacity="0.07"/>
+  <rect x="326" y="34" width="66" height="122" fill="currentColor" fill-opacity="0.04"/>
+
+  <line x1="190" y1="34" x2="190" y2="156" stroke="currentColor" stroke-opacity="0.3" stroke-dasharray="4 3"/>
+  <line x1="326" y1="34" x2="326" y2="156" stroke="currentColor" stroke-opacity="0.3" stroke-dasharray="4 3"/>
+
+  <!-- 赛前减量高亮窗 -->
+  <rect x="278" y="34" width="48" height="122" fill="#f97316" fill-opacity="0.14" stroke="#f97316" stroke-opacity="0.45" stroke-dasharray="3 3"/>
+  <text x="302" y="148" text-anchor="middle" fill="#f97316" font-size="8.5" font-weight="700">赛前减量</text>
+
+  <!-- 坐标轴 -->
+  <line x1="46" y1="156" x2="398" y2="156" stroke="currentColor" stroke-width="2" marker-end="url(#cd04-c)"/>
+  <line x1="46" y1="156" x2="46" y2="30" stroke="currentColor" stroke-width="2" marker-end="url(#cd04-c)"/>
+  <text x="40" y="38" text-anchor="end" fill="currentColor" font-size="9.5" font-weight="700">负荷</text>
+
+  <!-- 训练量曲线（蓝）：准备期高 → 竞赛期降 → 赛前明显减量 → 过渡期低 -->
+  <path d="M52 104 C92 50, 142 46, 190 66 C232 82, 260 98, 282 114 C298 126, 314 134, 326 138 C348 144, 368 144, 386 142" stroke="#2563eb" stroke-width="2.5"/>
+  <text x="112" y="48" text-anchor="middle" fill="#2563eb" font-size="10" font-weight="700">训练量（高→低）</text>
+
+  <!-- 训练强度曲线（橙）：准备期中 → 竞赛期高且维持 → 过渡期低 -->
+  <path d="M52 128 C98 110, 148 92, 190 72 C228 54, 268 48, 316 52 C322 54, 330 120, 344 134 C358 142, 372 140, 386 138" stroke="#f97316" stroke-width="2.5"/>
+  <text x="254" y="42" text-anchor="middle" fill="#f97316" font-size="10" font-weight="700">训练强度（中→高）</text>
+
+  <!-- X 轴阶段标签 -->
+  <text x="118" y="172" text-anchor="middle" fill="currentColor" font-size="10" font-weight="700">准备期（高量中强）</text>
+  <text x="258" y="172" text-anchor="middle" fill="currentColor" font-size="10" font-weight="700">赛季/竞赛期（低量高强）</text>
+  <text x="359" y="172" text-anchor="middle" fill="currentColor" font-size="10" font-weight="700">过渡期</text>
+
+  <text x="210" y="194" text-anchor="middle" fill="currentColor" opacity="0.82" font-size="9.2">准备期打一般体能底座 → 竞赛期突出专项与 Tapering → 过渡期低负荷积极性休息（不完全停训）</text>
+</svg>

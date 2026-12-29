@@ -8,14 +8,21 @@
     id: 'conditioning',
     name: '体能训练',
     chapters: [
-      { id: 'basic', name: '体能训练基础与测试' },
-      { id: 'strength', name: '力量与爆发力训练' },
-      { id: 'neuro', name: '神经肌肉机制与快速伸缩负荷' },
-      { id: 'speed_flex', name: '速度、灵敏与柔韧性' }
+      { id: 'm1', name: '模块1 体能训练的构成与基本概念' },
+      { id: 'm2', name: '模块2 力量素质与抗阻训练' },
+      { id: 'm3', name: '模块3 速度、灵敏与协调' },
+      { id: 'm4', name: '模块4 耐力与有氧工作能力' },
+      { id: 'm5', name: '模块5 热身、整理活动与快速伸缩复合训练' },
+      { id: 'm6', name: '模块6 周期训练与训练计划' },
+      { id: 'm7', name: '模块7 运动恢复、疲劳与过度训练' },
+      { id: 'm8', name: '模块8 青少年体能训练与一般/专项体能平衡' },
+      { id: 'm9', name: '模块9 专项体能测试与评价' },
+      { id: 'm10', name: '模块10 常用术语、公式、计算与综合应用' }
     ],
-    itemTypes: ['term', 'principle', 'choice', 'formula'],
-    examBlueprint: { term: 8, choice: 10, short: 5, calc: 0 },
-    hasCalc: false
+    itemTypes: ['term', 'principle', 'choice', 'formula', 'calc'],
+    // 对齐考试结构：单选 5 题（10分）+ 填空/概念 8 题（20分）+ 简答 5 题（40分）+ 论述 2 题（30分），另配计算专项
+    examBlueprint: { term: 8, choice: 5, short: 7, calc: 2 },
+    hasCalc: true
   };
 
   if (typeof module !== 'undefined' && module.exports) {
