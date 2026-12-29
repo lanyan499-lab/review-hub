@@ -67,6 +67,32 @@
           ? '<div class="plan-strip"><p class="plan-summary">' + esc(plan.summaryText) + '</p></div>'
           : '');
 
+      const examStructure = (S.manifest && Array.isArray(S.manifest.examStructure) && S.manifest.examStructure.length)
+        ? S.manifest.examStructure
+        : null;
+      const examStructureHtml = examStructure
+        ? '<section class="section">' +
+            '<div class="section-head">' +
+              '<h2 class="t-section">考试题型与分值</h2>' +
+              '<span style="font-size:13px;color:var(--text-3)">共 100 分</span>' +
+            '</div>' +
+            '<div class="list-group">' +
+              examStructure.map((row) =>
+                '<div class="list-row">' +
+                  '<div class="list-row-main">' +
+                    '<div class="list-row-title"><span class="list-row-title-text">' + esc(row.type) + '</span></div>' +
+                  '</div>' +
+                  '<div class="list-row-right tabular">' +
+                    '<span>' + esc(row.count) + '</span>' +
+                    '<span style="color:var(--text-3)" aria-hidden="true">·</span>' +
+                    '<span style="color:var(--text);font-weight:500">' + esc(row.detail) + '</span>' +
+                  '</div>' +
+                '</div>'
+              ).join('') +
+            '</div>' +
+          '</section>'
+        : '';
+
       const chapterRowsHtml = chapters.map((ch) => {
         const items = S.getChapterItems(ch.id);
         const mastered = items.filter((it) => APP.store.isMastered(sid, it.id)).length;
@@ -139,6 +165,8 @@
           '</div>' +
 
           planStripHtml +
+
+          examStructureHtml +
 
           '<section class="section">' +
             '<div class="section-head"><h2 class="t-section">章节</h2>' + quickLinksHtml + '</div>' +

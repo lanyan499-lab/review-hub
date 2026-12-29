@@ -5,18 +5,6 @@
   const S = (APP.subjects.conditioning = APP.subjects.conditioning || {});
 
   S.principles = [
-    // 考试结构总览（置顶在模块 1）
-    {
-      id: 'c_p00', type: 'principle', chapter: 'm1', title: '《体能训练理论与方法》期末考试题型与分值安排', page: '清单总览',
-      img: null, imgCaption: '无图',
-      points: [
-        '单选题：5 题，每题 2 分，共 10 分（重在精准辨析概念、负荷区间与分类）',
-        '填空题：8 题，每题 2.5 分，共 20 分（重在核心术语、数值参考、公式与阶段名称）',
-        '简答题：5 题，每题 8 分，共 40 分（分值最高，务必按要点分条作答、关键词齐全）',
-        '论述（材料分析）题：2 题，每题 15 分，共 30 分（按“观点→原理→专项设计→安全→评价反馈”五步答题）'
-      ]
-    },
-
     // 模块 1
     {
       id: 'c_p01', type: 'principle', chapter: 'm1', title: '体能训练的核心任务与五大运动素质辨析', page: '模块1',

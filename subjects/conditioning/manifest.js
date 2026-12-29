@@ -20,6 +20,13 @@
       { id: 'm10', name: '模块10 常用术语、公式、计算与综合应用' }
     ],
     itemTypes: ['term', 'principle', 'choice', 'formula', 'calc'],
+    // 科目页「考试题型与分值」独立清单
+    examStructure: [
+      { type: '单选题', count: '5 题', detail: '每题 2 分，共 10 分' },
+      { type: '填空题', count: '8 题', detail: '每题 2.5 分，共 20 分' },
+      { type: '简答题', count: '5 题', detail: '每题 8 分，共 40 分' },
+      { type: '论述（材料分析）题', count: '2 题', detail: '每题 15 分，共 30 分' }
+    ],
     // 对齐考试结构：单选 5 题（10分）+ 填空/概念 8 题（20分）+ 简答 5 题（40分）+ 论述 2 题（30分），另配计算专项
     examBlueprint: { term: 8, choice: 5, short: 7, calc: 2 },
     hasCalc: true
