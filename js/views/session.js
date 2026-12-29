@@ -874,7 +874,8 @@
           topChromeHtml(seg.title + ' · ' + (segState.index + 1) + '/' + qs.length) +
           '<div class="session-card">' +
             '<p style="font-size:13px;color:var(--text-3);margin-bottom:8px">' + esc(kindMap[q.kind] || '') + '</p>' +
-            '<div class="detail-def" style="margin-top:0;margin-bottom:20px;font-size:17px">' + esc(q.stem) + '</div>' +
+            '<div class="detail-def" style="margin-top:0;margin-bottom:20px;font-size:16px;white-space:pre-line">' + esc(q.stem) + '</div>' +
+            (q.table ? '<div style="margin-bottom:16px">' + APP.ui.renderItemTable(q.table) + '</div>' : '') +
             qBody +
             '<div style="display:flex;justify-content:space-between;align-items:center;margin-top:24px;padding-top:16px;border-top:1px solid var(--line)">' +
               '<button type="button" id="qPrevBtn" class="btn-text"' + (segState.index === 0 ? ' disabled' : '') + '>上一题</button>' +
@@ -1133,7 +1134,8 @@
           '<div class="session-card">' +
             '<div class="detail-prompt-box" style="margin-top:0">' +
               '<span class="detail-prompt-label">原题目' + (item.page ? ' · ' + esc(item.page) : '') + '</span>' +
-              '<div class="detail-prompt-text">' + esc(item.title) + '</div>' +
+              '<div class="detail-prompt-text">' + esc(item.prompt || item.title) + '</div>' +
+              APP.ui.renderItemTable(item.table) +
             '</div>' +
 
             '<textarea id="shortUserTa" class="text-area" style="margin-top:14px" placeholder="先试着列出你的解题步骤或得分要点，再点击下方“下一步”逐步核对..."' + (segState.submitted ? ' readonly' : '') + '>' + esc(segState.userText) + '</textarea>' +

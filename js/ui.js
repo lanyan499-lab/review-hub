@@ -139,6 +139,25 @@
     );
   }
 
+  // ---------- 8b. DataTable（表格题原题表格渲染） ----------
+  function renderItemTable(table) {
+    if (!table || !Array.isArray(table.headers) || !Array.isArray(table.rows)) return '';
+    return (
+      '<div class="detail-table-wrap">' +
+        '<table class="detail-table">' +
+          '<thead><tr>' +
+            table.headers.map((h) => '<th>' + esc(h) + '</th>').join('') +
+          '</tr></thead>' +
+          '<tbody>' +
+            table.rows.map((row) =>
+              '<tr>' + row.map((cell) => '<td class="tabular">' + esc(cell) + '</td>').join('') + '</tr>'
+            ).join('') +
+          '</tbody>' +
+        '</table>' +
+      '</div>'
+    );
+  }
+
   // ---------- 9. 手机端底部固定主按钮栏 ----------
   function setMobilePrimaryDock(html, onBind) {
     if (typeof document === 'undefined') return;
@@ -405,6 +424,7 @@
     PrimaryButton,
     EmptyState,
     StatusMarker,
+    renderItemTable,
     setMobilePrimaryDock,
     openStartReviewSheet,
     closeBottomSheet,

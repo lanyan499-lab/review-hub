@@ -33,10 +33,12 @@
       if (item.type === 'term') {
         bodyHtml = '<div class="detail-def">' + APP.util.highlightDef(item.def) + '</div>';
       } else if (item.type === 'principle') {
+        const promptText = item.prompt || (item.title + (item.page ? '（' + item.page + '）' : ''));
         bodyHtml =
           '<div class="detail-prompt-box">' +
-            '<span class="detail-prompt-label">原题目</span>' +
-            '<div class="detail-prompt-text">' + esc(item.title) + (item.page ? '（' + esc(item.page) + '）' : '') + '</div>' +
+            '<span class="detail-prompt-label">原题目' + (item.page ? ' · ' + esc(item.page) : '') + '</span>' +
+            '<div class="detail-prompt-text">' + esc(promptText) + '</div>' +
+            APP.ui.renderItemTable(item.table) +
           '</div>' +
           '<div class="detail-steps-list">' +
             (item.points || []).map((pt, i) =>

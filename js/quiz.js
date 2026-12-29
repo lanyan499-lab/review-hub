@@ -113,7 +113,8 @@
       chapter: p.chapter || p.module || '',
       title: p.title,
       page: p.page,
-      stem: p.title + (p.page ? '（' + p.page + '）' : ''),
+      stem: p.prompt || (p.title + (p.page ? '（' + p.page + '）' : '')),
+      table: p.table || null,
       points: (p.points || []).slice(),
       verify: Boolean(p.verify)
     }));

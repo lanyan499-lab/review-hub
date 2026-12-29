@@ -806,10 +806,42 @@
 }
 
 .detail-prompt-text {
-  font-size: 16px;
+  font-size: 15px;
   font-weight: 500;
-  line-height: 1.65;
+  line-height: 1.75;
   color: var(--text);
+  white-space: pre-line;
+}
+
+.detail-table-wrap {
+  margin-top: 12px;
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.detail-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.detail-table th,
+.detail-table td {
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  text-align: left;
+  white-space: nowrap;
+}
+
+.detail-table th {
+  font-weight: 600;
+  color: var(--text-2);
+  background: var(--bg);
 }
 
 .detail-steps-list {
