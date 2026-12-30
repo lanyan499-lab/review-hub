@@ -149,6 +149,51 @@
         answer: 0,
         explain: 'ACWR = 3200 / 2000 = 1.60，超过 1.5 的预警阈值，提示负荷骤增、损伤风险显著升高。'
       }
+    },
+    {
+      id: 'c_c12', type: 'choice', chapter: 'm5', title: '拉伸方法四分类与适用时机', page: '模块5·补充', source: '补充',
+      content: '拉伸分为静态拉伸、动态拉伸、弹震式拉伸和 PNF 拉伸四种，均可通过主动或被动形式完成；热身以动态拉伸为主，训后恢复以静态拉伸为主。',
+      question: {
+        stem: '关于常见拉伸方法的分类与特点，下列说法正确的是（ ）',
+        options: [
+          '拉伸包括静态、动态、弹震式和 PNF 四种，且均可采用主动或被动形式完成',
+          '只有静态拉伸可以被动完成，动态与 PNF 拉伸均无法借助外力',
+          '弹震式拉伸安全系数最高，适合所有初学者在未热身时使用',
+          '赛前爆发力热身应以 20 分钟长时间静态拉伸为主'
+        ],
+        answer: 0,
+        explain: '拉伸分为静态、动态、弹震式与 PNF 四类，所有拉伸均可通过主动或被动形式完成。'
+      }
+    },
+    {
+      id: 'c_c13', type: 'choice', chapter: 'm5', title: '快速伸缩复合训练安全门槛与力学模型', page: '模块5·补充', source: '补充',
+      content: '力学三元素模型中 SEC（串联弹性组件/肌腱）是储存弹性势能的核心；高强度下肢跳深建议深蹲 1RM ≥ 1.5 倍体重、单腿站立测试 > 30 s、次间休息 5–10 s、不建议与大强度下肢抗阻安排在同一天。',
+      question: {
+        stem: '进行高强度下肢快速伸缩复合训练（如跳深）前，运动员评估的常规力量与平衡安全门槛分别为（ ）',
+        options: [
+          '深蹲 1RM ≥ 1.5 倍体重；单腿站立测试 > 30 s',
+          '深蹲 1RM ≥ 0.5 倍体重；单腿站立测试 > 5 s',
+          '卧推 1RM ≥ 2.0 倍体重；无需平衡评估',
+          '无需基础力量与平衡评估，直接进行 100 cm 跳深'
+        ],
+        answer: 0,
+        explain: '高强度下肢快速伸缩复合训练要求深蹲 1RM ≥ 1.5 BW、单腿站立测试 > 30 s，并掌握正确落地缓冲技术。'
+      }
+    },
+    {
+      id: 'c_c14', type: 'choice', chapter: 'm10', title: '内部负荷与外部负荷评价指标区分', page: '模块10·补充', source: '补充',
+      content: '内部负荷通过心率（客观）、RPE（主观）、Session-RPE、血乳酸、HRV 等评价；外部负荷通过抗阻重量×重复次数、跑步速度/距离/功率等评价。',
+      question: {
+        stem: '下列指标中，全部属于“内部负荷（Internal Load）”评价方法的是（ ）',
+        options: [
+          '心率（客观）与 RPE（主观）',
+          '深蹲负重重量与总重复次数',
+          'GPS 冲刺总距离与平均跑速',
+          '杠铃平均上升速度与输出功率'
+        ],
+        answer: 0,
+        explain: '内部负荷反映机体生理与心理应激，常用心率（客观）和 RPE（主观）评价；重量×次数、速度与距离属于外部负荷。'
+      }
     }
   ];
 
@@ -159,7 +204,9 @@
     { id: 'c_tf04', chapter: 'm5', refId: 'c_t16', statement: '快速伸缩复合训练（SSC）的转换（amortization）阶段越长，弹性势能与牵张反射的利用越充分。', answer: false, explain: '错误：转换阶段越短，弹性势能散失越少、牵张反射利用越充分（模块 5）。' },
     { id: 'c_tf05', chapter: 'm5', refId: 'c_p11', statement: '训练前热身应遵循 RAMP 原则，以动态热身为主，做到充分而不疲劳。', answer: true, explain: '正确（模块 5）。' },
     { id: 'c_tf06', chapter: 'm6', refId: 'c_p13', statement: '年度周期的过渡期应采用完全停训的方式，让运动员彻底停止一切身体活动。', answer: false, explain: '错误：过渡期为低负荷、积极性休息，不完全停训（模块 6）。' },
-    { id: 'c_tf07', chapter: 'm8', refId: 'c_p17', statement: '青少年神经系统发育早于肌肉与心肺系统，青春期前应以一般体能、基本动作技能与协调灵敏为主，避免大负荷早期专项化。', answer: true, explain: '正确（模块 8）。' }
+    { id: 'c_tf07', chapter: 'm8', refId: 'c_p17', statement: '青少年神经系统发育早于肌肉与心肺系统，青春期前应以一般体能、基本动作技能与协调灵敏为主，避免大负荷早期专项化。', answer: true, explain: '正确（模块 8）。' },
+    { id: 'c_tf08', chapter: 'm5', refId: 'c_p12', statement: '为了提高训练效率，建议将大强度下肢抗阻训练与高强度下肢快速伸缩复合训练安排在同一天进行。', answer: false, explain: '错误：不建议将大强度下肢抗阻与高强度下肢快速伸缩安排在同一天，可采用上下肢交替组合并保证 48–72 h 间隔。' },
+    { id: 'c_tf09', chapter: 'm10', refId: 'c_t27', statement: '在抗阻训练中，举起的重量与总重复次数属于外部负荷，心率与 RPE 属于内部负荷。', answer: true, explain: '正确（模块 10·补充）。' }
   ];
 
   S.fillBank = [
@@ -172,7 +219,9 @@
     { id: 'c_fl07', chapter: 'm5', refId: 'c_t16', prompt: '拉长—缩短周期（SSC）三阶段依次为：离心拉长阶段 → ___ 阶段 → 向心缩短阶段。', blanks: ['转换'], aliases: [['转换', '转换（amortization）', 'amortization']], explain: '模块 5：SSC 三阶段。' },
     { id: 'c_fl08', chapter: 'm5', refId: 'c_t17', prompt: '反应力量指数 RSI 的计算公式为：RSI = ___ / ___。', blanks: ['跳跃高度', '触地时间'], explain: '模块 5：RSI 定义公式。' },
     { id: 'c_fl09', chapter: 'm7', refId: 'c_p15', prompt: '恢复是“负荷 — ___ — 恢复 — ___”链条中的必要环节。', blanks: ['疲劳', '超量恢复'], explain: '模块 7：恢复与训练效果的关系。' },
-    { id: 'c_fl10', chapter: 'm8', refId: 'c_t19', prompt: 'LTAD 五阶段依次为基础阶段 — 学会训练 — ___ — 为比赛而训练 — 为生活而训练。', blanks: ['为训练而训练'], explain: '模块 8：长期运动员发展（LTAD）理念。' }
+    { id: 'c_fl10', chapter: 'm8', refId: 'c_t19', prompt: 'LTAD 五阶段依次为基础阶段 — 学会训练 — ___ — 为比赛而训练 — 为生活而训练。', blanks: ['为训练而训练'], explain: '模块 8：长期运动员发展（LTAD）理念。' },
+    { id: 'c_fl11', chapter: 'm5', refId: 'c_t24', prompt: '拉伸方法可分为静态拉伸、动态拉伸、___ 和 ___ 四种，均可采用主动或被动形式完成。', blanks: ['弹震式拉伸', 'PNF 拉伸'], aliases: [['弹震式拉伸', '弹震拉伸'], ['PNF 拉伸', 'PNF拉伸', 'PNF']], explain: '模块 5·补充：拉伸方法四分类。' },
+    { id: 'c_fl12', chapter: 'm10', refId: 'c_t27', prompt: '内部负荷常用 ___（客观）和 ___（主观）评价；外部负荷在抗阻训练中等于重量（强度）× 重复次数。', blanks: ['心率', 'RPE'], aliases: [['心率', 'HR'], ['RPE', '主观疲劳感']], explain: '模块 10·补充：内外部负荷评价。' }
   ];
 
   if (typeof module !== 'undefined' && module.exports) {
